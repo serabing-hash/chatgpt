@@ -1,0 +1,55 @@
+{
+  "arithmetic": {
+    "cutoff": 100,
+    "prime_diagonals": [
+      "80755503/269562191",
+      "51659705/269562191",
+      "37530787/269562191",
+      "24010844/269562191",
+      "20316868/269562191"
+    ],
+    "ratios": 127,
+    "support": 15
+  },
+  "digits": 90,
+  "first_modes": {
+    "absolute_error_bound": "1e-65",
+    "coefficients": [
+      "0.1134261684007639",
+      "0.120393366052662",
+      "0.2118115231973416"
+    ],
+    "primes": [
+      3,
+      5,
+      11
+    ]
+  },
+  "grid": {
+    "coefficients": [
+      "1",
+      "29479/6930",
+      "1971133/207900",
+      "529573/37800",
+      "1320701/89100",
+      "7137709/623700",
+      "785767/124740",
+      "37795/16632",
+      "5/12"
+    ],
+    "paths": 256
+  },
+  "insertions": {
+    "absolute_error_bound": "1e-75",
+    "gaps_per_point": 5,
+    "minimum_real_part": "0.13172133277397",
+    "points": 82
+  },
+  "stress": {
+    "maximum_absolute_error": "1.8333495667e-13",
+    "minimum_denominator": "0.00478020477329985",
+    "samples_on_circle": 48,
+    "smallest_one_minus_tanh": "6.611401254e-37",
+    "taylor_degree": 4
+  }
+}
