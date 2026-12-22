@@ -1,0 +1,1371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=30mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{183651}
+\definecolor{sea}{HTML}{00645F}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdfauthor={Jongmin Choi},pdftitle={Prime resonance and short layers in weighted Ising chains},
+  pdfsubject={A structural obstruction to approximation of the Riemann xi function}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Prime resonance and short layers}
+\fancyhead[R]{\small Jongmin Choi}
+\fancyfoot[L]{\footnotesize\color{ink}Preprint \quad 22 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\linespread{1.055}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\bk}{\mathsf K}
+\newcommand{\bd}{\mathsf D}
+\newcommand{\avg}[1]{\left[#1\right]_I}
+\newcommand{\fast}{O_{\ast}(1)}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{\bfseries\color{ink}Prime resonance and short layers\\in weighted Ising chains}
+\author{Jongmin Choi\\
+Independent Researcher, Seoul, Korea\\
+\texttt{24ping@naver.com}\\
+ORCID iD: \href{https://orcid.org/0009-0008-7448-514X}{0009-0008-7448-514X}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study whether Laplace transforms of nonnegatively weighted spins on
+ferromagnetic paths can converge to the normalized Riemann xi function
+as adjacent correlations tend to one. We give an obstruction for limiting
+telegraph processes whose flip measures contain groups of very short
+layers. The mass in each layer is unrestricted. What matters is the number
+of real parameters needed to describe the phase derivatives in the intervening
+gaps. For a window of length $\exp Y$ at height $T$, the criterion permits
+$o(\sqrt Y/\log\log T)$ such parameters per group. It also allows a weak
+measure in each gap and additional measures on the two sides of a group.
+We prove a prime resonance estimate uniform in a continuous frequency
+shift and control the logarithm of the ordered transfer by propagation
+inside the unit disk. The criterion excludes dense grids for which both a
+sum of pair energies and higher additive energies diverge. The unrestricted
+approximation problem remains open.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Ising chain, telegraph process, Riemann xi function,
+Dirichlet polynomial, transfer matrix, additive energy.}
+
+\section{Introduction}\label{sec:intro}
+Let $(\sigma_{n,j})_{j=0}^{n-1}$ be a Markov chain started from a uniform sign. For $0<r_n<1$, let the transition
+probability from sign $a$ to sign $b$ be $(1+r_nab)/2$. We consider
+\[
+ X_n=\sum_{j=0}^{n-1}a_{n,j}\sigma_{n,j},\qquad a_{n,j}\ge0,\qquad
+ G_n(z)=\E\exp(zX_n),\qquad r_n\longrightarrow1.
+\]
+The weights are deterministic, with no prescribed total. Our target is
+\begin{equation}\label{eq:target}
+ F(z)=\frac{\xi(1/2+z)}{\xi(1/2)},\qquad
+ \xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s).
+\end{equation}
+The approximation question concerns uniform convergence of $G_n$ to $F$
+on the real interval $[0,1]$. In this problem even such a short interval
+determines the analytic limit.
+
+The Lee--Yang theorem links ferromagnetic interactions to the location of
+partition function zeros \cite{ly}. For a discussion of the corresponding
+property of moment generating functions see Newman and Wu \cite{nw}.
+On a path the two-dimensional transfer equation gives a direct proof of
+the zero restriction. In particular, the proposed approximation would
+imply the Riemann hypothesis. This implication alone gives no obstruction
+if the zeros are all on the critical line. We therefore ask what the
+transfer would have to do on two nearby vertical lines.
+
+The basic continuum object is a process moving with a velocity that changes
+sign at Poisson times, in the tradition of Goldstein \cite{goldstein}.
+In cumulative mass coordinates, free motion over a distance $d$ introduces
+the ratio $\exp(-2zd)$ between the two states. A flip of strength $b$
+has reflection ratio $\tanh b$. A dense set of nearly perfect reflectors
+can have a very large transfer matrix, even when the number of distinct
+propagation phases is small. Counting reflected paths individually loses
+the information that many of them use the same phases.
+
+Our arithmetic test uses the resonance method of Soundararajan \cite{sound}.
+Equality with $F$ forces a large positive average of a signed difference
+of log amplitudes. We show that the average is small from above if the
+phase derivatives have a short description by integer combinations.
+There are two reasons for working with derivatives. First, a rapidly
+varying background may contribute a large phase even when its derivative
+is close to the free one. Second, each large layer can have a different
+scattering matrix at the beginning of the observation window.
+
+\paragraph{Principal results.}
+Theorem~\ref{th:main} states the obstruction, including the case in
+which the number of generators increases. Theorem~\ref{th:grid} applies
+it to groups containing about $x^{16}$ layers on a unit interval near $x$.
+One may place a total flip mass $x^8$ there, or use arbitrarily unequal
+finite masses. The smallness condition between layers is local. Concentrating
+a weak total mass into one narrow gap can violate it.
+Section~\ref{sec:limit} explains precisely how an obstruction for a
+telegraph transform restricts subsequential limits of spin arrays.
+We do not assert that every possible limit has the required geometry.
+
+\paragraph{Outline.}
+The cut inequality and the prime lower bound are proved in
+Sections~\ref{sec:cut} and \ref{sec:prime}. Section~\ref{sec:shift}
+treats translated frequency sets. Sections~\ref{sec:freeze}--\ref{sec:side}
+estimate the ordered transfer. We give both a concrete application and
+a limitation of the contraction argument. The last section describes
+reproducible finite checks.
+
+\section{Geometry and the obstruction}\label{sec:main}
+A component in mass coordinates is an interval carrying a locally finite
+nonnegative Borel measure $\kappa$. For a finite segment $C$ of length $d$
+write $P_C(z)$ for its transfer, with initial matrix the identity, and put
+$U_C=(P_C)_{11}$. Our conventions are
+\begin{equation}\label{eq:system}
+ \mathrm dP=(z\bd\,\mathrm dx+\bk\,\mathrm d\kappa)P,\qquad
+ \bd=\diag(1,-1),\qquad
+ \bk=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation}
+One can use the clock $\mathrm dx+\mathrm d\kappa$ and spread each atom
+over the corresponding interval of this clock. An atom of mass $b$ gives
+$\exp(b\bk)$, and later matrices act on the left. Split atoms are counted
+only once. The free transform of $C$ is
+\begin{equation}\label{eq:free}
+ G_C(z)=\tfrac12e^{-\kappa(C)}(1,1)P_C(z)(1,1)^{\mathsf t}.
+\end{equation}
+We allow a locally uniform limit $G$ of products of such free transforms
+taken along an exhaustion of a finite or countable family of components.
+The segments selected below must persist in the exhaustion, with both
+lengths and flip measures fixed there. We assume $G(0)=1$.
+
+Set
+\begin{equation}\label{eq:scales}
+ L=\log T,\quad \ell=\log L,\quad h=\ell^{-1},\quad
+ \ell^6\le Y\le L/8,\quad H=e^Y,\quad M=\sqrt{Y/\ell}.
+\end{equation}
+We work as $T$ tends to infinity. The notation $\fast$ denotes a bound
+$O_b(L^{-b})$ for every fixed $b>0$, uniform in all indicated choices.
+For $I=[t_0,t_0+H]\subset[T,2T]$ let $\avg{f}=H^{-1}\int_I f(t)\dd t$.
+For a segment $C$ put
+\begin{equation}\label{eq:D}
+ D_C(t)=h|C|+\log|U_C(h+it)|-\log|U_C(2h+it)|,\qquad
+ \calD(t)=\sum_{C}D_C(t),
+\end{equation}
+where the sum is over selected segments. We use $|C|$ for mass-coordinate
+length, reserving $\kappa(C)$ for flip mass.
+
+\begin{definition}[Admissible selections]\label{def:sel}
+Fix $K\ge2$, $\delta>0$ and $C_0>0$. At a sequence of heights tending
+to infinity select $s$ disjoint finite segments, before choosing $t_0$.
+Their total length $J$ satisfies
+\begin{equation}\label{eq:selection}
+ s=o(M),\qquad J\le L,\qquad h(L/2-J)_+=o(M).
+\end{equation}
+Impose the following conditions with at most $L^K$ pieces in total,
+including all layers, gaps, side intervals and separating intervals.
+\begin{enumerate}
+\item Each segment consists of groups separated by background intervals
+of length at least $100\ell^2$. End intervals of background may have any
+length. On background pieces, gaps and side intervals the background
+density $w\ge0$ has bounded variation on each piece and
+\[
+ T^{-1}(\sup w+\TV(w))=\fast .
+\]
+Pure background has flip measure $w\,\mathrm dx$.
+\item A group consists of a core, optionally flanked on each side by
+one side interval. A core consists of one or more layers of lengths
+at most $e^{-2Y}$, each with any finite nonnegative flip measure.
+Consecutive layers in the same core enclose gaps $I_i$ of length
+$L^{-K}\le d_i\le1$. In the gap the measure is
+$w\,\mathrm dx+\gamma_i$, with $\gamma_i\ge0$ and
+\begin{equation}\label{eq:weak}
+                    \gamma_i(I_i)\le L^{-\delta}d_i .
+\end{equation}
+\item At every allowed $t_0$, within each core, there exist $m$ real
+numbers $\Omega_j$ and integer vectors $n_i$ with $\|n_i\|_1\le L^K$
+such that
+\begin{align}
+ \omega_i(t_0)&=2\int_{I_i}\frac{t_0}{\sqrt{t_0^2-w(v)^2}}\dd v
+       =n_i\cdot\Omega+H^{-1}\fast,\label{eq:phase}\\
+ m&=o(\sqrt Y/\ell).\label{eq:rank}
+\end{align}
+The bound on $m$ and the error in \eqref{eq:phase} are uniform. Generators may depend on the core and
+$t_0$. Redundant generators may be set equal to zero.
+\item A side interval $J_j$ with left endpoint $a_j$ has length at most
+$C_0\ell$ and flip measure $w\,\mathrm dx+\nu_j$, where $\nu_j$ is
+nonnegative with mass at most $L^K$. Define
+\begin{align}
+ y_j(v)&=2\int_{a_j}^v\frac{t_0}{\sqrt{t_0^2-w(x)^2}}\dd x,\nonumber\\
+ E_j&=\iint_{J_j^2} e^{-H^2(y_j(v)-y_j(v'))^2/2}
+                   \dd\nu_j(v)\dd\nu_j(v').\label{eq:energy}
+\end{align}
+Uniformly in $t_0$ we require
+\begin{equation}\label{eq:side}
+ \sum_j\left(\sqrt{\ell E_j}+\ell^2E_j\right)=o(M).
+\end{equation}
+The sum runs only over side intervals.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Structural obstruction]\label{th:main}
+If a family defining $G$ admits the selections of Definition~\ref{def:sel},
+then $G\ne F$. In particular a fixed bound on $m$ suffices in
+\eqref{eq:rank}. No upper bound uniform in the layers is imposed on their
+flip masses.
+\end{theorem}
+
+The proof will give a common window at each selected height on which
+$\avg{W\calD}\le o(M)$ for a nonnegative weight $W$ of mean one.
+Under equality, $\avg{W\calD}\ge(c-o(1))M$ with $c>0$ on every such
+window. All parameters in $W$ will be fixed before taking the limit.
+The upper bound is one-sided. In particular it gives no estimate of
+$\avg{W|\calD|}$.
+
+
+\section{Passage from spin arrays to telegraph paths}\label{sec:limit}
+We include the compactness argument to specify the quantifier in the
+application of Theorem~\ref{th:main}. A stationary sign process $S$ on
+$\R$ starts with a symmetric sign at zero, independently of the jumps
+of a two-sided Poisson process of intensity $1/2$. Thus
+$\E S(u)S(v)=e^{-|u-v|}$. Write $\Delta_n=-\log r_n$.
+The row has the law of $S(j\Delta_n)$ sampled at the indicated times.
+
+\begin{proposition}\label{prop:limit}
+If $G_n\to F$ uniformly on $[0,1]$, every subsequence has a further
+subsequence with a limit represented by independent processes $S_j$
+and locally finite nonnegative measures $\mu_j$ on $\R$ such that
+\begin{equation}\label{eq:rep}
+ \sum_j\sum_{b\in\Z}\mu_j([b,b+1))^2<\infty,\qquad
+ F(z)=\E\exp\left(z\sum_j\int S_j(v)\dd\mu_j(v)\right).
+\end{equation}
+In the sum, $j$ ranges over the components and $b$ ranges over $\Z$.
+The random series converges in mean square. Its truncations to finitely many components
+and bounded time intervals
+give an exhaustion as in Section~\ref{sec:main}. Consequently no such
+subsequential representation can admit the selections of
+Definition~\ref{def:sel}.
+\end{proposition}
+
+\begin{proof}
+For ordered times $t_1\le\cdots\le t_{2k}$ the expectation of the product
+of the signs is $\prod_{i=1}^k e^{-(t_{2i}-t_{2i-1})}$. This follows by
+cancelling each Poisson increment that occurs an even number of times.
+For a nonnegative weighted sum $X$ of signs, bound this pairing by the
+sum over all pairings. With $v=\E X^2$ this gives
+\begin{equation}\label{eq:moment}
+ \E X^{2k}\le (2k-1)!!\,v^k,\qquad
+ |\E e^{zX}|\le e^{|z|^2v/2}.
+\end{equation}
+Integration gives the same bounds for finite measures. For independent
+components one may multiply the exponential bounds. Symmetry gives
+$v_n\le2(G_n(1)-1)$, so normality and the identity theorem give locally
+uniform complex convergence. We use the standard complex analytic
+results in \cite{stein}.
+
+Place mass $a_{n,j}$ at $j\Delta_n$ and divide the line into half-open
+unit blocks. If their masses are $c_b$, covariance gives
+\begin{equation}\label{eq:variance}
+ e^{-1}\sum_b c_b^2\le v_n\le C\sum_b c_b^2 .
+\end{equation}
+Indeed the upper bound follows from the summable sequence
+$e^{-(|b|-1)_+}$ and $2xy\le x^2+y^2$. The same bound holds for
+any subcollection. Sort the masses as $m_{n,1}\ge m_{n,2}\ge\cdots$,
+breaking ties by position and padding with zeros. Pass to coordinatewise
+limits $m_k$. We claim that the square tails vanish uniformly in the
+successive limits $n\to\infty$, $k\to\infty$.
+
+For $u>0$ expand the exponential in each block. All surviving expectations
+are nonnegative. The terms of even degree in each block factor by time
+ordering. Retaining just the constant and quadratic terms in each chosen
+block gives
+\[
+ \log G_n(u)\ge\sum_{k>k_0}\log(1+u^2m_{n,k}^2/(2e)).
+\]
+For fixed $u$, \eqref{eq:variance} gives $um_{n,k}\le1$ once $k_0$
+is large and $k>k_0$, uniformly in $n$. Thus
+\[
+ \lim_{k_0\to\infty}\limsup_{n\to\infty}
+ \sum_{k>k_0}m_{n,k}^2\le 4e\,u^{-2}\log F(u).
+\]
+By Stirling's formula in \eqref{eq:target}, $\log F(u)=O(u\log u)$
+as $u\to\infty$ \cite[Sections 5.11 and 25.4]{dlmf}.
+This proves the claim.
+
+For each positive limiting rank translate its block to $[0,1]$.
+A diagonal extraction gives weak convergence of all these finite
+measures on the closed interval. For any two positive ranks we can
+also arrange that their integer displacement stabilizes or diverges
+in absolute value. Group the ranks with bounded displacement. In each
+group restore the limiting displacements relative to a representative
+and add the measures. At most two closed blocks can contribute to a
+given half-open unit block, proving the square summability in
+\eqref{eq:rep}. The use of closed blocks in the weak limit allows
+mass at the right endpoint.
+
+For any finite list of ranks in one group, the limiting integrals
+follow from weak convergence on almost every sign path. On the relevant
+compact interval the path has finitely many jumps and its jump set
+has zero mass almost surely for each of the fixed limiting measures.
+Distinct groups on this finite list separate by diverging gaps. Across
+a gap $a$ the conditional sign probabilities divided by the stationary
+probabilities lie in $[1-e^{-a},1+e^{-a}]$. This proves joint convergence
+with independence between the groups. Ranks of zero limiting mass
+contribute nothing to a fixed list. Estimate \eqref{eq:variance} and the
+square-tail assertion permit passage to the infinite limit in distribution
+and give mean-square convergence of the limiting series. The bound
+\eqref{eq:moment} ensures uniform exponential integrability on compact
+sets of parameters.
+
+Finally, on any finite correlation-time interval traverse the graph of
+the cumulative mass, filling its jumps horizontally in the mass coordinate.
+Over a mass increment the two states acquire factors $e^{\pm z\,\mathrm dx}$.
+Over a time increment $\mathrm dv$ the Markov generator is $(\bk-1_2)/2$,
+where $1_2$ denotes the identity. Removing the scalar factor gives
+\eqref{eq:system} with flip measure the pushforward of $\mathrm dv/2$
+by cumulative mass. For a direct justification, subdivide time, assign
+each cell's mass to one endpoint and apply the finite transition formula.
+The random integrals converge in mean square by
+$\|S(v)-S(w)\|_2\le\sqrt{2|v-w|}$. On the transfer side the pushforwards
+converge weakly by pointwise convergence at continuity points of cumulative
+mass. To see continuity of the ordered product, diagonalize the free
+evolution first. The $k$-fold ordered kernel is the ordinary product of
+the conjugated flip matrices at sorted coordinates, divided by $k!$
+when integrated over the full cube. It is continuous even at ties,
+and the series converges absolutely on compact sets. This also handles
+singular continuous mass. Truncations of components can be taken with
+fixed origins of cumulative mass. Exterior pure-flip tails do not change
+the free transform. This proves the asserted interpretation and the last
+claim follows from Theorem~\ref{th:main}.
+\end{proof}
+
+\section{Two partial transfers and a signed cut inequality}\label{sec:cut}
+For fixed finite length and flip mass the ordered exponential in
+\eqref{eq:system} is entire in $z$, has determinant one and is bounded
+in operator norm by $\exp(|\Re z|\,|C|+\kappa(C))$. All norm estimates
+below use the Euclidean operator norm unless stated otherwise.
+For $z=u+it$ a column solution satisfies
+\begin{equation}\label{eq:flux}
+ \mathrm d(|a|^2-|b|^2)=2u(|a|^2+|b|^2)\,\mathrm dx .
+\end{equation}
+This is an identity in the common clock. The flip terms cancel, including
+the evolution across any filled atom. For input $(1,0)^{\mathsf t}$
+it gives $|U_C|\ge e^{u|C|}$ for $u\ge0$. Reversal of a segment
+transposes its transfer because the infinitesimal matrices are symmetric.
+Both the row ratio $P_{12}/U$ and the column ratio $P_{21}/U$ have
+modulus less than one. On inputs $(1,v)^{\mathsf t}$ with $|v|\le1$,
+the output ratio stays in the closed disk. Its denominator is nonzero
+by the row bound.
+
+\begin{lemma}[Insertion identities]\label{lem:insertion}
+At a cut write $l=(P_{\rm L})_{21}/U_{\rm L}$ and
+$r=(P_{\rm R})_{12}/U_{\rm R}$ for the ratios from the two sides.
+If $U_{C,c}$ denotes the entry after inserting $\exp(c\bk)$ at that cut,
+then
+\begin{equation}\label{eq:insert}
+ \frac{U'_C(z)}{U_C(z)}
+   =\int_C\frac{1-lr}{1+lr}\dd x,\qquad
+ \left.\partial_c\log U_{C,c}\right|_{c=0}=\frac{l+r}{1+lr}.
+\end{equation}
+In particular $D_C\le h|C|$.
+\end{lemma}
+\begin{proof}
+In the variation with respect to $z$ insert $\bd\,\mathrm dx$ between
+the two partial transfers. In the second variation insert $\bk$ at
+one position. Dividing by $U_{\rm R}U_{\rm L}(1+lr)$ gives the two
+formulas. Differentiation is justified by local uniform convergence of
+the ordered series. The real part of the first integrand is
+$(1-|lr|^2)/|1+lr|^2\ge0$. Integrate in $u$ from $h$ to $2h$.
+\end{proof}
+
+\begin{lemma}[Cutting]\label{lem:cut}
+For any $s$ selected segments of total length $J$,
+\begin{equation}\label{eq:cut}
+ \calD(t)\ge hJ-\log|G(2h+it)/G(h+it)|-O(s).
+\end{equation}
+If $G=F$, the Riemann hypothesis follows and, uniformly on $[T,2T]$,
+\begin{equation}\label{eq:forced}
+ \calD(t)\ge h(J-L/2)+Z(t)-O(s+1),\qquad
+ Z(t)=\log\left|\frac{\zeta(1/2+h+it)}{\zeta(1/2+2h+it)}\right|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For free input $(1,1)^{\mathsf t}$ and positive length,
+\eqref{eq:flux} makes the output ratio strictly smaller than one in
+modulus when $u>0$. Thus $G_C$ has no zeros there. Zero length gives
+the constant transform one. Evenness puts every zero on the imaginary
+axis. For a finite segment the entire function is of exponential type.
+Its Hadamard product, pairing opposite zeros and using evenness, is
+$\prod_{\gamma>0}(1+z^2/\gamma^2)$ with multiplicity, normalized at zero.
+Hence $\Re(G'_C/G_C)\ge0$ for $u>0$, since the two logarithmic derivatives
+in each pair have positive real part.
+
+At a join the ratio of the new $11$ entry to the two old ones is
+$1+lr$. Its logarithm has imaginary part bounded by $\pi/2$. The free
+boundary conversion is
+\[
+ \frac{G_C}{e^{-\kappa(C)}U_C}=
+ \frac12(1+P_{12}/U_C)
+ \left(1+\frac{P_{21}+P_{22}}{P_{11}+P_{12}}\right).
+\]
+Both factors in parentheses have positive real part. For a zero-length
+piece the second factor is two. For any such logarithm $f$, the gradient
+estimate for $\Im f$ on the disk of radius $u/2$ and the Cauchy--Riemann
+equations give $|f'(u+it)|\ll1/u$. Each join or conversion consequently
+costs $O(1)$ in the difference of real logarithms. Cut the affected paths
+at the selected endpoints and convert the complementary pieces back to
+free boundaries. There are $O(s)$ operations. Their complementary free
+logarithms have nonnegative increments, giving \eqref{eq:cut}.
+Hurwitz's theorem applies to the exhaustion since $G(0)=1$, so the
+inequality passes to the limit and $G$ has no off-axis zeros.
+
+Under equality, the functional equation and the zeros of the completed
+function give the stated implication about zeta zeros. Stirling's formula,
+uniformly for $h\le u\le2h$, gives
+\[
+ \partial_u\log\left|
+ (1/2+z)(z-1/2)\pi^{-(1/2+z)/2}
+ \Gamma((1/2+z)/2)\right|=\tfrac12 L+O(1).
+\]
+Substitution gives \eqref{eq:forced}, with the plus sign on $Z$.
+\end{proof}
+
+
+\section{A positive prime test on every window}\label{sec:prime}
+Fix $A\ge 10$ and a sufficiently small constant $\lambda>0$. For
+$\mathcal P=[L^A,L^{A+1}]\cap\{\text{primes}\}$ put
+$g(p)=\lambda M/\sqrt p$ on $\mathcal P$. Extend $g$ multiplicatively
+to squarefree products of these primes with $g(1)=1$, setting it equal
+to zero otherwise. Define
+\begin{equation}\label{eq:weight}
+ B=\lfloor H^{1/100}\rfloor,\quad
+ R(t)=\sum_{n\le B}g(n)n^{it},\quad
+ S_B=\sum_{n\le B}g(n)^2,\quad
+ W(t)=\frac{|R(t)|^2}{\avg{|R|^2}}.
+\end{equation}
+The mean of $W$ is exactly one. We use $A$ fixed, possibly very large,
+and take the limit in $T$ only after fixing it.
+
+\begin{lemma}[Prime lower bound]\label{lem:prime}
+Under $G=F$, uniformly for the windows in \eqref{eq:scales},
+\begin{equation}\label{eq:prime}
+ \avg{W Z}\ge c_A M,\qquad
+ \avg{W\calD}\ge(c_A-o(1))M
+\end{equation}
+for some $c_A>0$, the second assertion assuming \eqref{eq:selection}.
+\end{lemma}
+
+\begin{proof}
+Use the Riemann hypothesis only as a consequence of Lemma~\ref{lem:cut}.
+Let $X=H^{1/40}$, $s_0=1/2+u+it$, $u=h,2h$, and take the logarithm
+from the right. We first record the uniform formula
+\begin{equation}\label{eq:smoothed}
+ \log\zeta(s_0)=
+ \sum_{2\le n\le X^2}\frac{\Lambda(n)e^{-n/X}}{n^{s_0}\log n}+o(1),
+\end{equation}
+where $\Lambda$ is the von Mangoldt function. Here and below we use the
+Euler product, Stirling asymptotics and the prime number theorem
+\cite[Sections 5.11, 25.2, 25.4 and 27.12]{dlmf}.
+
+For details, integrate $\log\zeta(s_0+w)\Gamma(w)X^w$ on $\Re w=2$
+with factor $1/(2\pi i)$. Mellin inversion of the exponential gives the
+infinite sum. Cut at $|\Im w|=L^2$ and move to $\Re w=-u/2$.
+The logarithm is holomorphic in the rectangle, and the pole of $\Gamma$
+at zero gives the desired value. To bound the logarithm at ordinate $v$
+in this rectangle, use the disk centered at $2+iv$ of radius
+$3/2-u/4$ and the inner radius $3/2-u/2$. The larger disk misses the
+zeros and the pole. Euler summation at $\lfloor T^2\rfloor$ gives
+$|\zeta|\le T^{O(1)}$ there, since the remainder after the integral
+term is $O(|s|T^{-2\Re s}/\Re s)$ for $\Re s>0$.
+At the center the Euler series for the logarithm is bounded.
+The Borel--Carath\'eodory bound gives $|\log\zeta|\ll L/u$
+on the inner disk, and absolute convergence covers $\Re s\ge2$.
+Equivalently, the disk estimate follows by applying Schwarz's lemma
+to $f/(2b-f)$ after subtracting the central value and bounding
+$\Re f$ by $b$.
+
+The horizontal integrals and discarded tails are exponentially small
+by Stirling's formula. The new vertical integral is
+$O(Lu^{-2}X^{-u/2})=o(1)$ since $Y\ge\ell^6$. Truncating at $X^2$
+is harmless by exponential decay. This proves \eqref{eq:smoothed}.
+For $f(v)=e^{-v}-e^{-2v}$ it gives
+\begin{equation}\label{eq:Z}
+ Z(t)=\Re\sum_{p\le X^2}\frac{e^{-p/X} f(h\log p)}{\sqrt p}\,p^{it}
+            +O(\ell).
+\end{equation}
+The sum of the absolute contributions from squares is
+$O(1+\log\log X)$ and higher powers are summable.
+The error is $o(M)$ throughout our range.
+
+For a nonzero real $\beta$, $\left|\avg{e^{it\beta}}\right|
+\le 2/(H|\beta|)$. Distinct integers up to $B$ have logarithms
+separated by at least $1/B$. With $\sum_{n\le B}g(n)
+\le\sqrt{BS_B}$ this gives
+\begin{equation}\label{eq:denom}
+ \avg{|R|^2}=S_B(1+O(B^2/H)).
+\end{equation}
+In the product of \eqref{eq:Z} with $|R|^2$, the nonzero logarithms
+$\log(pm/n)$ have modulus at least $1/(BX^2)$.
+Their total normalized error is $O(B^2X^3/H)=o(1)$.
+
+For $p\in\mathcal P$ the diagonal $pm=n$ has normalized coefficient
+before the correction in \eqref{eq:denom}
+\begin{equation}\label{eq:diagonal}
+ \frac{g(p)}{S_B}\sum_{\substack{m\le B/p\\p\nmid m}}g(m)^2.
+\end{equation}
+Normalize the full square weights by $\prod_{p\in\mathcal P}(1+g(p)^2)$.
+Under this probability measure,
+\[
+ \E\log m=\sum_{p\in\mathcal P}\frac{g(p)^2\log p}{1+g(p)^2}
+ \ll_A \lambda^2 M^2\ell=\lambda^2 O_A(Y).
+\]
+Since $\log p=o(Y)$, Markov's inequality makes the probability of
+$m>B/p$ less than $1/4$ for small fixed $\lambda$ and large $T$.
+The probability of $p\mid m$ is $o(1)$ uniformly. As $S_B$ is bounded
+by the full product, \eqref{eq:diagonal} is at least $g(p)/2$.
+All these diagonal terms are positive. Partial summation gives
+\[
+ \sum_{p\in\mathcal P}\frac{f(h\log p)}p
+     =\int_A^{A+1}f(v)\frac{\mathrm dv}{v}+o(1)>0.
+\]
+Also $p/X=o(1)$ throughout the band. This proves the first inequality
+in \eqref{eq:prime}. The second follows from \eqref{eq:forced} and
+\eqref{eq:selection}.
+\end{proof}
+
+\section{Prime ratios near translated sets of frequencies}\label{sec:shift}
+We now work without the equality assumption. Write $W$ as a sum of
+exponentials with frequencies $\log(a/c)$ for reduced positive rational
+numbers $a/c$. The numerator and denominator are squarefree, formed
+from $\mathcal P$, and at most $B$. Denote the coefficients by $w_{a/c}$.
+By writing the original indices as $ad,cd$ and using \eqref{eq:denom},
+\begin{align}
+ w_1&=1+O(B^2/H),\qquad \sum_{a/c}w_{a/c}\le 2B,\nonumber\\
+ 0\le w_{a/c}&\le2\prod_{p\mid ac}g(p)
+ \le 2(ac)^{-2/5}\qquad(a\ne c).
+ \label{eq:ratio}
+\end{align}
+Indeed $g(p)\le p^{-2/5}$ for our choice of band and all large $T$.
+The distinct logarithms are separated by at least $B^{-2}$, by
+cross multiplication. For each real $\beta$ at most one lies within
+$H^{-1/2}$ of $-\beta$. Thus, if
+$P_\sigma(t)=\int e^{itv}\dd\sigma(v)$ for a finite complex measure,
+\begin{equation}\label{eq:TV}
+ |\avg{(W-1)P_\sigma}|
+ \ll (M L^{-A/2}+BH^{-1/2})\|\sigma\|_{\TV}.
+\end{equation}
+For a growing number of generators the absolute sum of Fourier
+coefficients may be too large for \eqref{eq:TV}. The next estimate
+uses the supremum of the original polynomial on the torus.
+
+\begin{lemma}[Uniform translation]\label{lem:translation}
+Suppose \eqref{eq:rank} holds. Fix $C_1,D_1,b>0$. Let $P$ be a Laurent
+polynomial in $m$ variables with each exponent in $[-L^{C_1},L^{C_1}]$
+and $\sup_{\mathbb T^m}|P|\le L^{D_1}$. Put
+$q_j(t)=e^{-i(t-t_0)\Omega_j}$. For all sufficiently large fixed $A$,
+\begin{equation}\label{eq:translate}
+ \sup_{\beta\in\R}
+ \left|\avg{(W-1)e^{it\beta}P(q(t))}\right|\ll_b L^{-b}
+\end{equation}
+uniformly in the real generators, the coefficients subject to these
+bounds, and the window.
+\end{lemma}
+
+\begin{proof}
+Put $R_0=C_2(m+1)\ell$, where $C_2$ is a large constant depending only
+on $C_1,D_1,b$. The sum of the absolute values of the coefficients is
+at most $e^{R_0}$ by the count of exponents and the torus bound.
+We have $R_0^2=o(Y)$. Fix $\beta$. Let $\mathcal Q$ consist of the
+nonunit ratios in \eqref{eq:ratio} with $\log(ac)\le10R_0$ for which
+at least one exponent vector $n$ of the polynomial satisfies
+\begin{equation}\label{eq:close}
+ |\log(a/c)+\beta-n\cdot\Omega|\le H^{-1/2}.
+\end{equation}
+First remove \emph{all} terms belonging to ratios in $\mathcal Q$
+from the sum, retaining them separately as integrals against the whole
+polynomial. For the other ratios the far pairs cost
+$O(e^{R_0}BH^{-1/2})$. The near pairs cost $O(e^{-3R_0})$, since for
+each exponent there is at most one such ratio, necessarily of height
+$\log(ac)>10R_0$. The correction for $w_1-1$ is at most
+$O(L^{D_1}B^2/H)$. These errors are $O(L^{-b})$.
+
+Choose one witness $n$ for each ratio in $\mathcal Q$. Regard a ratio
+as the integer vector of its prime exponents. Suppose $k=\lceil R_0\rceil$
+of these vectors are linearly independent over the rationals. Record,
+for each subset of these $k$ ratios, its cardinality and the sum of its
+witness vectors. For sufficiently large $C_2$ the number of possible
+records satisfies
+\[
+ (k+1)(1+2k L^{C_1})^m<2^k.
+\]
+Indeed $\log k\le\ell$ for large $T$, and the logarithm of the left
+side is bounded by a constant times $(m+1)\ell$. Equal records for
+two distinct subsets give a quotient $r_*$ of products which is
+different from one by independence. The cardinalities agree, so the
+translation $\beta$ cancels. Cancelling common factors of the subsets
+and using \eqref{eq:close} gives
+\[
+ e^{-10R_0 k}\le |\log r_*|\le 2k H^{-1/2}.
+\]
+The lower bound follows since both integers in the ratio are at most
+$e^{10R_0 k}$. This is impossible for $R_0^2=o(Y)$.
+
+The union $\mathcal S$ of the prime supports of a basis has cardinality
+$O(R_0^2)$, and all the ratios in $\mathcal Q$ are supported there.
+Each prime can occur with exponent $-1,0$ or $1$. Hence
+\[
+ \sum_{a/c\in\mathcal Q} w_{a/c}
+ \le2\left(\prod_{p\in\mathcal S}(1+2g(p))-1\right)
+ \ll R_0^2 M L^{-A/2}.
+\]
+For the last bound use $R_0^2\le L$, $M\le\sqrt L$ and large fixed $A$.
+The integral for each such ratio is at most $L^{D_1}$ in absolute
+value. Taking $A$ sufficiently large proves \eqref{eq:translate}.
+The support $\mathcal S$ was allowed to vary with $\beta$. The weight
+$W$ has been kept fixed.
+\end{proof}
+
+\begin{corollary}\label{cor:mix}
+The bound in \eqref{eq:translate} with the phase replaced by
+$P_\sigma(t)$ is $O_b(L^{-b}\|\sigma\|_{\TV})$.
+\end{corollary}
+\begin{proof}
+Integrate \eqref{eq:translate} against $\dd\sigma(\beta)$. Finiteness
+and the torus bound justify the interchange.
+\end{proof}
+
+
+\section{Choosing a window and normalizing the background}\label{sec:freeze}
+We first separate the size of a transfer from its action on ratios.
+The following variation estimate is uniform even for very large masses.
+
+\begin{lemma}[Short layers]\label{lem:short}
+Let $P$ be the transfer of a layer of length $d$ and finite flip mass,
+and put $R_P=P/U$. For $u=h,2h$ one has
+\begin{equation}\label{eq:variation}
+ \int_T^{2T}\norm{\partial_t R_P(u+it)}\dd t\ll1+Td .
+\end{equation}
+There exists a single window $I$ on which, for both lines and all layers,
+the sum of the variations of the normalized matrices is $\fast$.
+\end{lemma}
+
+\begin{proof}
+Introduce the matrix
+\[
+ S(z)=\frac1U\begin{pmatrix}1&-P_{12}\\ P_{21}&1\end{pmatrix}.
+\]
+If the right first coordinate and the left second coordinate are prescribed,
+$S$ gives the left first and right second coordinates. This follows by
+solving the first transfer equation and using $\det P=1$.
+Equation~\eqref{eq:flux} therefore gives $\|S\|\le1$ for $u\ge0$,
+with equality of input and output norms at $u=0$. Also
+$\det S=P_{22}/U$. Along the boundary $P_{22}(it)=\overline{U(it)}$
+by swapping the two states and conjugating.
+
+Let $\theta(t)$ be the continuous argument of $U(it)$ starting at zero.
+On the boundary $S^*\partial_u S$ is Hermitian by differentiating
+$S^*S=1_2$ in $t$ and using $\partial_t S=i\partial_u S$.
+It is negative semidefinite by one-sided contraction. Consequently
+\begin{equation}\label{eq:trace}
+ \norm{\partial_t S(it)}\le-\tr(S^*\partial_u S)(it)=2\theta'(t),
+\end{equation}
+where the trace follows by differentiating $\det S(it)=e^{-2i\theta(t)}$.
+This converts a norm integral into a phase increment.
+
+For input $(1,1)^{\mathsf t}$ at $it$, the coordinates remain conjugate
+and do not vanish, by invertibility. The argument $\alpha$ of the first
+coordinate, initially zero, satisfies
+\[
+ \mathrm d\alpha=t\,\mathrm dx-\sin(2\alpha)\,\mathrm d\kappa .
+\]
+For $t\ge0$ it stays nonnegative, by comparison with the zero subsolution.
+To cross each interval $[k\pi,k\pi+\pi/2]$ upwards costs at least $\pi/2$
+of free rotation, since the flip term is nonpositive there. More formally,
+compose $\alpha$ with the primitive of the indicator of the union of
+these intervals for $k\ge0$. The increase of the composite is at most
+$td$ and its value is at least $\alpha/2$ at the endpoint.
+The argument difference from $\theta$ at that endpoint is the continuous
+argument of $1+P_{12}/U$, of modulus at most $\pi/2$.
+It follows by symmetry and \eqref{eq:trace} that
+\[
+ \int_{-V}^V\norm{\partial_t S(it)}\dd t\ll 1+Vd .
+\]
+
+For each fixed layer, $\partial_t S$ is bounded in the right half-plane.
+Indeed $\|P'\|\le d e^{ud+\kappa(C)}$ by insertion and $|U|\ge e^{ud}$.
+Thus each entry of the derivative is a Poisson integral of its boundary
+values. The bound for the fixed layer only justifies this representation.
+For $|v|\le4T$ integrate the Poisson kernel first in $t$ and use the
+preceding boundary estimate. On dyadic shells $V<|v|\le2V$, $V\ge4T$,
+the integrated kernel is $O(uT/V^2)$. The sum of these bounds times
+$1+2Vd$ is $O(1+Td)$, independently of the mass. This also controls
+the derivative of $\det S$ because $S$ is contractive. The entries of
+$R_P$ are recovered from $S$ and $\det S$, giving \eqref{eq:variation}.
+
+Partition $[T,2T]$ into full intervals of length $H$, discarding a final
+remainder. The average sum of variations on the two lines is at most
+\[
+ C L^K(H/T+He^{-2Y})=\fast .
+\]
+Choose a window no worse than the average and keep it fixed throughout.
+\end{proof}
+
+\begin{lemma}[Background propagation]\label{lem:bg}
+On any subinterval $[a,b]$ of a background piece, a gap or a side interval,
+let $P_w$ denote the transfer of $w\,\mathrm dx$ alone. Set
+\[
+ \Phi(a,b)=u(b-a)+i\int_a^b\sqrt{t^2-w(v)^2}\dd v .
+\]
+Uniformly for $h\le u\le2h$ and $T\le t\le2T$,
+\begin{equation}\label{eq:diag}
+ e^{-\Phi(a,b)}P_w(b,a)=\diag(1,e^{-2\Phi(a,b)})+\fast .
+\end{equation}
+On the chosen window replacing the imaginary part of $\Phi$ by its
+tangent at $t_0$ costs $\fast$.
+\end{lemma}
+\begin{proof}
+For constant $w$, choose $k=\sqrt{z^2+w^2}$ near $z$.
+The eigenvectors $(1,\eta)^{\mathsf t},(-\eta,1)^{\mathsf t}$ with
+$\eta=w/(z+k)$ have eigenvalues $k,-k$. Their matrix differs from the
+identity by $O(\sup w/T)$ and its variation is $O(\TV(w)/T)$.
+Differentiation in $u$ from zero gives
+$k=u+i\sqrt{t^2-w^2}+O(u(\sup w/T)^2)$ uniformly. For step functions,
+factor the growth out of each diagonal propagator. The product of
+the intervening changes of basis differs in its effect from inserting
+identities by at most $\exp(O(\TV(w)/T))-1$ times the product of the
+diagonal norms. The latter is bounded by
+$\exp(O(uL(\sup w/T)^2))$. Endpoint factors cost $O(\sup w/T)$.
+Step approximation in $L^1$ with no increase in the variation bound
+proves \eqref{eq:diag} by continuous dependence of the integral equation.
+The second $t$ derivative of the phase is $O(L/T)$, so the Taylor
+error is $O(LH^2/T)=\fast$.
+\end{proof}
+
+A separating interval of length $a\ge100\ell^2$ sends every disk input
+to a ratio of modulus $O(e^{-2ha})+\fast=O(L^{-200})+\fast$,
+by \eqref{eq:diag}. Attaching it first to the accumulated left part
+costs $\fast$ in the join logarithm because its own row ratio is $\fast$.
+Attaching the next group costs $O(L^{-200})+\fast$.
+End background intervals, even short ones, have their own relevant
+ratios $\fast$. Their normalized log amplitudes are also $\fast$.
+There are $O(L)$ separating intervals by \eqref{eq:selection}.
+It follows that replacing $\calD$ by the sum over individual groups
+costs $o(1)$ pointwise. We will keep both side intervals of a group
+attached until Section~\ref{sec:side}.
+
+\section{An analytic estimate for the full ordered core}\label{sec:core}
+This section controls the logarithm before taking any Fourier
+coefficients. Fix one core and one of the two values of $u$.
+Divide each layer matrix by its own $U$ and each gap matrix by
+$e^{\Phi}$ for the gap. Write $F_u(t)$ for a logarithm of the $11$
+entry of this normalized product. Only its real part is needed for the
+true product. Thus
+\begin{equation}\label{eq:split}
+ D_{\rm core}=\sum_{\rm layers}D_{\rm layer}
+                         +\Re(F_h-F_{2h}).
+\end{equation}
+The sum of the layer contributions over all cores is bounded above by
+$hL^K e^{-2Y}=o(1)$ by Lemma~\ref{lem:insertion}. We need no lower
+bound on these terms.
+
+\subsection{Ordered perturbations of a gap}
+In gap $i$ replace $\gamma_i$ by $\alpha\gamma_i$ and denote the
+normalized difference from the exact background by $E_i(\alpha,t)$,
+suppressing $u$. This entire function vanishes at $\alpha=0$.
+For $n\ge1$ its coefficient of $\alpha^n$ is the ordered integral of
+\[
+ e^{-\Phi(a,b)}P_w(b,v_n)\bk P_w(v_n,v_{n-1})\bk
+       \cdots\bk P_w(v_1,a)
+\]
+against $n$ copies of $\gamma_i$. Here $a,b$ are the endpoints of
+the gap. The convention on the filled clock gives total integration
+mass $\gamma_i(I_i)^n/n!$, also for atoms. Additivity of $\Phi$ lets us
+distribute the scalar factor among every subinterval. By
+Lemma~\ref{lem:bg},
+\begin{align}
+ \norm{[\alpha^n]E_i}&\le C^{n+1}\gamma_i(I_i)^n/n!,\nonumber\\
+ \sup_{|\alpha|\le L^{\delta/2}}\norm{E_i(\alpha,t)}
+       &\ll L^{-\delta/2}d_i=o(hd_i).\label{eq:E}
+\end{align}
+For fixed $n$ each entry of the coefficient is, up to $\fast$,
+a Fourier transform of a measure of total variation $O_n(1)$.
+Indeed replace each normalized propagator by the tangent diagonal in
+\eqref{eq:diag}. For each ordered tuple every nonzero term is then
+one exponential in $t$ with coefficient of modulus at most one.
+Push the weighted product measure forward by the sum of its phase
+slopes. This procedure preserves the spatial order, including coincidences.
+
+\subsection{Stability with independent complex perturbations}
+Freeze every normalized layer $R_j$ at $u+it_0$. For gap $i$ replace
+its normalized background by
+\[
+ A_i(q)=\diag\left(1,e^{-2ud_i-2i\psi_i(t_0)}
+                      \prod_{j=1}^m q_j^{n_{ij}}\right),
+ \qquad \psi_i=\Im\Phi\ \text{on gap }i .
+\]
+With $q_j=e^{-i(t-t_0)\Omega_j}$ the replacement costs $\fast$ by
+\eqref{eq:phase}. The ordered product alternates the frozen $R_j$
+and $A_i(q)+E_i(\alpha,t)$, starting and ending with a layer.
+In this product $t$ in $E_i$ is held fixed when varying $q$.
+
+\begin{lemma}[Uniform logarithm]\label{lem:log}
+Put $\rho=L^{-3K-5}$, $\epsilon=L^{-5K-10}$.
+For $|\alpha|\le L^{\delta/2}$ and
+$e^{-\rho}\le |q_j|\le e^\rho$ the $11$ entry of the product above
+admits a single-valued holomorphic logarithm, bounded by
+$C L^K(1+\ell)$. This holds on a neighborhood of the displayed
+closed domain and remains true after adding independent complex
+errors of modulus at most $\epsilon$ to each matrix entry.
+The same bound holds with all $E_i$ set to zero and independent
+matrix variables of entrywise size at most $\epsilon$ added in the gaps.
+\end{lemma}
+\begin{proof}
+Set $\eta_0=hL^{-K}$, so $\epsilon/\eta_0^2=o(\eta_0)$.
+The modulus of the second diagonal entry in $A_i$ is bounded by
+$\exp(-2hd_i+L^K\rho)\le 1-hd_i$ for all sufficiently large $T$.
+Here $hd_i\le h=o(1)$ and $L^K\rho=o(\eta_0)$.
+The gap perturbation, including the entrywise errors, has operator
+norm $o(hd_i)$ by \eqref{eq:E}.
+
+We give the induction explicitly. Suppose a gap receives $(1,v)^{\mathsf t}$
+with $|v|\le1+\eta_0/8$. Its first output coordinate is
+$1+o(hd_i)$, and the second has modulus at most
+$(1-hd_i)(1+\eta_0/8)+o(hd_i)$. Their ratio has modulus at most
+$1-hd_i/2$. The following unperturbed layer has first output
+$1+(R_j)_{12}v_{\rm in}$ of real part at least $\eta_0/2$, and
+its output ratio has modulus at most one by \eqref{eq:flux}.
+The entries of $R_j$ have modulus at most one, by the scattering
+matrix and its determinant. An entrywise perturbation of size
+$\epsilon$ keeps the real part at least $\eta_0/3$ and changes
+the ratio by $O(\epsilon/\eta_0^2)\le\eta_0/8$. This returns precisely
+the input bound for the next gap. The initial layer has input ratio zero.
+The last layer needs only its first coordinate bound. The induction
+uses the same constants at every step, irrespective of the layer masses.
+
+At every step take the principal logarithm of the first coordinate
+produced from the normalized input. Its real part is bounded in modulus
+by $O(1+|\log\eta_0|)$ and its imaginary part by $\pi/2$.
+The sum of these logarithms exponentiates to the required entry.
+Each summand is holomorphic by the strictly positive real part of its
+argument. This explicit branch also handles the nonsimply connected
+annuli. Summation proves the assertion. Removing $E_i$ only decreases
+the required perturbation budget.
+\end{proof}
+
+The $\fast$ errors from freezing layers and replacing the background
+can be restored inside the error disks of Lemma~\ref{lem:log}. On the
+inner half disks the Cauchy derivative bound is
+$O(L^K(1+\ell)/\epsilon)$ per entry. There are $O(L^K)$ entries in
+all factors. Telescoping their changes still costs $\fast$ in the
+logarithm. Thus the real part of the holomorphic model at $\alpha=1$
+agrees with the true $\Re F_u(t)$ up to $\fast$.
+This comparison does not replace a large unnormalized transfer by a
+nearby matrix.
+
+\subsection{Coefficient extraction}
+Choose a fixed integer $N>4(K+4)/\delta$. The Cauchy bound on the
+$\alpha$ disk gives a truncation error at one bounded per core by
+\begin{equation}\label{eq:trunc}
+ O\left(L^K(1+\ell)L^{-\delta(N+1)/2}\right)=o(L^{-2}).
+\end{equation}
+There are $O(L)$ cores by separation and \eqref{eq:selection}.
+For the coefficients up to degree $N$, first regard the gap additions
+as independent matrix variables $V_i$. Expand the logarithm in their
+entries at zero through total degree $N$. This is a coefficient
+identity at zero. One need not evaluate this particular multivariate
+series at $V_i=E_i(1,t)$. Since every $E_i$ has zero constant term,
+formal substitution recovers all the desired $\alpha$ coefficients.
+The Cauchy bounds with the independent entry disks give
+\[
+ C_N L^{K+1+(5K+10)N}
+\]
+as an upper bound for each coefficient on the entire polyannulus.
+There are at most $O_N((1+4L^K)^N)$ coefficients per core. Inserting
+the finite coefficients from \eqref{eq:E} yields polynomially many
+terms of the form
+\begin{equation}\label{eq:mixed}
+                 P(q(t))P_\sigma(t),\qquad
+ \sup_{\text{polyannulus}}|P|\le L^{D_1},\qquad
+ \|\sigma\|_{\TV}\le C_N ,
+\end{equation}
+for a fixed $D_1$. Here $P$ is still holomorphic on the polyannulus.
+Products of Fourier transforms correspond to convolutions of measures.
+The replacement errors from \eqref{eq:E} have been estimated using the
+supremum bound on $P$, before taking its Laurent expansion.
+
+For fixed $m$, the Laurent coefficients at exponent $a$ are bounded by
+$L^{D_1}\exp(-\rho\|a\|_1/2)$ by Cauchy's formula. Their absolute sum is
+$O_m(L^{D_1}\rho^{-m})$. Thus the full sum of log interactions in
+\eqref{eq:split}, with the two lines subtracted and real parts taken,
+equals $P_{\sigma_0}+o(1)$ with $\|\sigma_0\|_{\TV}\le L^{D_2}$ for
+some fixed $D_2$. Equation~\eqref{eq:TV} applies directly for large $A$.
+
+For growing $m$, truncate instead to $|a_j|\le L^{3K+9}$ in every
+coordinate. By reserving half the exponential decay for the tail,
+its supremum is bounded by
+\[
+ L^{D_1}\exp\{O(m\log(1/\rho))-\rho L^{3K+9}/4\}=\fast .
+\]
+The truncated polynomial still has a polynomial torus bound.
+Use Corollary~\ref{cor:mix} with $b$ exceeding the fixed exponent in the
+number of terms by at least two. Choosing $A$ sufficiently large gives
+in either case
+\begin{equation}\label{eq:fluct}
+ \avg{(W-1)\sum_{\rm cores}\Re(F_h-F_{2h})}=o(1).
+\end{equation}
+Pointwise errors cost at most twice their supremum because $W$ is
+nonnegative with mean one. This argument avoids multiplying a
+superpolynomial sum of Laurent coefficients by an unspecified $\fast$
+error.
+
+\subsection{The zero frequency}
+We return to the actual transfer. For a holomorphic logarithm $f$ on
+the rectangle with vertical sides $h$ and $2h$, Cauchy--Riemann gives
+\begin{equation}\label{eq:CR}
+ \avg{\Re f(h+it)-\Re f(2h+it)}
+  =-\frac1H\int_h^{2h}
+       \big(\Im f(u+i(t_0+H))-\Im f(u+it_0)\big)\dd u .
+\end{equation}
+Factor each true core entry into its individual piece entries and successive
+join factors. Each join logarithm costs $O(h/H)$ by \eqref{eq:CR}.
+For a gap $i$, compare its actual entry to the background entry $U_{w,i}$.
+Equations~\eqref{eq:diag} and \eqref{eq:E}, with $\alpha=1$, give
+$U_i/U_{w,i}=1+O(L^{-\delta}d_i)$ throughout this rectangle. Its logarithm
+also costs $O(h/H)$. The remaining background has normalized real
+logarithm $\fast$ by \eqref{eq:diag}. No holomorphic extension of the
+approximate phase $\Phi$ is used here. There are at most $L^K$ pieces
+and $L^Kh/H=o(1)$. Hence the uniform mean of the interaction sum in
+\eqref{eq:fluct} is $o(1)$. Equations~\eqref{eq:split} and
+\eqref{eq:fluct} prove
+\begin{equation}\label{eq:corebound}
+                    \avg{W\sum_{\rm cores}D_{\rm core}}\le o(1).
+\end{equation}
+
+
+\section{Side intervals and completion of the proof}\label{sec:side}
+The density and the side measure can occupy the same set. We use
+an ordered product estimate on their common clock. We first give the
+deterministic inequality, including the case of a large product.
+
+\begin{lemma}[A binary partition bound]\label{lem:tree}
+Let $V$ be the ordered exponential of a matrix increment on a compact
+interval with a continuous clock. In a binary partition with $k$ levels
+including the root and leaves, let $S_U$ be the integral of the increment
+on node $U$. Let $b_U$ bound its total norm variation on each leaf. Set
+\[
+ Q=\sum_U\norm{S_U}^2+\sum_{\text{leaves }U}b_U^2 .
+\]
+There exist absolute constants $c,C>0$ such that
+\begin{align}
+ kQ\le c &\quad\Longrightarrow\quad
+     \norm{V-1_2-S_{\rm root}}\le C Q,\label{eq:tree-small}\\
+ kQ>c &\quad\Longrightarrow\quad \log^+\norm V\le C kQ
+ \quad\text{if }\max_{\text{leaves }U}2b_U^2\le c/k.
+ \label{eq:tree-large}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $V_U=1_2+S_U+R_U$ for the product on a node. The remainder of
+a leaf of variation at most one has norm at most $C b_U^2$ by its
+ordered series. At a parent with left and right children $l,r$,
+\[
+ R_U=R_l+R_r+(S_r+R_r)(S_l+R_l).
+\]
+Let $e_U$ be the norm of the last product at internal nodes and
+$\|R_U\|$ at leaves. Put $E=\sum_U e_U$. The norm of each $R_U$
+is at most the sum of the $e$'s in its subtree. The subtrees at
+any one level are disjoint, so $\sum_U\|R_U\|^2\le kE^2$.
+The inequality $2ab\le a^2+b^2$ now gives
+$E\le C_1Q+C_2kE^2$. Scale the entire increment by $\tau\in[0,1]$.
+The same argument has $\tau^2Q$ in place of $Q$, and $E(\tau)$ is
+continuous from zero. For $4C_1C_2kQ<1$ it cannot cross $2C_1Q$
+when $Q>0$. The case $Q=0$ is immediate.
+
+In the other case split a node whenever its subtree sum $Q_U$ exceeds
+$c/k$. By the leaf assumption this terminates. At most $kQ/c$ nodes
+are split at each level, so there are at most $1+k^2Q/c$ final pieces.
+The small case gives $\log^+\|V_U\|\ll\sqrt{Q_U}$ on each.
+Their subtree sums add to at most $Q$. Cauchy--Schwarz gives the
+bound $O(\sqrt{Q(1+k^2Q/c)})=O(kQ)$.
+\end{proof}
+
+On $J_j=[a_j,b_j]$ take $P_w(v,a_j)$ as the background and use the
+increment
+\[
+ B_w(v)\,\mathrm d\nu_j(v),\qquad
+ B_w(v)=P_w(v,a_j)^{-1}\bk P_w(v,a_j).
+\]
+The actual product is $P_w(b_j,a_j)V$. Both background norms and
+inverse norms are bounded by a constant depending only on $C_0$ by
+\eqref{eq:diag}, since $u|J_j|\le2C_0$. Use the clock
+$\mathrm dx+\mathrm d\nu_j$, dividing in half at each step to depth
+$\lceil20(K+10)\log_2 L\rceil$. For the leaves take
+$b_U=C\ \nu_j(U)$ with $C$ bounding $\|B_w\|$. Filled atoms may be
+split. The leaf-square sum is $O(L^{2K}2^{-(k-1)})$, and the leaf
+assumption of Lemma~\ref{lem:tree} holds for large $T$.
+Let $Q_j$ be the sum of the two values of $Q$ on the two lines.
+
+\begin{lemma}\label{lem:moment}
+For sufficiently large fixed $A$ in \eqref{eq:weight},
+\begin{equation}\label{eq:tree-average}
+                     \avg{W Q_j}\ll \ell(E_j+L^{-4K-10}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At one level bound the squared matrix norms by the sums of squared
+moduli of their entries. By \eqref{eq:diag}, $B_w$ has, up to $\fast$,
+zero diagonal and off-diagonal entries $\exp(\pm2\Phi(a_j,v))$.
+Replacing the phases by their tangents introduces a further $\fast$
+error. For each entry the pointwise error in its node integral is
+$\fast\,\nu_j(U)$, so after squaring and adding at a fixed level the
+total error is still $\fast$. The slopes are $\pm y_j(v)$.
+
+Dominate the uniform density of the window by a constant times the
+Gaussian density centered at its midpoint with standard deviation $H$.
+The multiplier $W$ is nonnegative everywhere. Extend just the tangent
+expressions to the full real line for this integration. In the expanded
+square a pair of clock positions contributes if it belongs to the same
+node. Summing the corresponding indicators at one level gives at most
+one, even for a split atom. The constant coefficient of $W$ therefore
+costs $O(E_j)$ after Gaussian integration. For a given pair the nonconstant
+frequencies have at most one reduced ratio within $H^{-1/2}$ of the
+required shift. By \eqref{eq:ratio}, the additional cost is
+\[
+ O\left(L^{2K}(M L^{-A/2}+B e^{-H/2})\right).
+\]
+Take $A>20(K+10)$ as well as large enough for the core estimate.
+Sum the levels, then add the leaf bound, proving \eqref{eq:tree-average}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+First suppose $k Q_j\le c$. The normalized side transfer differs from
+the diagonal background in \eqref{eq:diag} by
+$O(\sqrt{Q_j})+\fast$ according to \eqref{eq:tree-small}. Both its
+row and column ratios have that bound. Its own normalized real
+logarithms satisfy the same estimate. When detaching this outside piece
+from its group, the other ratio in $1+lr$ has modulus at most one,
+regardless of all the layers and the opposite side interval.
+The cost of the detachment, including the side contribution, is therefore
+$O(\sqrt{Q_j})+\fast$.
+
+If $kQ_j>c$, each actual normalized real logarithm is nonnegative by
+\eqref{eq:flux} and at most $O(1+kQ_j)$ by the two cases of
+Lemma~\ref{lem:tree}, applied separately on each line. The join costs
+$O(1)$ in the two-line difference by Lemma~\ref{lem:cut}'s argument.
+All these costs are $O(kQ_j)$. Detach the sides one at a time from
+the outer ends. The decision between the estimates can depend on $t$,
+since the core that remains is always the same.
+
+Using $\avg W=1$, Cauchy--Schwarz and \eqref{eq:tree-average}, the
+weighted absolute cost of removing the side intervals is at most
+\[
+ C\sum_j\left(\sqrt{\ell E_j}+\ell^2E_j\right)+o(1)=o(M).
+\]
+This also covers an empty collection of side intervals. Apply the
+separation estimate following Lemma~\ref{lem:bg} and
+\eqref{eq:corebound} to conclude $\avg{W\calD}\le o(M)$.
+Lemma~\ref{lem:prime} contradicts this conclusion under $G=F$.
+The weight and the interval in the two estimates coincide. All
+properties used to obtain the upper bound were independent of equality.
+\end{proof}
+
+\section{A family of dense grids}\label{sec:grid}
+We give a fixed example to distinguish the complexity of the delays from
+the amount of flip mass. The background on $[0,\infty)$ satisfies,
+for constants $c,C>0$ and all $b\ge1$,
+\begin{equation}\label{eq:w0}
+ w_0(v)\ge c e^{2v},\qquad
+ \sup_{[0,b]}w_0+\TV_{[0,b]}(w_0)\le C(1+b)^C e^{2b}.
+\end{equation}
+For instance take $w_0(v)=4\pi e^{2v}-7/2$. Use all sufficiently
+large integers $j$, and set
+\[
+ x=j^{5/4},\qquad N_x=\lfloor x^{16}\rfloor,\qquad
+ v_{xi}=x+i/N_x\quad(0\le i<N_x),\qquad \epsilon_x=e^{-x^3}.
+\]
+
+\begin{theorem}\label{th:grid}
+In addition to $w_0\,\mathrm dv$, put arbitrary finite nonnegative
+measures on the intervals $[v_{xi}-\epsilon_x,v_{xi}+\epsilon_x]$.
+The following additional nonnegative measures are allowed simultaneously.
+\begin{enumerate}
+\item In each intervening gap the extra mass is at most
+$C x^{-1/20}/N_x$.
+\item In $[x-1,x-\epsilon_x]$ the extra mass is at most $Cx^{-1}$.
+\item For each prime $x^{12}\le p\le x^{20}$, within distance $x^{-40}$
+of $x+\tfrac12\log p$, one may add mass at most $Cx^{-3/4}/\sqrt p$.
+\end{enumerate}
+Use each endpoint mass only once. All choices are made once for the
+whole half-line. The resulting free transform exists and differs from
+$F$. This component also rules out equality for a convergent product
+with other independent components.
+\end{theorem}
+
+\begin{proof}
+Let the sign change at the points of a Poisson random measure of
+intensity $\kappa$, taking the parity at an atom. Equivalently use
+a rate-one Poisson process in accumulated flip mass. Its covariance
+between $v<v'$ is $\exp(-2\kappa((v,v']))$. The unweighted mass
+integral of the sign up to $b$ has transform \eqref{eq:free}, by the
+transition rule. By \eqref{eq:w0} the variance of the integral over
+$[b,b']$ is bounded by
+\[
+ 2\int_b^\infty\int_v^\infty e^{-2c e^{2v}(v'-v)}\dd v'\dd v
+ \ll e^{-2b}.
+\]
+The ordered moment argument in \eqref{eq:moment} applies to this
+time change, giving locally uniform convergence of transforms.
+
+Take $Y=L^{9/50}$ and $V=L/2$. Choose arbitrarily large $L$ such that
+$|V-x|>20Y$ for every center $x$. In $[R,2R]$ the total excluded length
+is $O(R^{4/5+9/50})=o(R)$. Consecutive centers are separated by
+$\asymp x^{1/5}$, whereas the whole group occupies $O(\log x)$.
+Choose a point $a$ between groups in $[L^{7/100},2L^{7/100}]$.
+Use the single segment $[a,V-\ell^4]$. Then
+\[
+ h(a+\ell^4)=o(M),\qquad M=L^{9/100}/\sqrt\ell .
+\]
+All included groups are complete and separated by more than $100\ell^2$
+for sufficiently large $L$. On the selected interval
+$(\sup w_0+\TV(w_0))/T\ll L^C e^{-2\ell^4}=\fast$.
+
+The first included center already has $x^3\ge L^{21/100}$,
+so the layer lengths $2\epsilon_x$ are at most $e^{-2Y}$.
+The gap lengths are $1/N_x-2\epsilon_x$.
+With $K=30$ and $\delta=1/400$, the piece count and the gap length
+bounds hold. The ratio of extra mass to gap length is
+$O(x^{-1/20})=O(L^{-7/2000})\le L^{-\delta}$ eventually.
+For every included core, $x\le V-20Y$, so $w_0/T\ll L^C e^{-40Y}$
+throughout its gaps. We obtain
+\begin{equation}\label{eq:gridfreq}
+ \omega_i(t_0)=2/N_x+O(e^{-x^3}+L^{2C}e^{-80Y}).
+\end{equation}
+Multiplying the error by $H$ still gives $\fast$. Thus one generator
+suffices in each core. The phases at $t_0$ need not agree across the
+core. Their constants were retained in the diagonal matrices $A_i$.
+
+Take a right side interval from the end of the core to
+$x+10\log x+1$. Its extra mass is $O(x^{10})$ even by summing over
+integers. Distinct prime centers have spacing $\gg x^{-20}$ and
+$y_j'\ge2$ almost everywhere. In \eqref{eq:energy} the contributions
+from distinct centers together are $\fast$, since $H$ dominates every
+fixed power of $L$. For the same center bound the kernel by one. This gives
+\[
+ E_{\rm right}\ll x^{-3/2}
+ \sum_{x^{12}\le p\le x^{20}}\frac1p+\fast\ll x^{-3/2}+\fast,
+ \qquad E_{\rm left}\ll x^{-2}.
+\]
+The prime sum is bounded by partial summation. Since $x=j^{5/4}$,
+\[
+ \sum_j\sqrt{\ell E_j}\ll\sqrt\ell(1+L^{1/20}),\qquad
+ \ell^2\sum_j E_j\ll\ell^2 .
+\]
+Both estimates are $o(M)$. Theorem~\ref{th:main} now applies.
+\end{proof}
+
+\begin{corollary}\label{cor:irregular}
+In each original core near $x$ one may add $O(x^{1/25})$ layers with
+the same radius, whose centers have distance at least $x^{-25}$ from
+each other and the old centers. Keep the new layers within the original
+core. In a resulting gap of length $d$, allow extra mass at most $C x^{-1/20}d$. The conclusion
+of Theorem~\ref{th:grid} persists.
+\end{corollary}
+\begin{proof}
+Keep the generator for the unchanged gaps and use one new generator
+for the exact slope of each changed gap. At most twice the number
+of inserted layers is needed in addition to the old generator.
+The resulting bound $O(1+L^{1/25})$ is $o(L^{9/100}/\ell)$.
+The shortest new gap exceeds $L^{-30}$ for large $L$, and the same
+comparison of $x^{-1/20}$ with $L^{-1/400}$ gives \eqref{eq:weak}.
+All side estimates
+are unchanged.
+\end{proof}
+
+\subsection{Additive energies in the example}
+For a pushforward measure $\mu$ in delay coordinates define
+\[
+ \mathcal E_r(\mu)=
+ \int \exp\left(-\frac{H^2}{2}
+   \left(\sum_{i=1}^r y_i-\sum_{i=r+1}^{2r}y_i\right)^2\right)
+                     \prod_{i=1}^{2r}\mathrm d\mu(y_i).
+\]
+In each original layer place mass $x^8/N_x$. For $L/8\le x\le L/6$
+push this extra measure forward by the background delay coordinate
+in \eqref{eq:energy} started at the left of the core.
+Across the entire unit interval the slope differs from two by at most
+$O(L^{2C}e^{-4L/3+O(1)})$. This and $\epsilon_x$ are $o(H^{-1})$.
+Thus even the same-layer terms give $\mathcal E_1\gg x^{16}/N_x$
+in each such core. Their sum is $\gg L^{4/5}$.
+For fixed $r$ there are at most $rN_x$ possible sums of $r$ layer
+indices. Equal index sums give kernel $1-o(1)$ uniformly.
+Cauchy--Schwarz applied to the masses of these sums yields
+\begin{equation}\label{eq:diverge}
+ \mathcal E_r\gg_r \frac{x^{16r}}{N_x},\qquad
+ \mathcal E_r^{1/(2r)}\gg_r x^{8-8/r}.
+\end{equation}
+Hence a small-energy assumption on all layers would miss this example.
+The side condition \eqref{eq:side} is consistent with \eqref{eq:diverge}
+because it does not count the core.
+
+
+\section{What contraction alone permits}\label{sec:limits}
+For two atoms of strengths $b_1,b_2$ with a free gap $d$, multiplication
+gives, with $r_j=\tanh b_j$,
+\begin{equation}\label{eq:two}
+ U=e^{zd}\cosh b_1\cosh b_2(1+r_1r_2e^{-2zd}).
+\end{equation}
+At $d=\frac12\log p$ the first cosine coefficient of $D_C$ is
+$r_1 r_2(p^{-h}-p^{-2h})$. It increases to a positive limit as the two
+masses grow, even though transmission through either atom tends to zero.
+
+This statement extends to a finite list of distinct primes.
+Use $n+1$ atoms with successive free gaps $d_j=\frac12\log p_j$.
+Divide the $11$ entry by $e^{z\sum d_j}\prod\cosh b_j$.
+The result $P$ is multiaffine in $X_j=e^{-2zd_j}$ and has constant
+term one. On the open unit polydisk it has no zeros. Indeed the
+normalized atom preserves the disk and each intervening multiplier
+strictly contracts it, so no first coordinate in the recursion vanishes.
+With only the $j$th variable nonzero the polynomial is
+$1+r_jr_{j+1}X_j$. Thus the corresponding linear coefficient of
+$\log P$ is $r_jr_{j+1}$. The series converges absolutely on the smaller
+polydisks used by the two lines. Unique factorization rules out any
+other monomial at the same frequency. The $n$ first coefficients therefore
+occur simultaneously, with independent prime logarithms.
+
+The construction costs total length $\tfrac12\sum_j\log p_j$.
+For $p_j\ge L^A$ and $J\le L$ it permits at most $2L/(A\ell)$
+such direct gaps. This count does not control repeated use of the same
+lengths by different paths. Replacing each atom by a nonnegative
+continuous density in a shrinking neighborhood preserves the transform
+in the limit on any fixed compact set, by the ordered kernel argument in
+Proposition~\ref{prop:limit}. This does not justify a limit uniform in
+an unbounded frequency range.
+
+The distinction also appears in \eqref{eq:insert}. If one only uses
+the disk constraints and takes $l=r=ia$ for $0<a<1$, the modulus of the
+insertion derivative becomes $2a/(1-a^2)$. A positive integral for
+the length derivative by itself does not give pointwise smallness of
+this response. Our proof uses the individual gap budget \eqref{eq:weak}
+and the arithmetic restriction \eqref{eq:rank}. Deriving comparable
+control for every limiting family is an open step in this approach.
+
+\section{Finite verification and data availability}\label{sec:data}
+The accompanying program uses exact rational arithmetic for the two
+enumerations and 90 decimal digits for the analytic comparisons.
+These tests are separate from the large-height arguments.
+Table~\ref{tab:tests} records the reference run.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Finite checks. Numerical thresholds here describe the observed run.}
+\label{tab:tests}
+\begin{tabular}{@{}p{.31\linewidth}p{.37\linewidth}p{.24\linewidth}@{}}
+\toprule
+Calculation & Input & Result\\
+\midrule
+Two identities in \eqref{eq:insert} & Six atoms, 82 complex arguments &
+Errors below $10^{-75}$\\
+Grid polynomial & Eight gaps, 256 paths & Nine exact coefficients\\
+Weak insertion series & 96 strong layers, four arguments &
+Residual below $1.84\cdot10^{-13}$\\
+First cosine coefficients & $p=3,5,11$ on coordinate axes &
+Errors below $10^{-65}$\\
+Reduced ratios and \eqref{eq:diagonal} & Five primes, cutoff 100 &
+127 exact ratios\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the insertion test the derivatives of the finite matrix product are
+computed by numerical differentiation. In a free gap the integrand in
+the first identity is constant, so its midpoint value suffices.
+For the strong layers the real masses range from 40 to 42. We sample
+the log recursion at 48 points on $|\alpha|=2$, estimate the first five
+Taylor coefficients and evaluate their sum at one. The residual includes
+both quadrature and truncation errors. The smallest value of
+$1-\tanh b$ in this calculation is about $6.61\cdot10^{-37}$.
+The precision matters because binary64 arithmetic rounds these reflection
+ratios to one. None of the experiments provides a rigorous tail enclosure.
+
+For the cosine comparison we project to one variable at a time and
+use 256 equidistant points on its unit circle, with the radial weights
+from the two lines included. At $h=0.28$ and masses $(2,0.7,1.3,2.4)$
+the three values, rounded to eight places, are $0.11342617$,
+$0.12039337$ and $0.21181152$. The rational test uses weights $1/p$
+for $p=3,5,7,11,13$ and checks the discrete square normalization before
+window averaging.
+
+\paragraph{Reproduction archive.}
+The \href{https://github.com/serabing-hash/chatgpt/tree/f1b6940a348e2c02251daced25f96e2fc3c17ec8/xi-transfer/v1.0.0}{versioned code, input parameters, reference output and instructions}
+are available at the following immutable Git revision.
+\begin{center}\small
+\url{https://github.com/serabing-hash/chatgpt/tree/f1b6940a348e2c02251daced25f96e2fc3c17ec8/xi-transfer/v1.0.0}
+\end{center}
+The entry point is \texttt{python replay.py}. The scripts contain all
+inputs. No zeta-zero data or external observations are required.
+
+\paragraph{Preparation and license.}
+AI assistance was used for mathematical drafting, computational checks
+and typesetting. The calculations do not constitute an independent
+proof review. The paper and original accompanying code and data are
+licensed under
+\href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}.
+\copyright\ 2026 Jongmin Choi.
+
+\begin{thebibliography}{9}
+\bibitem{goldstein}
+S.~Goldstein,
+On diffusion by discontinuous movements, and on the telegraph equation,
+\emph{Quarterly Journal of Mechanics and Applied Mathematics}
+\textbf{4} (1951), 129--156.
+\href{https://doi.org/10.1093/qjmam/4.2.129}{doi:10.1093/qjmam/4.2.129}.
+
+\bibitem{ly}
+T.~D. Lee and C.~N. Yang,
+Statistical theory of equations of state and phase transitions.
+II. Lattice gas and Ising model,
+\emph{Physical Review} \textbf{87} (1952), 410--419.
+\href{https://doi.org/10.1103/PhysRev.87.410}{doi:10.1103/PhysRev.87.410}.
+
+\bibitem{nw}
+C.~M. Newman and W.~Wu,
+Lee--Yang property and Gaussian multiplicative chaos,
+\emph{Communications in Mathematical Physics} \textbf{369} (2019), 153--170.
+\href{https://doi.org/10.1007/s00220-019-03453-0}{doi:10.1007/s00220-019-03453-0}.
+
+\bibitem{dlmf}
+National Institute of Standards and Technology,
+\emph{NIST Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/5.11}{Section 5.11},
+\href{https://dlmf.nist.gov/25.2}{Section 25.2},
+\href{https://dlmf.nist.gov/25.4}{Section 25.4} and
+\href{https://dlmf.nist.gov/27.12}{Section 27.12}.
+
+\bibitem{sound}
+K.~Soundararajan,
+Extreme values of zeta and $L$-functions,
+\emph{Mathematische Annalen} \textbf{342} (2008), 467--486.
+\href{https://doi.org/10.1007/s00208-008-0243-2}{doi:10.1007/s00208-008-0243-2}.
+
+\bibitem{stein}
+E.~M. Stein and R.~Shakarchi,
+\emph{Complex Analysis},
+Princeton Lectures in Analysis, vol.~II,
+Princeton University Press, Princeton, NJ, 2003.
+\href{https://press.princeton.edu/books/hardcover/9780691113852/complex-analysis}{ISBN 978-0-691-11385-2}.
+\end{thebibliography}
+\end{document}
