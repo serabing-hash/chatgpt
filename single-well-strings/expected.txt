@@ -1,0 +1,7 @@
+mode 3 diagonal 1/2 off_norm_squared 201/4 gap 4747/989 error 459/4747000
+mode 5 diagonal 0 off_norm_squared 101/2 gap 8351/989 error 51/334040
+lambda_5/lambda_3 lower bound 26438789993/9515579862 excess 19871129/28546739586
+A rank checks 10000 triples 161700 best product 7/9 uniform bound tests 300
+B rank checks 10000 triples 161700 best product 7/9 uniform bound tests 300
+C rank checks 10000 triples 161700 best product 7/9 uniform bound tests 300
+PASS: exact arithmetic and specified finite checks.
