@@ -1,0 +1,4 @@
+D={2,5} transition floors 967 620 421 299 220
+Exact sign tests for all 16 subsets of {2,3,4,5} passed.
+Floating point pairs with the predicted parity: 50880
+Infinite-index conclusions rely on the proof, not the numerical tests.
