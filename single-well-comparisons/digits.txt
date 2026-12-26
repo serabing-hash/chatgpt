@@ -1,0 +1,4 @@
+B=16, depth=7, intervals checked=1024
+B=32, depth=5, intervals checked=6144
+B=64, depth=4, intervals checked=20480
+B=128, depth=3, intervals checked=16384
