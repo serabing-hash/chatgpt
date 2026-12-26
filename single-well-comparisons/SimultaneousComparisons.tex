@@ -1,0 +1,610 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs}
+\usepackage[margin=31mm,headheight=17pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18344E}
+\definecolor{teal}{HTML}{006662}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Simultaneous eigenvalue comparisons for symmetric single-well strings},pdfauthor={Jongmin Choi}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Jongmin Choi}
+\fancyhead[R]{\small\color{teal}Symmetric single-well strings}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathcal R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\mean}{\mathfrak m}
+\newcommand{\wh}{\widehat}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\repository}{\url{https://github.com/serabing-hash/chatgpt/tree/main/single-well-comparisons}}
+\title{\color{ink}\bfseries Simultaneous eigenvalue comparisons for symmetric single-well strings}
+\author{Jongmin Choi\\
+\small Independent Researcher, Seoul, Korea\\
+\small\texttt{24ping@naver.com}\\
+\small ORCID iD: \href{https://orcid.org/0009-0008-7448-514X}{0009-0008-7448-514X}}
+\date{\small 26 December 2026 \quad $\cdot$ \quad Preprint, version 1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a string with fixed ends, call an index $m$ a record if the ratio
+$\lambda_n/\lambda_m$ strictly exceeds $(n/m)^2$ for every $n>m$.
+We classify the record sets of positive real analytic symmetric single-well
+densities. They are precisely the finite subsets of the integers from two
+onwards. One can require the opposite strict comparison at every other
+index, while keeping the density arbitrarily close to a constant in any
+fixed $C^k$ norm. The construction uses a Neumann ground state and a
+Dirichlet perturbation estimate uniform in the mode number.
+
+Absolute continuity of the density derivative forces finiteness. A continuous
+derivative of bounded variation forces zero upper Banach density, yet
+infinitely many records are possible with any prescribed H\"older exponent
+of the derivative below one. Finally, a Lipschitz example with a single
+corner has exactly the even indices as records. These results concern the
+ordering of a single normalized spectrum.
+\end{abstract}
+\noindent\textbf{Keywords.} Vibrating string, eigenvalue ratios, single-well density,
+Liouville transformation, Fourier coefficients of measures.
+
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification.} 34L15, 34B24, 34L20.
+
+\newpage
+\section{Comparisons for one fixed string}
+A uniform string has frequencies in integer proportion. For a variable
+density the direction in which a ratio moves can depend on both ranks.
+A natural inverse question is whether a single choice of the density can
+control the direction of infinitely many comparisons at once. We study
+this question under a symmetry and a monotonicity constraint.
+
+On $[0,1]$ consider $-u''=\lambda\rho u$ with $u(0)=u(1)=0$. Assume $\rho$ is positive, continuous, symmetric about $1/2$, and nonincreasing on the left half. Call the well strict if it is strictly decreasing there. Write $0<\lambda_1<\lambda_2<\cdots$ and set
+\begin{equation}\label{rec}
+ A_j=\lambda_j/j^2,\qquad
+ \R(\rho)=\{m\ge1:A_n>A_m\ \text{for every }n>m\}.
+\end{equation}
+Here $\mathbb N=\{1,2,\ldots\}$. We use the term \emph{record} for a strict
+minimum relative to all later terms, as specified by \eqref{rec}.
+Membership means $\lambda_n/\lambda_m>(n/m)^2$ for all $n>m$. For frequencies $\sqrt{\lambda_j}$ the threshold is $n/m$. By the symmetric first-mode comparison of Kiss \cite[Thm.~1.2]{K}, $1$ cannot belong to $\R$. No first-mode theorem is needed in the constructions below.
+
+\subsection{The order to be prescribed}
+To see the distinction between the record set and the full order, take
+$D=\{2,5\}$. Asking for exactly these records leaves open the relative
+order of $A_3$ and $A_4$. We shall obtain
+\[
+ A_2<A_5<A_n<A_4<A_3<A_1\qquad(n\ge6),
+ \qquad A_{n+1}<A_n\quad(n\ge6).
+\]
+The infinitely many terms beginning with $A_6$ fit between two prescribed
+levels. More generally, we place all chosen ranks in increasing order below
+the limiting level. The remaining ranks are placed in decreasing order
+above it. This separation simplifies the comparisons between the groups.
+
+\begin{thm}\label{finite}
+For every finite $D\subset\{2,3,\ldots\}$, including the empty set, there exist strict real analytic wells arbitrarily close to $1$ in any fixed $C^k$ norm such that, simultaneously for every $n>m$,
+\begin{equation}\label{law}
+ \sgn(A_n-A_m)=
+ \begin{cases}+1&m\in D,\\-1&m\notin D.\end{cases}
+\end{equation}
+\end{thm}
+\begin{thm}\label{reg}
+If $\rho'$ is absolutely continuous, $\R$ is finite. If $\rho'$ is continuous and of bounded variation, $\R$ has zero upper Banach density. For each $0<\alpha<1$ some strict $C^{1,\alpha}$ well with $\rho'$ of bounded variation has infinite $\R$. The examples may be arbitrarily close to $1$ in $C^{1,\alpha}$.
+\end{thm}
+In particular, the finite sets in Theorem~\ref{finite} are the complete list for analytic wells. The infinite-set assertion in Theorem~\ref{reg} only specifies existence. Section~\ref{corner} gives a different, explicit law for a Lipschitz density.
+
+\subsection{Relation to spectral comparison}
+The first two modes of a symmetric well have been studied by Huang
+\cite[Thm.~3.1]{Huang}. The all-rank comparison with the first mode is
+due to Kiss \cite[Thm.~1.2]{K}. The distinction between the first
+denominator and a general denominator is essential. The proposed
+upper comparison in \cite[Thm.~1, (2.4)]{H}, also stated for the
+conformable equation in \cite[Thm.~2.8]{G}, would exclude every
+nonempty record set in the ordinary Dirichlet problem. We return to
+the hypotheses of these statements in Section~\ref{scope}.
+
+An estimate for the supremum of a ratio over a class of densities leaves
+open whether prescribed inequalities for different pairs can be achieved
+by the same density. Likewise, prescribing a finite portion of a spectrum
+leaves two issues here. The reconstructed coefficient must have the
+required shape, and the ordering must continue through the uncontrolled
+part of the spectrum. In particular, an error bound uniform in $j$ for
+the unnormalized eigenvalues may be too large to compare successive
+normalized values.
+
+Sections~2--4 prove Theorem~\ref{reg}. Section~5 proves
+Theorem~\ref{finite} and gives a parameter choice that can be verified
+with rational inequalities. The example in Section~6 shows what changes
+when the derivative has a jump at the midpoint. All sign assertions
+for infinitely many ranks are analytic conclusions.
+
+\section{Optical coordinates and a finite measure}
+\subsection{Passage between the string and the optical equation}
+The quadratic form of the string is $\int_0^1|u'|^2\dd x$ on
+$H^1_0(0,1)$ with squared norm $\int_0^1\rho|u|^2\dd x$.
+Let $\rho_-$ and $\rho_+$ be the minimum and maximum of $\rho$.
+The min--max principle gives
+\begin{equation}\label{rough}
+ \frac{(j\pi)^2}{\rho_+}\le\lambda_j\le
+ \frac{(j\pi)^2}{\rho_-}.
+\end{equation}
+Simplicity follows from uniqueness at the left endpoint, and Sturm
+oscillation gives exactly $j-1$ interior zeros at rank $j$ \cite{Z}.
+We will use these properties on the original regular string even when
+the transformed equation has a measure coefficient.
+
+Put $L=\int_0^1\sqrt{\rho}\dd x$, $t=L^{-1}\int_0^x\sqrt{\rho}\dd x$ and $w(t)=\rho(x(t))^{1/4}$. The inverse construction starts with any positive symmetric $w$ and uses
+\begin{equation}\label{inv}
+ I=\int_0^1w^{-2}\dd t,\quad L=I^{-1},\quad x(t)=L\int_0^t w^{-2}\dd s,\qquad
+ \rho(x(t))=w(t)^4.
+\end{equation}
+In particular $x(0)=0$, $x(1)=1$, and $x'(t)=L/w(t)^2>0$.
+Symmetry gives $x(1-t)=1-x(t)$. Reconstructing $\rho$ in this
+way recovers the prescribed optical length since
+$\int_0^1w(t)^2x'(t)\dd t=L$. Both the order and the reflection of
+points are preserved. For $y(t)=w(t)u(x(t))$ we have $u_x=(wy'-w'y)/L$. Thus the new Dirichlet equation is
+\begin{equation}\label{measure}
+ -d y'+ y\dd Q= L^2\lambda y\dd t,\qquad dQ=w^{-1}d w'.
+\end{equation}
+Here and below primes on optical functions denote $t$ derivatives. This is the normalized Liouville transformation, cf.\ \cite[(1.5)--(1.6), (2.1)]{K}. If $\rho'$ is continuous and of bounded variation, so is $w'=L\rho'(x(t))/(4\rho(x(t))^{5/4})$ by composition and multiplication. Conversely $\rho'(x(t))=4w^5w'/L$. The same changes preserve absolute continuity of the derivative, by the bi-Lipschitz change of variable. In the continuous BV case $dQ$ is an atomless finite signed measure on the interval with no boundary atoms. The product rule for continuous BV functions proves \eqref{measure} directly. In particular
+\begin{equation}\label{mass}
+ \mean:=\int dQ=[w'/w]_0^1+\int_0^1(w'/w)^2\dd t>0
+\end{equation}
+for a nonconstant well, since $w'(0)\le0\le w'(1)$.
+
+For clarity, the measure identity can be checked without differentiating
+the inverse coordinate twice. In the sense of distributional derivatives
+on the open interval we have
+\[
+ d(wy'-w'y)=w\dd y'-y\dd w',\qquad
+ d[u_x(x(t))]=-\lambda Lw(t)y(t)\dd t .
+\]
+The mixed first derivatives cancel. Multiplying the second identity by
+$L/w$ yields \eqref{measure}. Conversely a solution with continuous
+derivative of bounded variation gives, after reversing this calculation,
+a classical string solution since the resulting right side for $u_{xx}$
+is continuous. Neither endpoint condition changes, and multiplication
+by $w$ preserves zeros.
+
+\subsection{A high-frequency estimate}
+The sign of the total mass in \eqref{mass} alone does not control the
+sign of each eigenvalue shift. A Fourier coefficient of the same measure
+appears at leading order. We record the estimate with a proof to make
+its use for singular continuous measures explicit.
+
+\begin{lem}\label{asym}
+For $\rho\in C^1$ with $\rho'\in BV$, put $E_j=(j\pi)^2$ and $c_j=\int\cos(2\pi jt)\dd Q(t)$. Then
+\begin{equation}\label{shift}
+ L^2\lambda_j= E_j+\mean-c_j+O(j^{-1}).
+\end{equation}
+The constant may depend on the fixed string.
+\end{lem}
+\begin{proof}
+Take $k=L\sqrt{\lambda_j}$ and choose the eigenfunction with positive initial slope. Write $(y,y'/k)=r(\sin\theta,\cos\theta)$ with continuous angle starting at zero. The vector never vanishes by uniqueness for the original string. By Sturm oscillation there are $j-1$ interior zeros. Each crossing at a zero is forward since $y$ is differentiable and $y'\ne0$ there. Hence $\theta(1)=j\pi$. The continuous BV chain rule applied in local angle charts gives
+\[
+ d\theta=k\dd t-k^{-1}\sin^2\theta\dd Q.
+\]
+Indeed the numerator of the angle differential is $(y'/k)\,dy-y\,d(y'/k)$ and the denominator is $r^2$. Consequently $\|\theta-kt\|_\infty\le\|Q\|_{\rm TV}/k$ and $|k-j\pi|$ obeys the same bound. The bounds in \eqref{rough} give $k\asymp j$. Integrating once more,
+\[
+ k^2-E_j=\frac{k+j\pi}{k}\int\sin^2\theta\dd Q
+ =2\int\sin^2(j\pi t)\dd Q+O(j^{-1}).
+\]
+This proves \eqref{shift} without a pointwise potential assumption.
+\end{proof}
+
+We spell out the size of the error for later use. Write $V_Q=|Q|([0,1])$.
+From the two phase bounds we have
+$\|\theta-j\pi t\|_\infty\le2V_Q/k$ and
+$|1-j\pi/k|\le V_Q/k^2$. Since $\sin^2$ has Lipschitz constant one,
+\begin{equation}\label{quant}
+ \left|L^2\lambda_j-E_j-\mean+c_j\right|
+ \le 4V_Q^2/k+V_Q^2/k^2,\qquad k=L\sqrt{\lambda_j}.
+\end{equation}
+In particular the estimate does not require a rate of decay for $c_j$.
+It will be applied to a fixed density, with the rank tending to infinity
+after its amplitude is fixed.
+
+\section{Why regularity restricts the denominators}
+Write $A_\infty=\pi^2/L^2$. By Lemma~\ref{asym}, $A_j\to A_\infty$. Every member of $\R$ satisfies $A_m\le A_\infty$, with equality allowed. A constant string has no members. Otherwise $\mean>0$. If $\rho'$ is absolutely continuous, $dQ$ has an integrable density and $c_j\to0$ by the Riemann--Lebesgue lemma. Thus eventually $A_j>A_\infty$. In fact $A_{2j}-A_j=(-3\mean/4+o(1))/(L^2j^2)<0$ for all large $j$. This argument does not require eventual monotonicity at consecutive indices.
+
+
+\subsection{An effective exclusion criterion}
+There is a finite stopping rule when additional variation bounds are
+available. Suppose $dQ=q(t)\dd t$ for a function $q$ of bounded
+variation, and write $\kappa=L\pi/\sqrt{\rho_+}$. Integration by parts
+against $\sin(2\pi jt)$ gives
+\[
+ |c_j|=\left|\frac{-1}{2\pi j}\int_0^1\sin(2\pi jt)\dd q(t)\right|
+ \le\frac{\operatorname{Var}(q)}{2\pi j}.
+\]
+The endpoint terms vanish. Combining \eqref{rough} and \eqref{quant}
+shows that every rank $j$ satisfying
+\begin{equation}\label{stop}
+ \frac{\operatorname{Var}(q)}{2\pi j}
+ +\frac{4V_Q^2}{\kappa j}+\frac{V_Q^2}{\kappa^2 j^2}<\mean
+\end{equation}
+lies strictly above $A_\infty$. If the well is nonconstant, the left
+side decreases to zero, so the test eventually succeeds. In particular
+one can certify a finite search range from norms of the coefficient.
+
+More precisely, let $J$ be any integer satisfying \eqref{stop}. To
+determine all records it suffices to compare the first $J-1$ terms
+with one another and with $A_\infty$. For $m<J$, the exact test is
+\[
+ A_m\le A_\infty\quad\text{and}\quad
+ A_m<A_n\quad(m<n<J).
+\]
+Necessity follows from convergence and the definition. For sufficiency
+use $A_n>A_\infty$ for $n\ge J$. The first comparison is deliberately
+nonstrict. An exact hit at the limit does not prevent a record if every
+later term is strictly above the limit. Finite-precision arithmetic may
+not decide such an equality.
+
+\subsection{An estimate uniform in the starting rank}
+For a continuous BV derivative, all sufficiently large members satisfy $c_m\ge\mean/2$. Set $\wh Q(j)=\int e^{2\pi ijt}\dd Q(t)$. Uniformly in integers $H\ge0$,
+\begin{align}
+ \frac1N\sum_{j=H+1}^{H+N}|\wh Q(j)|^2
+ &\le\iint\min\left(1,\frac{2}{N|1-e^{2\pi i(t-s)}|}\right)
+          \dd|Q|(t)\dd|Q|(s)\longrightarrow0. \label{wiener}
+\end{align}
+This follows by summing a geometric progression and using dominated convergence. On the diagonal modulo one the bound is interpreted as one, and that set has zero product mass. As $|c_j|\le|\wh Q(j)|$, counting the large coefficients gives
+\[
+ \limsup_{N\to\infty}\sup_{H\in\mathbb Z_{\ge0}}
+ \frac{\#(\R\cap(H,H+N])}{N}=0 .
+\]
+This is the asserted zero upper Banach density. The averaging argument is the usual Wiener lemma proof.
+
+The following consequence quantifies this argument. It also gives a
+restriction on the example of Section~\ref{cantor}.
+
+\begin{cor}\label{growth}
+Suppose the assumptions of Lemma~\ref{asym} hold. If, for some
+$0<\gamma<1$ and $K<\infty$, one has $|Q|(J)\le K|J|^\gamma$ for
+every interval $J\subseteq[0,1]$, then
+\[
+ \sup_{H\in\mathbb Z_{\ge0}}\#\big(\R\cap(H,H+N]\big)
+ \le C_{\rho,\gamma,K}N^{1-\gamma}\qquad(N\ge1).
+\]
+\end{cor}
+\begin{proof}
+We may assume $\rho$ is nonconstant. On the unit circle use
+$d(t,s)=\min_{q\in\mathbb Z}|t-s-q|$. A ball of radius $h\le1/2$
+cuts out at most two intervals of length at most $2h$, hence has
+$|Q|$-mass at most $2K(2h)^\gamma$. Also
+$|1-e^{2\pi i(t-s)}|\ge4d(t,s)$. With $t$ fixed, the portion of the
+inner integral in \eqref{wiener} with $d\le N^{-1}$ is $O_K(N^{-\gamma})$.
+For $2^q/N<d\le2^{q+1}/N$, $q\ge0$, the kernel is at most $2^{-q}$,
+and the mass is $O_K((2^{q+1}/N)^\gamma)$. These bounds also hold
+for radii above $1/2$ by the total mass bound. Summing gives
+\[
+ O_{K,\gamma}\left(N^{-\gamma}
+   \left(1+\sum_{q\ge0}2^{-q(1-\gamma)}\right)\right)=O_{K,\gamma}(N^{-\gamma}).
+\]
+After integration in $t$, multiply by $4N/\mean^2$ and absorb the
+finitely many early ranks. The bound is independent of $H$.
+\end{proof}
+
+\section{Infinitely many denominators with a continuous derivative}\label{cantor}
+Fix $0<\alpha<1$. Choose a sufficiently large multiple $B$ of eight, put $d=B/8\ge2$, and require $\gamma=\log d/\log B>\alpha$. Let $U=\sum_{r\ge1}D_r B^{-r}$ for independent uniform digits $D_r\in\{0,\ldots,d-1\}$. Define $\mu$ as the equally weighted mixture of the laws of $X=1/4+U/B$ and $1-X$.
+The measure is symmetric, atomless and singular. Indeed each level-$r$ interval for $U$ on the base-$B$ grid has mass at most $d^{-r}$ and the total length of the retained intervals tends to zero. Grid endpoints carry no mass since a fixed infinite digit sequence has probability zero. An interval of length between $B^{-r-1}$ and $B^{-r}$ meets at most two level-$r$ cells up to endpoints. Rescaling and reflecting gives $\mu(J)\le C_B |J|^\gamma$. Most importantly, for $j=B^r$, $r\ge1$, the fractional part of $jX$ lies in $[0,(d-1)/(B-1)]\subset[0,1/8]$. Therefore
+\begin{equation}\label{cant}
+ \int\cos(2\pi jt)\dd\mu(t)\ge 1/\sqrt{2}\quad(j=B^r).
+\end{equation}
+Take $F(t)=\mu([0,t])$ and
+\[
+ f(t)=\cos(2\pi t)+\int_0^t(F(s)-s)\dd s,\qquad w=1+\eps f.
+\]
+Since $F(1-t)=1-F(t)$, $f$ is symmetric. We have $f'(0)=f'(1)=0$. On $(0,1/4)$, $F=0$ and $f'<0$. On $[1/4,1/2)$, $F(t)\le1/2$ and $\sin(2\pi t)\ge4(1/2-t)$, so again $f'<0$. The derivative is BV and $\gamma$-H\"older. Thus \eqref{inv} for small $\eps>0$ gives a strict well with $\|\rho-1\|_{C^{1,\alpha}}=O_B(\eps)$ by the derivative formula and uniform bi-Lipschitz bounds.
+As finite measures,
+\[
+ dQ=\eps\big[d\mu-(1+4\pi^2\cos(2\pi t))\dd t\big]+O_{\rm TV}(\eps^2).
+\]
+The remainder bound follows from $w^{-1}=1+O(\eps)$ uniformly. Hence $\mean=O(\eps^2)$ and \eqref{cant} yields $c_{B^r}\ge\eps/\sqrt{2}-O(\eps^2)$ uniformly in $r$. Choose $\eps$ first. By \eqref{shift}, for every sufficiently large $r$ we have $A_{B^r}<A_\infty$.
+\par
+For any starting index $J$, a term below the limit occurs after $J$. The minimum over $j\ge J$ is attained finitely often, since eventually every term exceeds that particular term. The last minimizer belongs to $\R$ and is at least $J$. This proves infinitude and completes Theorem~\ref{reg}. The powers $B^r$ witness a negative shift. The proof does not identify them individually as members of $\R$.
+
+\subsection{Locating some of the records}
+There is quantitative information even without knowing the minimizers
+exactly. For the chosen $\eps$, the gap between $c_{B^r}$ and $\mean$
+is bounded below by some $\eta>0$ uniformly in $r$. Equation~\eqref{quant}
+then gives, for $J=B^r$ sufficiently large,
+\[
+ A_J\le A_\infty-\frac{\eta}{2L^2J^2}.
+\]
+At all sufficiently large indices $j$ we have
+$A_j\ge A_\infty-C/(L^2j^2)$ for a fixed $C>0$, by \eqref{shift}.
+Hence the last minimizer over $j\ge J$ belongs to $[J,K_0J]$
+for every fixed $K_0>\max(1,\sqrt{2C/\eta})$. Choose an integer
+$q$ with $B^q>K_0$ and take $r$ through sufficiently large multiples
+of $q$. The resulting intervals are disjoint. Consequently, for this
+example and all sufficiently large $N$,
+\[
+ c_*\log N\le\#(\R\cap[1,N])\le C_* N^{1-\gamma}
+\]
+for positive constants depending on the construction. The upper bound
+uses Corollary~\ref{growth}, since the exact expression
+$dQ=\eps w^{-1}[d\mu-(1+4\pi^2\cos(2\pi t))\dd t]$
+has the required interval bound. No matching order of growth is claimed.
+
+The singular part of $dw'$ is $\eps\mu$. Thus $w'$ is not absolutely
+continuous, and the equivalence following \eqref{measure} rules out
+absolute continuity of $\rho'$ as well. There is no conflict with the
+finiteness conclusion of Theorem~\ref{reg}.
+
+\section{Prescribing every comparison in the analytic case}
+We prove Theorem~\ref{finite}. The main issue is to control all comparisons beyond the finitely many prescribed modes, including adjacent ones. Work on the optical interval $[0,1]$. Fix an integer $M\ge\max(D\cup\{2\})$ and set
+\[
+ V(t)=\sum_{\ell=1}^{M}a_\ell\cos(2\pi\ell t),\qquad a_1=-1,
+\]
+\[
+ a_\ell=\begin{cases}
+  \delta\ell^2(M+1-\ell)&\ell\in D,\\
+ -\delta\ell^2(M+1-\ell)&2\le\ell\le M,\ \ell\notin D .
+ \end{cases}
+\]
+Here $\delta>0$ will be small and fixed before $\eps>0$ is chosen. Write $\nu(\eps)$ for the lowest Neumann eigenvalue of $-d^2/dt^2+\eps V$ and $\eta_j(\eps)$ for the Dirichlet eigenvalues. Choose the positive Neumann ground state $w$ with $\int_0^1 w=1$. Its simplicity implies symmetry. Then $w''/w=\eps V-\nu$, and \eqref{inv} gives
+\begin{equation}\label{recon}
+ L^2\lambda_j=\eta_j-\nu,\qquad
+ T_j:=L^2A_j-\pi^2=\frac{\eta_j-E_j-\nu}{j^2}.
+\end{equation}
+
+This choice of the Neumann problem is useful for two reasons. It gives
+a positive function from which to reconstruct the density, and subtracts
+the same eigenvalue from every Dirichlet eigenvalue before dividing by
+$j^2$. For this potential the common shift starts at second order. Its
+contribution to an adjacent difference has order $\eps^2/j^3$, which
+sets the required precision for the tail.
+
+\subsection*{Shape of the reconstructed density}
+We first justify the shape. The Neumann eigenpair depends analytically on $\eps$ near zero. Indeed, solve the initial value problem with $w(0)=1,w'(0)=0$ before normalization. At zero potential the endpoint derivative is $-\sqrt\nu\sin\sqrt\nu$, with simple zero at $\nu=0$. Analytic dependence follows by the integral equation and the implicit function theorem. Differentiation gives $\nu'(0)=\int V=0$ and
+\[
+ w'(t)=\eps\sum_{\ell=1}^M a_\ell
+ \frac{\sin(2\pi\ell t)}{2\pi\ell}+O_{C^1}(\eps^2).
+\]
+The remainder vanishes at $0$ and $1/2$ by the boundary condition and symmetry. On $[0,1/2]$ it is bounded by $C\eps^2\min(t,1/2-t)$. Choose $\delta$ so $\sum_{\ell\ge2}|a_\ell|<1/2$. By $|\sin(\ell z)|\le\ell\sin z$ for $0\le z\le\pi$, the linear term is at most $-\eps\sin(2\pi t)/(4\pi)$. Hence $w'<0$ on the open left half for all small positive $\eps$. Analyticity on a neighborhood of the closed interval follows from the analytic ODE and the inverse function theorem. Convergence to the constant in each fixed $C^k$ norm follows from the ODE and \eqref{inv}.
+\subsection{A uniform perturbation estimate}
+Let $\phi_j(t)=\sqrt2\sin(j\pi t)$. The free eigenvalues are $E_j=(j\pi)^2$.
+Set $a_j=0$ for $j>M$. With $V_{kj}=\langle\phi_k,V\phi_j\rangle$, define
+\begin{equation}\label{B}
+ b_j=\sum_{k\ne j}\frac{|V_{kj}|^2}{E_j-E_k}.
+\end{equation}
+We claim that uniformly over all $j\ge1$,
+\begin{equation}\label{pert}
+ \eta_j=E_j-\eps a_j/2+\eps^2 b_j+O(\eps^3/j^2).
+\end{equation}
+In fact $V_{jj}=-a_j/2$ by orthogonality. Write $P$ for projection onto $\phi_j^\perp$ and $H_0$ for the free Dirichlet operator. The free gap $g_j\ge\pi^2j$. Min--max gives $|\eta_j-E_j|\le\eps\|V\|_\infty$. For $2\eps\|V\|_\infty\le g_1/2$, the inverse of $\eta_j-P(H_0+\eps V)P$ on the complement has norm at most $2/g_j$, by a Neumann series about $E_j-PH_0P$. For example, the unperturbed inverse on the complement
+has norm $1/g_j$, and the norm of the perturbation of its inverse
+operator is at most $|\eta_j-E_j|+\eps\|V\|_\infty\le g_j/2$.
+The eigenfunction thus has nonzero $\phi_j$ component.
+Normalize that component to one and write the eigenfunction as
+$\phi_j+v$, $Pv=v$. The projected equations are
+\begin{align*}
+ (\eta_j-P(H_0+\eps V)P)v&=\eps PV\phi_j,\\
+ \eta_j-E_j&=\eps V_{jj}+\eps\langle V\phi_j,v\rangle .
+\end{align*} Solving for its complementary component gives the exact correction to $E_j+\eps V_{jj}$ as
+\[
+ \eps^2\langle PV\phi_j,(\eta_j-P(H_0+\eps V)P)^{-1}PV\phi_j\rangle.
+\]
+The resolvent identity bounds the change on replacing the inverse by $(E_j-PH_0P)^{-1}$ by $4\eps\|V\|_\infty/g_j^2$ in operator norm. This proves \eqref{pert}. The Neumann ground state has free basis vector $1$, with off-diagonal coefficients $a_\ell/\sqrt2$ at cosine ranks $2\ell$. The same simple-eigenvalue calculation yields
+\begin{equation}\label{nu}
+ \nu=-\eps^2 c+O(\eps^3),\qquad c=\sum_{\ell=1}^M\frac{a_\ell^2}{8\pi^2\ell^2}>0 .
+\end{equation}
+\subsection{Consecutive comparisons in the tail}
+When $j>2M$, all $j\pm2\ell$ are positive and distinct. Indeed multiplication of $\phi_j$ by $\cos(2\ell\pi t)$
+produces $\frac12(\phi_{j+2\ell}+\phi_{j-2\ell})$ in this range.
+For a single harmonic the sum of the two free resolvent denominators is
+\[
+ \frac{1}{E_j-E_{j-2\ell}}+\frac{1}{E_j-E_{j+2\ell}}
+ =\frac{1}{2\pi^2(j^2-\ell^2)}.
+\]
+Pairing these modes in \eqref{B} gives
+\begin{equation}\label{pairs}
+ b_j=\sum_{\ell=1}^M\frac{a_\ell^2}{8\pi^2(j^2-\ell^2)}>0,\qquad b_j>b_{j+1}.
+\end{equation}
+For $j\le2M$ a reflected sine may carry a negative sign,
+a zero sine may disappear, or two contributions may have the same
+frequency. The square in \eqref{B} must be taken after collecting
+equal frequencies. No such pairing is assumed in the transition range. At $\delta=0$ the sole harmonic has $\ell=1$, so \eqref{pairs} holds for every $j\ge3$. Each $b_j$ is continuous in $\delta$ by \eqref{B}. Decreasing $\delta$ once if necessary preserves $b_j>0$ and $b_j>b_{j+1}$ for $M<j\le2M$, a finite set, including the comparison with $2M+1$. Now fix $\delta>0$.
+For $j>M$ the first order term vanishes. Keep the ground-state shift intact as $d_\eps=-\nu\ge c\eps^2/2$. We have
+\begin{equation}\label{tail}
+ T_j=d_\eps/j^2+\eps^2 b_j/j^2+O(\eps^3/j^4).
+\end{equation}
+The first term decreases by at least $c\eps^2/(4j^3)$ per step because $j^{-2}-(j+1)^{-2}\ge1/(2j^3)$. The second decreases strictly and the difference of the errors is at most $C\eps^3/j^4$. Thus for a common small $\eps$ the entire tail decreases strictly to zero, and $0<T_j\le C'\eps^2$ there. The factor $j^{-4}$ in the error is crucial for this use of adjacent indices.
+\subsection{The finite indices}
+For $2\le j\le M$, $T_j$ has first order coefficient $-\delta(M+1-j)/2$ on $D$ and $+\delta(M+1-j)/2$ off $D$. At $j=1$ it is $1/2$. Require also $\delta M<1$. Each negative coefficient is strictly smaller than every subsequent coefficient up to $M$, and each positive one is strictly larger. Their distances from zero are bounded below by a fixed positive number. The finite errors are $O(\eps^2)$ and the entire tail is $O(\eps^2)$, proving \eqref{law}. This finishes Theorem~\ref{finite}.
+\subsection{A concrete certificate for \texorpdfstring{$D=\{2,5\}$}{indices 2 and 5}}
+To remove the unspecified smallness constants in one case take
+\[
+ M=5,\qquad \delta=10^{-6},\qquad\eps=10^{-9},\qquad
+ (a_1,\ldots,a_5)=(-1,16\delta,-27\delta,-32\delta,25\delta).
+\]
+In this paragraph $w$ is the exact normalized ground state, so no truncation of its series is used. We give the numerical inequalities with slack.
+
+\emph{Shape.} We have $\|V\|_\infty<2$, $|\nu|\le2\eps$ and $w>0$. Integrating $w''=(\eps V-\nu)w$ and using $\int w=1$ gives $\|w'\|_\infty\le4\eps$ and $\|w-1\|_\infty\le4\eps$. Next $\nu=\eps\int V(w-1)$ yields $|\nu|\le8\eps^2$, whence $\|w''-\eps V\|_\infty\le24\eps^2$. The derivative remainder in Section~5 is bounded by $24\eps^2\min(t,1/2-t)$ on the left. Since $\sin(2\pi t)\ge4\min(t,1/2-t)$ and $24\eps<1/\pi$, monotonicity is strict.
+
+\emph{Low indices.} The exact complementary resolvent bound in Section~5.1 implies $|\eta_j-E_j+\eps a_j/2|\le8\eps^2/(\pi^2j)$. Thus $|T_j+\eps a_j/(2j^2)|<9\eps^2$ for all $j$. The smallest relevant first-order separation, including comparisons with the zero linear tail, is at least $\delta/2>18\eps$. This settles every comparison starting at $m\le5$.
+
+\emph{Tail.} For the finite transition one may use the exact formula
+\[
+ \pi^2 b_j=\sum_{\substack{1\le k\le j+10\\ k\ne j}}
+ \frac{(h_{|j-k|}-h_{j+k})^2}{4(j^2-k^2)},\qquad
+ h_{2\ell}=a_\ell\ (1\le\ell\le5),\quad h_i=0\ \text{otherwise}.
+\]
+It follows from the sine product identity. Direct rational substitution gives the following strict lower bounds, after scaling all differences by $10^6$.
+\begin{center}
+\begin{tabular}{c*{5}{r}}\toprule
+$j$&6&7&8&9&10\\\midrule
+$\lfloor10^6\pi^2(b_j-b_{j+1})\rfloor$&
+967&620&421&299&220\\\bottomrule
+\end{tabular}
+\end{center}
+Since $b_{11}>0$ by \eqref{pairs}, all required signs follow. The remainder bound in \eqref{pert} is at most $32\eps^3/(\pi^4j^2)<\eps^3/j^2$, and for \eqref{nu} it is at most $\eps^3$ by the same bound with gap $\pi^2$. Thus $c\ge1/(8\pi^2)>1/80$ gives $d_\eps>\eps^2/160$. In \eqref{tail} the first term decreases by more than $\eps^2/(320j^3)$ and the two errors sum in absolute value to at most $2\eps^3/j^4$. This proves every remaining comparison.
+
+\emph{A bound independent of the table.} In fact the same parameters work for every $D\subseteq\{2,3,4,5\}$ with $M=5$. Changing from $V_0=-\cos(2\pi t)$ to $V$ has operator norm at most $s=10^{-4}$. The quadratic form in \eqref{B} gives
+\[
+ \pi^2|b_j(V)-b_j(V_0)|\le(2+s)s/(2j-1)\qquad (j\ge6)
+\]
+by the free spectral gap. The consecutive differences for $V_0$ on $6\le j\le10$, multiplied by $\pi^2$, are at least $(1/99-1/120)/8>1/5000$ by \eqref{pairs} and convexity of $1/(x^2-1)$ for $x>1$. The sum of the two error bounds is less than $1/20000$. Hence the signs follow without computing any entries in the table. The other estimates above use only the coefficient magnitudes and the prescribed ordering.
+
+\subsection{An independent finite-pair test}
+A simple perturbation directly in the density variable checks the
+direction of the inequalities at low ranks. For $m\ge2$ put
+\[
+ h(x)=(m^2+1)\cos(2\pi x)-\cos(2m\pi x),
+ \qquad \rho_\tau=1+\tau h.
+\]
+For $0<\tau<(m^2+2)^{-1}$ this density is positive, and
+$h'(x)\le-2\pi\sin(2\pi x)$ on the left half by the sine inequality.
+Fix a rank $j$. Differentiating the string equation at $\tau=0$,
+testing against $\phi_j$, and integrating by parts gives
+\[
+ \left.\frac{d}{d\tau}\log\lambda_j(\rho_\tau)\right|_{\tau=0}
+ =-\int_0^1h\phi_j^2\dd x
+ =\int_0^1h(x)\cos(2\pi jx)\dd x .
+\]
+Differentiability follows by solving the initial value problem with
+unit initial slope and using the simple Dirichlet root at $E_j$.
+For $j=m$ the derivative is $-1/2$ and for every fixed $j>m$
+it vanishes. Thus the derivative of
+$\log(\lambda_n/\lambda_m)$ is $1/2$ for each fixed $n>m$.
+This verifies the strict direction for small amplitudes for any fixed
+pair, including $(m,n)=(3,5)$. The amplitude obtained by this argument
+could depend on $n$. The uniform conclusion in Theorem~\ref{finite}
+uses the additional tail estimates above.
+
+\section{A corner with an exact parity law}\label{corner}
+\begin{prop}
+For $a>0$, take $\rho(x)=(1+a\min(x,1-x)^2)^{-2}$. Equation~\eqref{law} holds with $D$ equal to all positive even integers.
+\end{prop}
+\begin{proof}
+On the left half set $p=\sqrt{1+ax^2}$, $s=\int_0^x p^{-2}\dd x$, $A=s(1/2)=\arctan(\sqrt a/2)/\sqrt a$. In this paragraph use the unscaled optical coordinate. With $u=p y$, the potential is $-p^3p''=-a$. The center is a Dirichlet endpoint for antisymmetric modes and a Neumann endpoint for symmetric modes by reflection and simplicity. Nodal counting assigns these the even and odd ranks, respectively. In the latter case $u_x=p'y+y_s/p$ gives $y_s(A)+(a/2)y(A)=0$. Hence
+\begin{equation}\label{parity}
+ \lambda_{2j}=(j\pi/A)^2-a,\qquad
+ \lambda_{2j-1}=(z_j/A)^2-a,\qquad z_j\cot z_j=-aA/2.
+\end{equation}
+There is exactly one root in $((j-1/2)\pi,j\pi)$ by strict decrease there, and none in the intervening positive intervals. Put $b=\sqrt a A\in(0,\pi/2)$ and $\beta=aA/2=b\tan b$. With $\Delta(z)=\arctan(\beta/z)$ we have $z_j-\Delta(z_j)=(j-1/2)\pi$. The even $A_{2j}$ increase strictly to $C=\pi^2/(4A^2)$. For odd ranks,
+\[
+ A_{2j-1}/C=G(z_j),\qquad G(z)=\frac{z^2-b^2}{(z-\Delta(z))^2}.
+\]
+For $z>b$ the denominator base is positive since $\Delta(b)=b$ and $\Delta$ decreases. The sign of $G'$ is the sign of
+\[
+ b^2-z\Delta(z)-(z^2-b^2)\frac{\beta}{z^2+\beta^2}<0.
+\]
+Indeed $z\Delta(z)$ increases strictly from $b^2$ on this range since $\arctan v>v/(1+v^2)$ for $v>0$, by differentiation. Thus odd values decrease strictly to $C$ from above. These two strict orderings prove all comparisons, including cross-parity pairs.
+\end{proof}
+At $a=0$ the string is uniform and every comparison is equality. For $a>0$ the one-sided derivatives at the midpoint differ, so Theorem~\ref{reg} does not apply. Smoothing this example while keeping a finite list of strict comparisons cannot justify retaining the entire parity law.
+\section{Scope and prior results}\label{scope}
+The benchmark in \eqref{rec} is the one stated for all pairs in Hedhly \cite[p.~4, Thm.~1, (2.4)]{H} and in Gu \cite[p.~27241, Thm.~2.8]{G} at ordinary order one. Any nonempty $D$ in Theorem~\ref{finite} contradicts that benchmark as a universal upper bound for the stated string class. The symmetric first-mode result of Kiss \cite[p.~255, Thm.~1.2]{K} is consistent with all examples. On p.~258, Remarks 2 and 3 use reflection for equality with a piecewise linear $\rho^{-1/4}$ and for a single-barrier example, respectively. Our half-interval reduction uses that principle. The alternating strict order in \eqref{parity} requires the additional Robin comparison.
+\par
+
+The statement being tested in \cite{H} is for a positive single-well
+density in the fixed-end equation. Our analytic examples have a unique
+minimum at $1/2$ and are strictly decreasing and increasing on the two
+open halves, respectively. At the parameter value one in \cite{G}, the
+conformable derivative agrees with the ordinary derivative on $(0,1)$,
+so the same classical solutions satisfy that specialization with the
+given endpoint conditions. Our comparison with \cite{H} refers to
+the specified preprint formulation. No claim about other orders of
+fractional differentiation is needed.
+
+The optical transformation, simple-eigenvalue perturbation theory,
+spectral asymptotics and Fourier averaging are standard tools. Broader
+singular-potential asymptotics are studied in \cite{HM}. The present
+arguments combine these tools with sign and shape constraints. In the
+analytic construction the Neumann shift controls infinitely many
+successive differences. In the singular continuous example it is the
+nondecay of selected Fourier coefficients that produces terms below
+the limiting level. The corner example admits a direct solution of
+both half-interval problems.
+
+\subsection*{Questions left open}
+For a continuous BV derivative, zero upper Banach density is only a
+necessary condition on a record set. Which infinite sets can arise in
+this class? For the digit measures in Section~\ref{cantor} the two
+counting estimates leave a gap. Another question is whether the
+continuous BV hypothesis can be weakened to continuity of the derivative
+alone while keeping the zero density conclusion.
+
+
+\subsection*{A comparison of examples}
+For a concrete view of the two orderings, the following table gives the
+sign of $A_n-A_m$ for \emph{every} $n>m$. The plus and minus signs
+in the first two rows are universal in $n$. In the last row every
+difference vanishes.
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Density and denominator $m$ & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Section~5.4, $D=\{2,5\}$ & $-$ & $+$ & $-$ & $-$ & $+$ & $-$\\
+Section~6, $a>0$ & $-$ & $+$ & $-$ & $+$ & $-$ & $+$\\
+Constant density & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two nonconstant examples agree for the first three denominators.
+For $m=4$ the direction changes for every $n\ge5$. The difference
+persists at arbitrarily small contrast and cannot be read off from the
+first-mode comparison.
+
+\section*{Reproducibility}
+The proof of the finite certificate in Section~5.4 uses a rational table
+and an independent bound that bypasses the table. The accompanying
+Python program computes the table from two different expansions,
+tests all sixteen subsets of $\{2,3,4,5\}$, and checks the two parity
+branches numerically. A second program checks finite digit prefixes
+using rational arithmetic. The infinite-rank conclusions follow from
+the estimates in the text. The following independent checks describe how to reproduce
+the finite calculations.
+
+\begin{enumerate}
+\item For each $j$ from 6 through 11, accumulate the coefficient of every
+positive sine rank in $V\phi_j$. A negative rank contributes the negative
+of its positive counterpart. Discard rank zero and the diagonal.
+Square each accumulated coefficient and divide by $j^2-k^2$.
+This gives $\pi^2 b_j$ as a rational number. Subtract the next
+value before applying the scale factor and the floor in Section~5.4.
+\item For the odd branch of Section~6, solve
+$z-\arctan(\beta/z)=(j-1/2)\pi$ by bisection between
+$(j-1/2)\pi$ and $j\pi$. The function on the left has derivative
+$1+\beta/(z^2+\beta^2)>0$. This avoids evaluating the cotangent
+at a pole. Compare the normalized values from both branches at
+$a=0.01,1,4,100$.
+\item For the construction of Section~4, keep a finite digit prefix and
+bound the unobserved part by the geometric series. After each admissible
+shift check that the entire interval of possible fractional parts stays
+within $[0,1/8]$ before reflection. This tests the base and indexing
+conventions in the Fourier estimate.
+\end{enumerate}
+
+The source files, instructions and reference
+outputs are available at
+\begin{center}\footnotesize\repository\end{center}
+
+\noindent\textbf{Preparation.} AI assistance was used in developing the arguments,
+preparing the text and writing the verification programs. This preprint
+has not undergone peer review.
+
+\smallskip
+\noindent\textbf{License.} \copyright\ 2026 Jongmin Choi.
+\href{https://creativecommons.org/licenses/by-nc/4.0/}{Creative Commons
+Attribution--NonCommercial 4.0 International (CC BY-NC 4.0)}.
+
+\begin{thebibliography}{9}
+\bibitem{G} M. Gu, Eigenvalue ratios for the conformable fractional vibrating string equations with single-well densities, \emph{AIMS Math.} 10 (2025), 27235--27246. \href{https://doi.org/10.3934/math.20251197}{doi:10.3934/math.20251197}.
+\bibitem{H} J. Hedhly, Eigenvalue ratios for vibrating string equations with single-well densities, \emph{J. Differential Equations} 307 (2022), 476--485. Numbering refers to \href{https://arxiv.org/abs/2111.01728v1}{arXiv:2111.01728v1}.
+\bibitem{HM} R. O. Hryniv and Ya. V. Mykytyuk, Eigenvalue asymptotics for Sturm--Liouville operators with singular potentials, \href{https://arxiv.org/abs/math/0407252}{arXiv:math/0407252}.
+\bibitem{Huang} M.-J. Huang, On the eigenvalue ratio for vibrating strings,
+\emph{Proc. Amer. Math. Soc.} 127 (1999), 1805--1813.
+\href{https://doi.org/10.1090/S0002-9939-99-05015-7}{doi:10.1090/S0002-9939-99-05015-7}.
+\bibitem{K} M. Kiss, Eigenvalue ratios of vibrating strings, \emph{Acta Math. Hungar.} 110 (2006), 253--259. \href{https://doi.org/10.1007/s10474-006-0020-1}{doi:10.1007/s10474-006-0020-1}.
+\bibitem{Z} A. Zettl, \emph{Sturm--Liouville Theory}, Mathematical Surveys
+and Monographs, vol.~121, American Mathematical Society, Providence, RI, 2005.
+\end{thebibliography}
+\end{document}
