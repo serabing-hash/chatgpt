@@ -1,0 +1,4 @@
+PASS 1 | complete precursor driver, common event, 1041 records, reverse shooting, six controls
+PASS 2 | tilted support and distance margins, sign and rank checks, contact proof reviewed
+PASS 3 | two split enclosures, integer comparisons, smoothing, 12 controls, 17 Lean axiom reports
+PASS internal review, conditional on the stated mathematical and computational foundations.

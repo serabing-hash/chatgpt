@@ -1,0 +1,710 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\usepackage[margin=26mm,headheight=17pt]{geometry}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{teal}{HTML}{00685F}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,
+pdfauthor={Jongmin Choi},pdftitle={An analytic density interval and the failure of six-layer optimality in a vibrating string}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Jongmin Choi}
+\fancyhead[R]{\small\color{teal}Analytic densities beyond five layers}
+\fancyfoot[L]{\footnotesize\color{ink}Preprint v1.0.0 \quad 28 December 2026}
+\fancyfoot[R]{\thepage}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}\raggedbottom
+\lefthyphenmin=3\righthyphenmin=3
+\hyphenpenalty=5000\clubpenalty=8000\widowpenalty=8000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\artifacts}{\url{https://github.com/serabing-hash/chatgpt/tree/main/string-analytic-arc-v1}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{\bfseries\color{ink}An analytic density interval and the failure\\of six-layer optimality in a vibrating string}
+\author{Jongmin Choi\\
+\small Independent Researcher, Seoul, Korea\\
+\small\texttt{24ping@naver.com}\\
+\small\href{https://orcid.org/0009-0008-7448-514X}{ORCID 0009-0008-7448-514X}}
+\date{\small 28 December 2026 \quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a symmetric vibrating string with a single-well density, we maximize the infimum of the odd frequency ratios $t_n/(nt_2)$ over odd $n\ge3$. We examine the loss of five-layer optimality at the contrast $R_3=1.43112121752517449668\ldots$. For $0<R-R_3\le10^{-299}$ we prove that every global maximizer contains a strictly decreasing real analytic density interval between two jumps on each half-string. Consequently every fixed finite layer bound entails a strict loss. The key step is to exclude gaps between nearby contacts by the sign of a fourth derivative. A tilted comparison at the transition supplies a uniform neighborhood for this argument. We also isolate the true optimum among at most six layers per half, allowing all boundaries and levels to vary. At an explicit rational contrast, a symmetric $C^1$ density and a symmetric polynomial density each beat this optimum by between $2.0445$ and $2.0446$ times $10^{-1507}$. The proof uses interval arithmetic. The certified range is a lower bound on the extent of the phenomenon.
+\end{abstract}
+\noindent\textbf{Source, data and verification code}\par
+\noindent{\small\artifacts\par}
+\smallskip
+\noindent\textit{Keywords.} Vibrating string, spectral optimization, single-well density, contact set, verified computation.
+\section{The variational problem}
+Let $t_1<t_2<\cdots$ be the positive frequencies of
+\[
+ -u''(X)=t^2\rho(X)u(X),\qquad u(0)=u(2)=0.
+\]
+The admissible densities satisfy $\rho(2-X)=\rho(X)$ and $1\le\rho\le R$. On the left half, with $x=X\in[0,1]$, they are nonincreasing. We identify densities equal almost everywhere and use half-string $L^1$ distance throughout. The bounds allow unused contrast. Let $\mathcal A_R$ be this class and $\mathcal A_{R,j}$ its subclass with at most $j$ constant intervals per half. Put
+\begin{align*}
+ f_n(\rho)&=\frac{t_n}{nt_2},&
+ F(\rho)&=\inf_{\substack{n\ge3\\n\ {\rm odd}}} f_n(\rho),\\
+ V(R)&=\max_{\mathcal A_R}F,&
+ B_j(R)&=\max_{\mathcal A_{R,j}}F .
+\end{align*}
+The optimization defining $B_j$ includes both the levels and the division points. A zero length or a repeated level simply reduces the number of layers.
+
+The second mode has a node at the center. Every odd mode has zero derivative there, by reflection and oscillation theory \cite{zettl}. This distinction makes $t_2$ a useful common scale. A question left by the transition from five layers \cite{ft} is whether allowing one more layer suffices to restore global optimality. A separated pair of stationary sites does occur in the restricted problem. We will show why the region between the sites cannot remain empty of density variation at an unrestricted maximum.
+
+\subsection{Main results}
+The exact event $R_3$ is specified in Section~\ref{event}. All inequalities in the two theorems refer to that root.
+\begin{theorem}\label{arc}
+For every $R$ with
+\[
+                     0<R-R_3\le10^{-299}
+\]
+every global maximizer uses the full contrast. On the left half its changes consist of three isolated jumps and a positive-length interval bounded by two further jumps. In the interior of that interval the density has a real analytic representative with strictly negative derivative. In particular $B_j(R)<V(R)$ for every finite $j\ge1$.
+\end{theorem}
+\begin{theorem}\label{counter}
+Set
+\[
+ R_\diamond=\frac{\lfloor10^{300}R_3\rfloor+2}{10^{300}}.
+\]
+The two densities $\rho_c$ and $\mathcal P$ defined in Section~\ref{witness} are symmetric, strictly increasing in distance from the center, and respectively $C^1$ and polynomial. Each satisfies
+\[
+   2.0445\cdot10^{-1507}< F(\rho)-B_6(R_\diamond)<2.0446\cdot10^{-1507}.
+\]
+On the entire interval of Theorem~\ref{arc} there is a unique restricted maximizer for $B_6$. The length $\ell$ of its new middle layer satisfies
+\[
+ .06222639390850713<\frac{\ell}{R-R_3}<.06222639390850715 .
+\]
+\end{theorem}
+
+The upper gap bound describes the two displayed competitors only. The width estimate concerns the restricted solution only. Neither theorem gives uniqueness of the unrestricted solution or the largest interval on which it has this structure. Even the rounded number $1.43112122$ lies outside the certified interval. The rational value in Theorem~\ref{counter} is chosen to lie strictly inside it. In particular, $10^{-300}<R_\diamond-R_3<2\cdot10^{-300}$, as also checked by the root enclosure.
+
+\subsection{Plan of the proof}
+We first transfer an endpoint comparison to all profiles whose scores can compete on the right. A multiplier calculation then localizes every variation of an optimizing density to four small neighborhoods. A curvature test forces the exceptional neighborhood to contain more than one contact. For the unrestricted problem a fourth-derivative identity fills the entire interval between extreme contacts. For six layers the same identity regularizes a system of equations at a vanishing layer. This permits a comparison against a certified maximum even at the scale in Theorem~\ref{counter}. Appendices~\ref{tilt} and \ref{coercive} supply the estimates that make the transfer uniform.
+
+\section{Event and spectral estimates}\label{event}
+Write $D=R-1$, $c=t_2$, $b_n=t_n$, and define
+\[
+ J=\{5,7,11,13,23,25\},\qquad M(\rho)=\min_{n\in J}f_n(\rho).
+\]
+Use real half-string modes $u$ at $c$ and $v_n$ at $b_n$, with positive initial derivative and normalization $\int_0^1\rho u^2=\int_0^1\rho v_n^2=1$. Introduce
+\[
+ g_n=u^2-v_n^2,\quad G_n(x)=\int_0^x g_n(t)\dd t,\quad
+ g=\sum_{n\in J}q_ng_n,\quad G=\sum_{n\in J}q_nG_n
+\]
+for a probability vector $q$. With the same weights put
+\begin{equation}\label{KN}
+ K=\sum q_nb_n^2v_n^2-c^2u^2,\qquad
+ N=\sum q_n(v_n')^2-(u')^2 .
+\end{equation}
+Only the high modes are indexed by $n$ in such sums.
+
+\subsection{The defining zero}
+Use increasing distances $s_i$ from the center and drops $Dp_i$ at $1-s_i$, $1\le i\le4$. The center level is one. Write $c=\pi-D\eta$, $v=\exp(DM_0/(4\pi))/2$. In the seventeen variables $(s,p,q,M_0,\eta,D)$ impose the following equations.
+\begin{enumerate}
+\item Starting with $(w,w'/t)=(0,1)$ at the fixed end, require $w(1)=0$ at $t=c$ and $w'(1)=0$ at $t=ncv$ for $n\in J$.
+\item Form the normalized modes. Require equal $G$ at the four sites (three equations), and $g=0$ at each of them.
+\item Require $\sum p_i=\sum q_n=1$ and $2\pi g'(1-s_3)=0$.
+\end{enumerate}
+Write $R_3=1+D_*$. The equation count is $7+3+4+2+1$. The event is the zero in the cube of radius $2^{-86}$ about data row three of \texttt{new/local/seeds.txt}, using the conventions of \cite[\S9]{st}. A star denotes its data. The exceptional site $x_*=1-s_{3,*}$ is the second from the fixed end. The lifted angles verify the indices. The enclosing computation gives
+\begin{align*}
+ R_3&>1.4311212175251744966839181111379385387187\\
+ R_3&<1.4311212175251744966839181111379385387188,\\
+ &.51228065061217725780846<v_*<.51228065061217725780848 .
+\end{align*}
+
+The constant-layer transfer used throughout can be recovered without numerical quadrature. With $d=w'/t$, density $r$, length $l$ and $\theta=t\sqrt r\,l$ it is
+\[
+ \binom{w_{\rm out}}{d_{\rm out}}=
+ \begin{pmatrix}\cos\theta&\sin\theta/\sqrt r\\
+ -\sqrt r\sin\theta&\cos\theta\end{pmatrix}\binom{w_{\rm in}}{d_{\rm in}},
+ \qquad
+ 2r\int w^2=(d^2+rw^2)l-\frac{\Delta(wd)}{t}.
+\]
+The last equality follows by differentiating $wd$. It applies separately on each layer.
+
+\subsection{Which earlier results are used}
+We abbreviate the first-transition paper \cite{ft} as FT. Its endpoint comparison maximizes $M$ over the whole class at $R_3$. The large- and small-distance estimates there give $\max M=v_*$ with unique profile $\rho_*$, and $F(\rho_*)=v_*$. This statement about $M$ is essential when the auxiliary objective below is introduced. The event matches the last reference branch of FT by substituting the entire seed cube into its coordinates $(\pi-cL)/D$ and $(\pi/2-vcL)/D$, where $L=\int_0^1\sqrt{\rho}$. The maximum displacement from the predictor in block 63 is below $8.34\cdot10^{-25}$, inside the uniqueness radius $10^{-16}$.
+
+For comparison, \cite[\S\S10--11]{st} gives $F=M$ whenever $M\ge.51228065$ in the window $[1.431121215,\exp(.35845824)]$, and $B_5<B_6$ for $0<R-R_3\le10^{-13}$. We give further local checks of both steps on our shorter range. The endpoint comparison and the estimates in the appendices remain inputs to this local route.
+
+\subsection{A bound uniform in rank}
+For a normalized half-string mode $w$ let $E=(w'/t)^2+\rho w^2$. Integration by parts gives $\int_0^1 E=2$. In the sense of measures,
+\[
+ dE=w^2d\rho\le0,\qquad d(E/\rho)=(w'/t)^2d(1/\rho)\ge0 .
+\]
+Indeed $w,w'$ are continuous and absolutely continuous on this interval, so the identities include the singular part of a monotone density. Thus $w^2\le E(1-)/\rho(1-)\le2$. Along a density chord simple eigenvalue differentiation gives
+\[
+ \partial_s\log t=-\tfrac12\int_0^1(\partial_s\rho)w^2 .
+\]
+One can differentiate the integral equation for the initial-value solution and then integrate the equation against the normalized mode. The boundary terms vanish under either terminal condition. The difference of two squared normalized modes has magnitude at most two. Hence
+\begin{equation}\label{lip}
+ |\log A(\rho)-\log A(\sigma)|\le\|\rho-\sigma\|_1
+ \quad(A=t_n,\ f_n,\ M,\ F).
+\end{equation}
+Indeed comparison with constant densities gives $1/(2\sqrt R)\le f_n\le\sqrt R/2$, so the log infimum is finite and the uniform inequality passes to it. Helly compactness and dominated convergence now give existence of maximizers. A closed simplex of lengths and ordered levels gives compactness also for each restricted class.
+
+\section{Uniform localization by a tilted objective}
+The ground clock used here starts at the center. With $z=1-x$ and the angle of the second mode starting at its central zero, it satisfies
+\[
+  \frac{ds}{dz}=c[1+(\rho-1)\sin^2s],\qquad s(0)=0,\quad s(1)=\pi.
+\]
+Each density uses its own clock. A bound expressed in this coordinate need not localize an arbitrary competing density in physical distance.
+
+\begin{proposition}\label{transfer}
+Let $\delta=R-R_3\in[0,10^{-299}]$. If $M(\rho)\ge v_*$, then $\|\rho-\rho_*\|_1<10^{-85}$.
+\end{proposition}
+\begin{proof}
+Set $\lambda=10^{-190}$ and maximize
+\[
+       \log M(\tau)+\lambda\|\tau-\rho_*\|_1
+       \qquad(\tau\in\mathcal A_{R_3}).
+\]
+At a maximum write $h=\|\tau-\rho_*\|_1$, $\eta=v_*-M(\tau)$. The endpoint comparison, optimality of $\tau$, and $v_*<1$ imply
+\[
+ 0\le\eta\le\log v_*-\log M(\tau)\le\lambda h\le10^{-20}.
+\]
+Appendix~\ref{tilt} places this auxiliary maximizer in the window required by Appendix~\ref{coercive}. The latter gives $h^3\le10^{18}\eta$. Thus $h\le10^{-86}$, including the case $h=0$.
+
+Clip the proposed competitor at the event contrast by setting $\sigma=\min(\rho,R_3)$. Then $\|\rho-\sigma\|_1\le\delta$ and \eqref{lip} gives $\log v_*-\log M(\sigma)\le\delta$. Test the tilted maximum against $\sigma$. Since $M(\tau)\le v_*$,
+\[
+ \|\rho-\rho_*\|_1\le\delta+h+\delta/\lambda<10^{-85}.
+\]
+The window was imposed only through the auxiliary variational problem.
+\end{proof}
+
+The event profile is still feasible, including in the five- and six-layer classes. The proposition therefore covers all three types of maxima. This argument is the reason for our conservative choice of the right endpoint.
+
+\subsection{Checking the omitted frequencies locally}
+At the event, propagate from the fixed end in states $(w'/t,\sqrt\rho\,w)$ with lifted angle zero initially. At trial $n c_*\cdot .512282$, all omitted odd ranks through 71 have angle below $n\pi/2$ by more than $.0229$ (\texttt{fa/local\_check.py}). For the tail put $T=(\log R_3)/4$. At a change of impedance, differentiating the angle with respect to log impedance gives a sine times a cosine, of absolute value at most $1/2$. Monotonicity bounds the accumulated error by $T$. Thus for $n\ge73$ the slack is at least
+\[
+  73(\pi/2-.512282\,c_* L_*)-T>.0608 .
+\]
+The trial angle increases with frequency, so each omitted ratio exceeds $.512282$. By \eqref{lip} the omitted ratios in the localized neighborhood are above $.512282\exp(-10^{-85})$ whereas $M<.51228066\exp(10^{-85})$. This separation persists under small admissible variations. Only a finite minimum will be differentiated.
+
+\section{Recovering all contacts}
+Write $\rho(x)=1+D\mu([x,1])$ almost everywhere for a probability measure $\mu$ on $[0,1]$. Endpoint masses account for unused range. The integral of the absolute difference of two probability tails equals the transport cost under common quantiles, by integrating the disagreements over all thresholds. For profiles in Proposition~\ref{transfer} this cost against the event measure is bounded by
+\[
+                (10^{-85}+\delta)/D<10^{-84}.
+\]
+Each event atom has mass greater than $.14$. Missing its entire $10^{-81}$ neighborhood would exceed the transport budget. Select one interior support point $a_i$ in each neighborhood, now numbered from the fixed end.
+
+\subsection{Two variational conditions}
+At an unrestricted optimum use the chords toward arbitrary probability measures $\nu$. By Fubini the log-score derivatives on active rows are
+\[
+                 \frac D2\int G_n\dd(\nu-\mu).
+\]
+Their convex set avoids the open positive orthant. Otherwise some chord improves every active ratio, and inactive ratios have uniform slack. Separation gives nonnegative weights of sum one supported on the active rows. Applying the separating inequality to every point mass yields
+\begin{equation}\label{maxG}
+ G(x)\le\int G\dd\mu\quad(0\le x\le1),
+ \qquad G=\max G\quad\text{on }\operatorname{supp}\mu.
+\end{equation}
+The last equality follows from continuity, also at points carrying no atom.
+
+For a restricted optimum take the linear image of all two-sided exchanges among existing masses and motions of all existing interior sites. An endpoint mass can participate in exchanges. Each fixed velocity is admissible for sufficiently small times of either sign. A site with mass $p$ contributes $(Dp/2)g_n(a)$ per unit displacement. To see this, integrate the chord formula over the thin strip swept out by the jump. The normalized modes converge uniformly by the estimates below, so the averaged squared difference tends to $g_n(a)$. Simultaneous changes of mass contribute only a second-order cross term. The same separation on this linear space gives one active probability vector annihilating the whole image. All atoms have equal $G$, and $g=0$ at interior atoms. There is no inference here about $G$ away from the support.
+
+In both problems define the six-by-seven matrix $C$ by
+\[
+ C_{n,i}=\tfrac D2 g_n(a_i)\quad(1\le i\le4),\qquad
+ C_{n,4+i}=\tfrac D2\big(G_n(a_i)-G_n(a_4)\big)\quad(1\le i\le3).
+\]
+Then $q^TC=0$. For the restricted case take selected site speeds $1/p$ to cancel the mass factors. For the unrestricted case use interior stationarity in \eqref{maxG}. Let $H$ consist of columns $1,2,3,4,5,8$ of $[C,\mathbf1]$. The reference computation gives
+\[
+ |\det H_*|>9\cdot10^{-5},\quad
+ \|(H_*^T)^{-1}\|_\infty<56,\quad\min q_{n,*}>.005 .
+\]
+
+\subsection{Uniform errors}
+Write $d_0=\|\rho-\rho_*\|_1$. All seven frequencies are below $40$ by constant comparison, and \eqref{lip} gives $|\Delta t|\le50d_0$. For shooting from $(0,1)$ before normalization, energy lies between $1/R$ and one. The forward propagator has norm at most $\sqrt R<2$. By variation of constants the Euclidean state difference is at most $2(1.432\cdot50+40)d_0<300d_0$. Each mass integral is at least $1/(2R)$ by the terminal condition and changes by at most $(1+2\cdot1.432\cdot300)d_0<1000d_0$. Differentiating the inverse square root on this range bounds the normalized state change by $10^4d_0$.
+
+Since each normalized mode has $|w'|\le80$, the errors in entries of $H$ are below $10^{-76}$. The inverse bound implies nonsingularity. Moreover $H^Tq=e_6$ gives
+\[
+ H_*^T(q-q_*)=(H_*^T-H^T)q,\qquad
+                       \|q-q_*\|_\infty<10^{-71}.
+\]
+Here $\|q\|_1=1$. Every weight is positive. All six ratios must therefore be active.
+
+The state and weight bounds in \eqref{KN} give uniform errors below $10^{-65}$ for $G,g$ and below $10^{-60}$ for $g',K,N,K'$. For instance each weight coefficient in $K'$ is bounded by $2\cdot1600\sqrt2\cdot80$. Using $|w''|\le1.432\cdot1600\sqrt2$ almost everywhere gives
+\[
+ |g''|<10^5,\qquad |K'|<2\cdot10^6,\qquad |K''|<10^8.
+\]
+The mode equations also yield the identities
+\begin{equation}\label{gdiff}
+ g''=2(\rho K-N),\qquad N'=-\rho K'\quad\text{a.e.},\qquad
+ G^{(4)}=4\rho K'\quad\text{on each constant interval}.
+\end{equation}
+
+\subsection{Eliminating distant sites}
+The reference calculation is made twice. In the reverse calculation 224 closed cells cover the five layers. On cells incident to a contact, the second derivative of $G_*$ is below $-10^{-4}$ at an ordinary contact, or the third derivative in the direction away from the exceptional contact is below $-.2$ throughout the incident segment. The remaining cells have loss greater than $10^{-22}$ by Taylor enclosure. Integrating the incident estimates, with zero exceptional curvature, gives
+\[
+ \max G_*-G_*(x)>3\cdot10^{-29}
+       \quad\text{if }\min_i|x-a_{i,*}|\ge10^{-9}.
+\]
+Every support value of $G$ agrees with the values at the selected points. Since $|g_*|\le2$ and the selected displacements are below $10^{-81}$, the uniform error rules out the entire complement, including the two endpoints. Thus contrast is full.
+
+For $W_*=2\pi G_*$ the ordinary site curvatures are below $-.06$ and stay below $-.05$ in the respective neighborhoods, by the derivative bounds. At $x_*=.727084233390707\ldots$ the left and right values of $W_*'''$ exceed $107$ and are below $-12$, respectively. On the adjacent layers $|G_*^{(4)}|<2\cdot10^7$. Two integrations give $|g_*(x)|\ge |x-x_*|^2/2$ in this neighborhood. Thus $g=0$ confines every support point to within $10^{-31}$ of its reference site, also at the ordinary contacts by their curvature bound. Each ordinary cluster consists of just one point since $g'<0$ there. Transport across clusters costs more than $.01$ per unit mass, so the mass of each cluster differs from its reference mass by less than $10^{-81}$.
+
+
+\section{Why the exceptional cluster is an interval}
+\subsection{A strict improvement over every five-layer optimum}
+The preceding argument applies to any $B_5$ optimizer. It has exactly four sites and satisfies the event equations except for the last curvature row. Here is a way to test that missing row without subtracting nearly equal curvatures.
+
+Shoot from the midpoint in the coordinate $z=1-x$, with initial states $(0,1)$ and $(1,0)$ for the second and odd modes. Require zero displacement at the fixed end. These solutions give the same normalized squares at a terminal zero. Use direct variables $y=(s_1,\ldots,s_4,h_1,\ldots,h_4,q_1,\ldots,q_6,c,v)$, where $h_i=Dp_i$. Order the rows as seven terminal values, four contacts, three differences of heights, $\sum h_i-D$, $\sum q_n-1$, and the curvature $2\pi g'_x(1-s_3)$. Denote the first sixteen functions by $U$ and the last by $B$. Only the fifteenth row depends explicitly on $D$.
+
+The direct event and the optimizer are in the same cube of radius $10^{-16}$ by the bounds just proved. With overbars denoting averages on their straight segment, the fundamental theorem of calculus yields
+\[
+ \overline{U_y}(y-y_*)=e_{15}\delta,\qquad
+ \frac{B(y)-B(y_*)}{\delta}
+           =\overline{B_y}\,\overline{U_y}^{-1}e_{15}.
+\]
+Interval differentiation on the full cube encloses these averages. Preconditioning by a midpoint inverse verifies invertibility and puts the final expression in $(.67470,.67473)$, with $B(y_*)=0$. The reverse implementation also verifies a contraction bound below $10^{-5}$ and defect below $10^{-46}$ for the event system. Converting the resulting $10^{-44}$ cube back to the original coordinates puts it inside the defining cube. Thus for every $\delta>0$ considered here the exceptional site of a five-layer optimum has positive curvature for $G$.
+
+Move a small mass from that site to a nearby point of strictly larger $G$. The resulting six-dimensional vector $u_0$ of log-score derivatives has $q^Tu_0>0$. The derivative image of the old variables is $q^\perp$, since $H$ is invertible and $q$ annihilates that image. Add an old-variable velocity with image $(q^Tu_0)\mathbf1-u_0$. All six derivatives become strictly positive. With the new site fixed and distinct, sufficiently small positive steps remain feasible and increase $F$ by the omitted-rank margin. This proves $B_5<B_6$.
+
+\subsection{No open gap}
+For either an unrestricted optimum or a six-layer optimum there are now at least two distinct support points in the exceptional cluster. At its reference site $K_*>86.57$ and $K_*'>142.1$. By the derivative and perturbation bounds both $K$ and $K'$ are positive throughout that neighborhood.
+
+In the unrestricted problem, if the closed support failed to contain the entire interval between its extreme points in the cluster, some complementary interval $(a,b)$ would have both endpoints in the support. Its density is constant, so \eqref{gdiff} gives $G^{(4)}=4\rho K'>0$ there. The modes extend analytically from inside the interval to its endpoints. Since these endpoints are maxima with equal value and zero slope, the two-point Hermite remainder gives
+\[
+ G(t)-G(a)=\frac{G^{(4)}(\xi)}{24}(t-a)^2(t-b)^2>0
+               \qquad (a<t<b,\ \xi\in(a,b)).
+\]
+Indeed subtract the constant and a multiple of $(x-a)^2(x-b)^2$ chosen to vanish in the difference at $t$, and apply Rolle's theorem four times counting the double endpoint zeros. This contradicts \eqref{maxG}. The argument also rules out a closed disconnected support with arbitrarily short gaps.
+
+\subsection{The analytic density}
+On the interior of the resulting interval $G$ is constant. From $g''=0$ we obtain $\rho=N/K$ almost everywhere. Take the continuous representative on this interval. Substitution in the first-order system of the modes gives an analytic vector field where $K>0$. Analyticity of the solutions follows from local analytic ODE theory, or by complex Picard iteration in a small polydisc avoiding $K=0$. Hence $\rho$ is analytic and
+\[
+                    \rho'=-2\rho K'/K<0.
+\]
+At the reference site the outer left and right levels are respectively above $1.31367$ and below $1.20391$, while $1.21498<N_*/K_*<1.21500$. The cluster masses and \eqref{KN} with the derivative bounds keep the two exterior levels above $1.313$ and below $1.204$, respectively, and the interior values between $1.214$ and $1.216$. Thus both boundary jumps persist. The other three clusters are single jumps. No finite step density can coincide almost everywhere with this representative. Attainment of every $B_j$ proves the strict inequalities in Theorem~\ref{arc}.\hfill$\square$
+
+\section{Identifying the six-layer maximum}\label{six}
+A restricted optimizer has room for exactly two sites in the exceptional cluster. They have equal height and zero slope. The previous no-gap argument used a maximum property between sites which is absent from restricted stationarity. To handle the shrinking layer we use two regular divided differences. In this section $M$ in a coordinate list denotes the scaled score $M_0$, and $s_i$ again measure physical distance from the center.
+
+\subsection{Coordinates of the restricted maximizer}
+
+We have proved that every optimizing six-layer profile has full contrast, three ordinary drops and a split at the other site. The five sites have stationary $G$ with equal heights for normalized weights $q$. All six ranks are tied. The following coordinates lie within $10^{-16}$ in maximum norm of the first sixteen event coordinates from \cite{st}, \S9.
+\[
+ s_1,\ldots,s_4,\quad p_1,\ldots,p_4,\quad
+ q_1,\ldots,q_6,\quad M,\eta.
+\]
+Here $c=t_2=\pi-D\eta$, $v=\exp(DM/(4\pi))/2$ is the common score, and the trial frequencies are $c$ and $ncv$ for $n\in J$. In increasing order from a fixed end the sites are
+\[
+ 1-s_4,\quad \alpha=1-s_3,\quad \omega=\alpha+\ell,\quad 1-s_2,\quad 1-s_1,
+ \qquad 0<\ell\le10^{-16}.
+\]
+The normalized drop $p_3$ combines both split jumps. The level on $(\alpha,\omega)$ is $P\in[1,R]$. The other levels in physical order are $1+D\sum_{j\le i}p_j$ for $i=4,3,2,1,0$. The preceding localization gives all these bounds. This certificate uses no prior smallness estimate for $P-P_*$, where $P_*=N_*/K_*$.
+
+\subsection{Regular equations at a collapsing split}
+
+For a mode at $t$ start $(u,d)=(u,u'/t)=(0,1)$ and use the propagation and integral formulas of \cite{st}, \S9. Divide squared states and unweighted integrals by the mass $\int_0^1\rho u^2$. Use signed coefficients $1,-q_1,\ldots,-q_6$ for the normalized squares to get $g$, with $G'=g$ and $G(0)=0$. Write $K,N$ for minus the same combination of $t^2u^2,t^2 d^2$, respectively. Thus $g''=2(\rho K-N)$ within each layer.
+
+The first sixteen rows are those of \cite{st}, \S9 with the flat-site equations at $\alpha$. They enforce seven terminal conditions, equal $G$ at the four original sites, four zero $g$ values, and the two probability sums. The event system adds $2\pi g'(\alpha)=0$ with $D$ free. The split system instead fixes $D$ and adds $\ell,P$ and the equations
+\[
+ A=\frac{g(\omega)-g(\alpha)}{\ell}=0,\qquad
+ B=\frac{g(\alpha)+g(\omega)-2(G(\omega)-G(\alpha))/\ell}{\ell^2}=0.
+\]
+For positive length these are exactly the additional stationary and equal-height conditions. Also
+\[
+ B=\int_0^1 r(1-r)g''(\alpha+r\ell)\,dr
+\]
+by two integrations by parts on the constant layer. The routine \texttt{bound\_middle} propagates with a free $r\in[0,1]$ for the interior states and full length for their mass integrals, using the localization box and $P\in[1,R]$. It verifies $K>0$ and $|N/K-P_*|<10^{-12}$ uniformly. The preceding integral forces $P=N/K$ somewhere in the layer, so $|P-P_*|<10^{-12}$.
+
+For each mode let $w=\sqrt P$, $b=tw$, $Y=d(\alpha)/w$, $U=(u(\alpha)^2-Y^2)/2$, $Z=u(\alpha)Y$, $z=b\ell$. The square at distance $s$ from $\alpha$ is a constant plus $U\cos(2bs)+Z\sin(2bs)$. Consequently the individual contributions to $A,B$, before normalization and weighting, are
+\[
+ 2b(Z\cos z-U\sin z)\operatorname{sinc} z,\qquad
+ 2b^2(U\cos z+Z\sin z) H(z).
+\]
+Both extend analytically through zero because
+\[
+ \operatorname{sinc} z=\int_0^1\cos(rz)\,dr,\qquad
+ H(z)=\frac{\cos z-\operatorname{sinc}z}{z^2}
+ =-\tfrac12\int_0^1(1-r^2)\cos(rz)\,dr.
+\]
+The implementation integrates the Taylor polynomial of cosine through degree seven. The absolute errors for each function and its derivative are bounded by $|z|^8/8!$ and $|z|^7/7!$ using the derivative polynomial through degree six. This also justifies the interval Jacobian for negative signed durations.
+
+\subsection{Contraction}
+
+For each system $U$ use a dyadic center $z_0$ and a fixed dyadic matrix $C$ given by the midpoint of an interval inverse of $U'(z_0)$. Let $s=10^{-1580}$. With $r=2^{-88}$ for the event and $r=2\cdot10^{-12}$ for the split, the checked bounds are
+\[
+ \|CU(z_0)\|_\infty<s/2,\qquad
+ \sup_{\|z-z_0\|_\infty\le r}\|I-CU'(z)\|_\infty<1/2.
+\]
+Each map $z\mapsto z-CU(z)$ is contractive on both cubes of radii $s,r$, mapping each inside itself. The derivative bound makes $C$ invertible, so the unique zero on the larger cube is in the smaller one. The event enclosure is within $2^{-90}$ of the published 256-bit midpoint from \texttt{seed3.txt}, well inside the published $2^{-86}$ cube. The split center is within $r/4$ of the event with appended $0,P_*$. Hence every optimizing six-layer profile satisfying the localization input belongs to the split cube. Existence of a maximizer identifies its score with the enclosed common score. The verifier checks admissibility, positive weights and mode indices again. The computed contraction norms are below $1.1\cdot10^{-17}$ and $0.0011$, respectively.
+
+\subsection{Uniform check for the restricted optimum}
+
+Run \texttt{python family.py} to cover $R_3\le R\le R_3+10^{-299}$ simultaneously. The event is enclosed anew to radius $10^{-100}$, enough to give an interval of $D$ containing all required values after addition of $[0,10^{-299}]$. For the fixed center given by the event coordinates and the inserted $(0,P_*)$ rounded to midpoints, the same contraction test works with outer radius $2\cdot10^{-12}$ and inner radius $10^{-60}$. The middle-density bound is checked on this whole parameter interval. The unique zeros form an analytic branch locally by invertibility and the implicit function theorem, agreeing on overlaps by uniqueness. At the event $\ell=0$, since the appended equations there reduce to $g'(\alpha)=0$ and $(P K-N)/3=0$.
+
+Let $U(z,D)$ be the eighteen split rows, $J=U_z$, and $V$ retain just the $p,M,\eta$ coordinates of $z$, setting every other coordinate to zero. At a zero,
+\[
+ D U_D=JV-e_{15},\qquad D z'(R)=J^{-1}e_{15}-V.
+\]
+Indeed the only dependence on these coordinates and $D$ occurs through $Dp,DM,D\eta$, apart from the terminal divisors $D$ whose numerators vanish and row 15, $\sum p_i-1$, whose derivative against $V$ is one. Solving with the interval Jacobian over the inner box yields
+\[
+ .06222639390850713<\ell'(R)=\frac{(J^{-1}e_{15})_{17}}{D}<.06222639390850715.
+\]
+For $R>R_3$ these are bounds on $\ell/(R-R_3)$ as well. Identifying this branch with the maximizing profiles now follows by the uniform localization above.
+
+
+
+\section{An explicit competitor}\label{witness}
+\subsection{Rational competitor and independent signs}
+
+In \texttt{witness.json} the contrast is \texttt{R\_numerator} divided by $10^{300}$. For all arrays divide every integer by $Q=10^{1560}$. Read \texttt{x} as the six increasing physical sites. Prepend $R$ and append $1$ to \texttt{interior\_rho} for the seven decreasing densities. The remaining pairs bracket $B_6$, the competitor's $c_7=t_2$, and its $F_7=F(\rho_7)$, respectively. Here $F_7$ denotes the achieved score of this explicit profile.
+
+To find a competitor, the generator starts at the split solution, replaces $P$ by $P+\ell/4$ and $P-\ell/4$ on the two equal halves and adjusts $s_1,\ldots,s_4,p_1,M,\eta$ for the seven terminal equations, with $p_4$ determined by the sum. After two Newton steps the internal levels and positions are rounded down to the stated mesh. The proof uses the supplied rational data directly.
+
+In a layer the lifted phase of $(d,wu)$ advances by $twL$. At an impedance ratio $a=w_{\rm new}/w_{\rm old}>0$ add
+\[
+ \arctan\frac{(a-1)\sin\theta\cos\theta}{\cos^2\theta+a\sin^2\theta}.
+\]
+Indeed this is the signed change with positive dot product. The resulting angle depends strictly increasingly on the old angle and every propagation adds a positive multiple of $t$. Starting at zero, the terminal angle equals $n\pi/2$ exactly at the labeled frequency, by oscillation. Let $\Phi_n(t)$ be the terminal angle minus this target. For the six-layer root the terminal conditions and $|\Phi_n|<10^{-10}$ identify the modes. For the seven-layer profile the code verifies
+\[
+ \Phi_2(c_0)<0<\Phi_2(c_1),\qquad
+ \Phi_n(n c_1 v_0)<0<\Phi_n(n c_0 v_1)\quad(n\in J)
+\]
+using the stored brackets $(c_0,c_1)$ and $(v_0,v_1)$. Thus all six ratios are in $(v_0,v_1)$. The six-test theorem of \cite{st}, \S10, applies since $v_0>0.51228065$ and the contrast lies in its verified window.
+
+\subsection{A strictly monotone continuously differentiable density}
+Let $e=1/Q$, $D=R_\diamond-1$, $y=|X-1|$, and let $h_0,\ldots,h_6$ be the seven levels just described. Use $S(t)=0$ for $t\le0$, $S(t)=3t^2-2t^3$ for $0<t<1$ and $S(t)=1$ for $t\ge1$. Define
+\[
+ \rho_c(X)=(1-e)\left[1+\sum_{i=1}^6(h_{i-1}-h_i)
+ S\left(\frac{y-1+x_i}{e}+\frac12\right)\right]+e(1+Dy^2).
+\]
+The integer data put all sites and endpoints more than $e$ apart. Each ramp has zero derivative at both ends. The bracket is constant near the center, and the quadratic makes the density strictly increasing in $y$. This gives the stated $C^1$ regularity including at the center. The ramps cost at most $De$ in half-string $L^1$ by summing the jump sizes. Mixing costs at most another $De$. By \eqref{lip} and $F\le\sqrt R/2<1$, the absolute score change is smaller than $e$.
+
+Let $[l,u]$ and $[a,b]$ be the integer brackets for $QB_6$ and $QF_7$. For any perturbation of the witness with score error below $e$ the gap times $Q$ lies strictly between the following integers.
+\begin{align*}
+ a-u-1&=204450521750402431051029927999672571696661339744941436,\\
+ b-l+1&=204450521750402431051029927999672571696661379744941438 .
+\end{align*}
+The subtraction is exact. No comparison of rounded decimal scores is needed.
+
+\subsection{Symmetric polynomial}
+
+Let $X_i=Q x_i$ be the six integer sites, $h_0,\ldots,h_6$ the levels and $m=Q^2$. For $0\le X\le2$ set $y=|X-1|$ and
+\[
+ \mathcal P(X)=1+\sum_{i=1}^6(h_{i-1}-h_i)
+ \sum_{j=(Q-X_i)^2}^{m}\binom mj y^{2j}(1-y^2)^{m-j}.
+\]
+This specifies the polynomial by integers and rationals, with degree at most $2m$. Each tail is strictly increasing for $0<y<1$ and takes its prescribed values at $0,1$. For $k=(Q-X_i)^2$ and $T\sim\mathrm{Beta}(k,m+1-k)$ the tail equals $\Pr(\sqrt T\le y)$ by differentiation. Its integrated error against the jump at $\sqrt{k/m}$ is $\mathbb E|\sqrt T-\sqrt{k/m}|$. Writing $u=k/(m+1)$, this is at most
+\[
+ \sqrt{\mathrm{Var}(T)/u}+|\sqrt u-\sqrt{k/m}|\le
+ (m+2)^{-1/2}+(m+1)^{-1/2}.
+\]
+Using the half-string $L^1$ estimate for $\log F$ gives $|\log F(\mathcal P)-\log F_7|<2D/Q$. The verifier applies both signs of this bound. For each $W\in\{F_7,F(\mathcal P)\}$ it proves
+\[
+ 2.0445\cdot10^{-1507}<W-B_6<2.0446\cdot10^{-1507}.
+\]
+The upper bound here concerns only the stated scores.
+
+
+
+This completes the proof of Theorem~\ref{counter}.\hfill$\square$
+
+\section{Verification and reproducibility}\label{verification}
+The supplementary archive is organized by mathematical dependency. Decimal thresholds in the inequalities are rational. Numerical centers are predictors. Inclusions, strict signs and exact integer tests carry the conclusions. Transcendental evaluations and the new linear solves use Arb ball arithmetic \cite{arb} via python-flint. The earlier matrix and ordered-pair calculations retain the rounding and integer range assumptions specified in FT.
+
+\subsection{Rechecking the earlier comparison}
+The FT archive and its nested predecessors are version pinned. The three regimes contain 40, 96 and 64 validated parameter boxes. Across the four groups of ordered comparisons the record counts are 55, 384, 350 and 252, with 600,252,487 pair occurrences in total. These are arithmetic checks of shared inequalities, not a count of physical densities. A separate evaluation at the final block visits 1,841,516 pairs over seven masks. The smallest numerator there is $458591224090$ over $2\cdot10^{14}$. The endpoint checks also use the 25 optical leaves in Appendix~\ref{tilt} and the interior and exterior enclosures in Appendix~\ref{coercive}. The proof uses those inequalities before multiplication by any possibly signed correction.
+
+\subsection{Separate calculations for the new claims}
+The directory \texttt{fa} gives the reverse shooting proof, predictor conversion and secant calculation. The directory \texttt{la} checks the localization inputs, including directed rounding and the pair comparison. The directory \texttt{wa} eliminates the two probability constraints and solves systems of dimensions 15 and 16 for the event and split. It uses direct frequencies and levels. At $R_\diamond$ the split contraction bound there is below $.000188$ on the cube of radius $2\cdot10^{-12}$. The phase checks for the witness are also repeated by reverse shooting. To aid diagnosis, the following enclosures are deliberately wider than the saved balls.
+\[
+ \begin{aligned}
+  1.13775708&<10^{300}(R_\diamond-R_3)<1.13775709,\\
+  7.07985204&<10^{302}\ell(R_\diamond)<7.07985205.
+ \end{aligned}
+\]
+These comparisons use the same root and rational input but different parameterizations. The integer bounds after smoothing agree exactly. Negative controls alter input data, active brackets and previous comparison records. Their rejection tests the implementation, separate from the analytic argument.
+
+\subsection{Scope of the checks}
+Extract \texttt{verification.tar.xz} and follow the supplement's README. The supplied driver checks hashes and separates the current calculations, cross-checks and upstream replay. Running only the default part leaves the older comparisons to the reader. A missing dependency or an interval straddling a required sign gives no positive conclusion.
+
+The file \texttt{Explicit104.lean} contains selected implications, including the no-gap argument, conditional comparison statements and exact integer arithmetic. It was checked with Lean and Mathlib 4.19.0. Its analytic and interval hypotheses require the arguments and computations in this paper. This is a computer-assisted proof with shared input data and libraries. The internal verification does not constitute external peer review or an end-to-end formalization.
+
+\paragraph{Availability and disclosure.}
+Version 1.0.0 includes the source, witness, verification procedures, detailed audit notes and execution logs. The author used OpenAI's ChatGPT and Codex for mathematical exploration, drafting, programming and verification. The author's contributions and materials in this release are distributed under CC BY-NC 4.0. Dependencies retain their own licenses.\par
+\smallskip\noindent{\small\artifacts\par}
+\appendix
+
+\section{Robust support at the event}\label{tilt}
+Throughout this appendix \(R=R_3\), \(D=R-1\), and \(v=F(\rho_*)\). We use the optical relocation and three-point bounds of FT, Section 3 and Appendix A, with the additional margins verified in \texttt{new/penalty}. Local symbols in the appendices are reset at the beginning of each proof.
+
+\begin{lemma} Fix $R=R_3$, $D=R-1$, $M=\min_{n\in\{5,7,11,13,23,25\}}f_n$, $v=M(\rho_*)$. For $0\le\lambda\le10^{-30}$, every maximizer $\rho$ of
+\[
+ \log M(\rho)+\lambda\|\rho-\rho_*\|_1
+\]
+uses full contrast, equals one up to $s=.38$, and equals $R$ from $s=1.026$ in its own ground clock $s$. The maximum exists by half-interval $L^1$ compactness and continuity.
+
+\end{lemma}
+\subsection{Relocation and a separated contact}
+
+Set $m=M(\rho)$, $c=t_2(\rho)$, $T=\log R/4$, $d_m=\pi-\pi/(2m)$. Comparison with the reference and FT's six-test result give
+\[
+ v e^{-\lambda D}\le m\le v,\qquad
+ .5099<m<.5125,\qquad .84342-.034T< d_m/T <.847.
+\]
+For the last two cuts it suffices to use $1.43112121752517<R<1.43112121752518$ and $.51228065<v<.51228066$ from \cite{ft}.
+
+Use optical distance $y=c\int_0^z\sqrt{\rho}\,dz'$ from the midpoint, with physical distance $z$ from the midpoint. Write $L=\pi-d$ for the optical half length. Let $h$ be the fraction of log contrast added or moved by relocation into $[.16,1.34]$, counting each affected unit once. If $h>0$, the certificate \texttt{three/relocate.py} gives gain at least $.0014h$ in each normalized residual at trial $m$. The terminal mixed angle lags its target by the residual times $Tnm$. At fixed relocated profile, changing the trial changes that angle at rate bounded by
+\[
+ n e^{2T} L_{\rm new} \le 25e^{2T}(\pi+T)<100.
+\]
+Indeed each free increment has slope $n\,dy$, subject to subsequent angular slopes of product at most $e^{2T}$. The same bound holds by approximation for general monotone profiles. Since $.0014Tnm>10^{-4}$, the new minimum is at least $m+10^{-6}h$, so the log gain is at least $10^{-6}h$.
+
+Here is a bound for the physical cost. Extend the old and new optical densities $r_i$ constantly to $3.24$. Their initial log levels differ by at most $4Th$, and the two cumulative log rises differ by at most $4Th$ after deleting their common retained part. Hence $\|r_1-r_2\|_\infty\le8TRh<2h$. The ground insertion derivative for the terminal angle has absolute value at most $Te^{2T}$ per unit log fraction by the same angular slope estimate. Thus $ |L_1-L_2|\le2Te^{2T}h<h$, computing corrections on the extended optical interval as in \cite{ft}. Put
+\[
+ z_i(y)=c_i^{-1}\int_0^y r_i^{-1/2},\qquad
+ c_i=\int_0^{L_i}r_i^{-1/2}\ge\pi/\sqrt R>2.
+\]
+As $\|r_1^{-1/2}-r_2^{-1/2}\|_\infty\le h$, one has $|c_1-c_2|<5h$ and $\|z_1-z_2\|_\infty\le 3.24h/2+3.24(5h)/4<6h$. At $y=z_1^{-1}(z)$, the value $r_2(y)$ equals the second physical profile at $z_2(y)$, extending constantly beyond the ends. By monotonicity the integrated change under displacements bounded by $6h$ is at most $12Dh$, integrating the difference of the two translates. Therefore the physical distance is at most $(2+12D)h<8h$. The tilt loses at most $8\lambda h$, contradicting optimality. This proves $h=0$.
+
+The lower trial in FT's support appendix now applies directly. Its three-point inequality gives $.86<d/T<.92$, and the normalized log-rise measure $\mu$ has
+\[
+ \mu((.3803,.46))>.058.
+\]
+The strengthened left cut follows from the integer rounding already used there. In \texttt{support/mass.py} and \texttt{support/boxes.cpp} the grid has $N=7\cdot 2^9=3584$ and begins at .15 with mesh $1.2/N$. Every interval counted toward the subtracted indicator has lower index strictly greater than $\lceil .23N/1.2\rceil=687$, hence left endpoint at least $.15+688(1.2/N)>.3803$. Every counted right endpoint is below .46. The same certified inequality therefore holds with the smaller open window. Its probability under the odd transfer law exceeds .060 and the loss in passing to $\mu$ is at most $1-T/\sinh T<.00135$. In particular there is a rise-support point $p\in(.3803,.46)$. Also $0<\delta=d-d_m<.08T$.
+
+\subsection{A Lipschitz perturbation and the energy defect}
+
+Use physical $x=1-z$ measured from the fixed end. At the selected maximizer choose $\psi=\operatorname{sgn}(\rho-\rho_*)$. This same profile maximizes $\log M+\lambda\int\psi(\rho-\rho_*)$, since that objective is everywhere bounded above by the previous one with equality here. The probability-chord separation in \cite{ft} now gives a probability $q_n$ on active rows such that all rises maximize
+\[
+ \widetilde G(x)=\int_0^x (g+2\lambda\psi),\qquad
+ g=u^2-\sum_n q_n v_n^2 .
+\]
+Here the half-modes $u,v_n$ have unit squared mass norm. Indeed the derivative of each tilted log score against a change in the physical rise probability is $D/2$ times integration against the corresponding tilted primitive, and one can test every Dirac probability. At any rise, the two one-sided difference inequalities and continuity of $g$ give
+\[
+ |g|\le 2\lambda .
+\]
+All rises are interior by the relocation argument. No derivative of $\psi$ is needed.
+
+Use FT's transfer variables. Set $u_0=u,\ u_n=v_n,\ t_0=1,\ t_n=nm$ for the active rows, where $t_j$ here denotes frequency divided by $c$. Put $e_0=(u'(1)/c)^2,\ e_n=v_n(1)^2$, $U_j=u_j/\sqrt{e_j}$, $D_j=-\partial_xU_j/(ct_j)$, $w=\sqrt\rho$, $\eta=\log w$. Define
+\[
+ E_j=(D_j^2+w^2U_j^2)/w,\quad
+ X_j=(D_j^2-w^2U_j^2)/w,\quad Y_j=2U_jD_j.
+\]
+On the completed graph in increasing $y$,
+\[
+ dE_j=-X_j\,d\eta,\qquad dX_j=-2t_jY_j\,dy-E_j\,d\eta,
+ \qquad dY_j=2t_jX_j\,dy.
+\]
+Thus $.8<E_j<1.2$ by $E_j(0)=1$, $|X_j|\le E_j$, $0\le\eta\le2T$. The zero argument here and below is optical.
+
+Write $P_j=e_jw E_j$. Then $\int_0^1P_j\,dx=2$ by parts, $dP_j=u_j^2d\rho$, and $P_0/\rho$ is nondecreasing toward the midpoint, so $2\le R e_0$ and $e_0>1$. Set
+\[
+ \gamma_n=q_ne_n/e_0,\qquad Z=E_0-\sum_n\gamma_nE_n,\qquad
+ H=Y_0-\sum_n\gamma_nY_n/t_n .
+\]
+The function $e_0wZ=P_0-\sum q_nP_n$ has integral zero and total variation at most $2D\lambda$, since its differential is $g\,d\rho$. This includes every vertical jump, so
+\[
+ |Z|\le\lambda .
+\]
+Directly $dH=(2Z-4wg/e_0)\,dy$. In physical coordinates,
+\[
+ d\left[H-\frac{4c\rho}{e_0}(\widetilde G-\max\widetilde G)\right]
+ =\left[-2cwZ-\frac{8c\rho}{e_0}\lambda\psi\right]dx.
+\]
+The Stieltjes term vanishes since $d\rho$ is supported on maxima. The bracket has oscillation at most $100\lambda$. Hence $H(y)-H(e)\le100\lambda$ at every $y$ for any rise $e$, in absolute value if both are rises. At a rise the one-sided optical slopes of $H$ have magnitude at most $12\lambda$ by the equation for $dH$. These one-sided slopes exist because the coefficients have one-sided limits.
+
+\subsection{Returning to the endpoint certificate}
+
+Let $a,b$ be the first and last optical rises. In the forward calculation put $z'=y,\ D'=0,\ \omega=1,\ y_0=0$, with tested endpoint $e=a$. In the backward calculation put $z'=y+\delta,\ D'=d_m,\ \omega=-1,\ y_0=L$, with $e=b+\delta$. Define
+\[
+ C=\sum_n\gamma_nE_n(y_0)=E_0(y_0)-Z(y_0)>.7,\quad
+ \alpha_n=\gamma_nE_n(y_0)/C,\quad
+ dM_n(r')=\frac{E_n(r)}{E_n(y_0)}d\eta(r),
+\]
+where $r'$ is translated like $z'$. The $\alpha_n$ are probabilities and the measure masses are at most $e^{2T}-1<.197$, by integrating $E_n(r)/E_n(y_0)\le e^{|\eta(r)-\eta(y_0)|}$ on the completed graph.
+
+For $t=t_n$ use $h_t(z')=\sin(2(z'+D'))+\sin(2tz')/t$ and $k_t(u)=\sin(2u)-\sin(2tu)/t$ for $u\ge0$, zero for $u<0$. Define
+\[
+ F(z')=\sum_n\alpha_n\left[h_t(z')-\int k_t(\omega(z'-r'))dM_n(r')\right].
+\]
+The rotation equations, integrated from $y_0$, give the exact error formula
+\[
+ F(z')-H(y)/C=
+ -\frac{Z(y_0)}{C}\sin(2(z'+D'))
+ +\frac1C\int_{\omega(y-r)\ge0}
+      \sin(2\omega(y-r)) Z(r)\,d\eta(r).
+\]
+For the backward direction use $2t(\pi-d_m)=n\pi$ and odd $n$. The right side has magnitude at most $2\lambda$ and Lipschitz constant at most $4\lambda$, since the one-sided sine kernel vanishes at zero. Consequently at each translated rise $e$,
+\[
+ |F'(e)|\le 10^3\lambda,\quad
+ F(z')-F(e)\le10^3\lambda ,
+\]
+with the second bound in absolute value at another rise. The convolution kernel vanishes through order two at zero, so $F''$ is Lipschitz.
+
+In FT's \texttt{support/endpoints.py}, \textbf{none of the 25 leaves uses the second derivative row}. The two signed first-derivative rows at the tested endpoint have average at least $-10^3\lambda$, since the convolution and its derivative vanish there. For each probe the row
+\[
+ h_t(e)-h_t(x)+.197\max_{0\le u\le(\omega(x-e))_+} k_t(u)
+\]
+has average at least $-10^3\lambda$. Replacing $h_t(e)$ by the verifier's center value plus $2(1+t)\operatorname{rad}^2$ loses at most another $10^3\lambda$ after averaging, by Taylor expansion at $e$ and the first derivative bound. Thus every used row has averaged lower bound $-2000\lambda$ with the same outward interval bounds as in \cite{ft}.
+
+The accompanying \texttt{tilt.py} checks that each nonnegative leaf combination has coefficient sum below 751 and arithmetic slack above .99 in each frequency row. For trees 0 and 1 the asserted upper bound is zero minus that slack. Since $751\cdot2000\lambda<.01$, they exclude $a\in[.16,.341]$ and $b+\delta\in[1.026,1.37]$.
+
+For tree 2, assume $.341\le a\le.38$ and use the second rise $p$ from the relocation argument. Then $.0003<\ell=p-a\le.119$. The same leaf inequality, now with the certified lower bound $J_t$ for the averaged third derivative as its right side, gives $\sum\alpha_nJ_t>.98$. In detail \cite{ft} bounds the third derivative averaged with density $6u(1-u)$ at $a+u\ell$ from below by this weighted sum, using $k_t'''\le8(t^2-1)$ up to .119 and the cosine Taylor bounds. This part uses only the formula for $F$, its probability weights and the .197 mass bound. Yet integrating by parts gives the averaged third derivative exactly as
+\[
+ \frac{6}{\ell^3}\big[\ell(F'(a)+F'(p))-2(F(p)-F(a))\big].
+\]
+Its magnitude is at most $24000\lambda/(.0003)^3<10^{-14}$, a contradiction.
+
+Thus $a>.38$ and $b+\delta<1.026$. The first rise has ground angle $s=a$. At the last, $\tau_R(s)=\arg(\cos s+i\sqrt R\sin s)=b+d<1.026+.847T<\tau_R(1.026)$. This proves the lemma. \hfill$\square$
+
+
+
+\section{A quantitative cubic estimate with an endpoint window}\label{coercive}
+We retain the notation of FT, Sections 4--7 and Appendix B. Here $v=v_*$, $R=R_3$, $J_2=J$. The window restriction below concerns the comparison in its own angle coordinate. The main argument applies it to an auxiliary maximizer.
+
+\begin{lemma} Write each half-profile in its own ground clock $s$, obtaining $r$ and $r_*$. Suppose $r=1$ on $[0,.38)$ and $r=R$ on $(1.026,\pi]$ almost everywhere, and
+\[
+0\le\eta\le10^{-20},\qquad
+\min_{n\in J_2} f_n(\rho)\ge v-\eta.
+\]
+Then
+\[
+H=\int_0^\pi |h|\,ds\le 2\cdot 10^5\eta^{1/3},
+\qquad \|\rho-\rho_*\|_{L^1(0,1)}\le 4\cdot10^5\eta^{1/3}.
+\]
+In particular $10^6\eta^{1/3}$ works in physical distance even on the full string. The window restriction concerns levels at both ends. No bound on the number of jumps is assumed.
+
+\end{lemma}
+\subsection{The common error in the trial angles}
+
+Use $B=\sin^2 s$, $E_r=1+(r-1)B$, $b_r=(r-1)/E_r$ and
+$h=b_r-b_*=(r-r_*)/(E_rE_*)$. Write $z_1<\cdots<z_4$ for the reference jump sites in this clock. Put
+\[
+k=\exp\int_{z_3}^s h B'\,ds',\qquad
+A=\int_0^\pi k\sqrt{r_*}E_*|h|\,ds .
+\]
+Both profiles agree outside the window in their clocks. Thus $H\le .432\cdot .646$, $k<2$, and $A<2\cdot1.2\cdot1.432\cdot.432\cdot.646<1$.
+
+In this appendix the local matrices and state quantities are
+\[
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad
+ N=\begin{pmatrix}0&B\\1-B&0\end{pmatrix},\quad
+ M_i=X_i^2+Y_i^2,\quad F_i=X_i^2/M_i-B,\quad K_{t_i}=M_i F_i.
+\]
+Here $(X_i,Y_i)$ is the reference state at trial $t_i=n_i v$, and $J_2$ still denotes the rank set. For a mixed trial $t=nv$ let $W_a$ and $W$ be the comparison and reference states with initial vector $(1,0)^T$ at $0$. Their equations are $W_a'=t(J+b_rN)W_a$ and the analogous reference equation of FT \S4. Write $M=|W|^2$. Transport $T$ for either profile has determinant one and $\|T\|,\|T^{-1}\|\le\sqrt R$ by the energy estimate in FT Appendix B. In particular $R^{-1}\le M\le R$. We use $R<1.432$, $v>1/2$ and $2<t<13$ throughout.
+
+Let $\alpha$ be the actual terminal lifted angle at trial $t$ minus $n\pi/2$. At the trial $n(v-\eta)$ the terminal angle is at most the target by the score assumption. At any intermediate trial, differentiation of the state followed by the determinant formula for the argument gives
+\[
+\partial_t\arg W_a(\pi)
+=\int_0^\pi\frac{\det(W_a(u),(J+b_r N)W_a(u))}{|W_a(\pi)|^2}\,du
+\le \pi R^2 .
+\]
+Indeed $\|J+b_rN\|\le R$ and $|W_a(u)|^2\le R |W_a(\pi)|^2$. Thus
+\[
+\alpha\le \pi R^2 n\eta .
+\]
+This is a one-sided bound. Large negative angle errors are allowed.
+
+\subsection{Excluding large distances}
+
+Suppose $A\ge.015$. Use FT \S6 at the projection site $d=z_3$. Set $V(s)=T_a(d,s)W(s)$, $\ell=W(d)/\sqrt{M(d)}$ and $Y_t=M(d)/(\ell\cdot V)^2$. The enclosing chart has $\ell\cdot V>0$ throughout. The block 63 check in Section~\ref{verification} gives $J_t=Y_t/k<100$ in the window, so $Y_t<200$ there and at both endpoints since $V$ is constant off the window. In the notation of FT the projected integral is
+\[
+I_t=\int_0^\pi h K_t Y_t\,ds
+=\frac{\sqrt{Y_t(0)Y_t(\pi)}}{t}\,|W(\pi)|\,|W_a(\pi)|\sin\alpha .
+\]
+Indeed the difference of the two projection ratios at $0$ and $\pi$ is $tI_t/M(d)$ and its numerator is $\det(V(\pi),V(0))=\det(W(\pi),W_a(\pi))$. If $\alpha\le0$, the single-rank passing argument of FT \S6 gives $I_t\le0$. Equivalently, along the full continuous path $V(s)$ the angle remains in the same open half-circle about $\ell$. Transport of the terminal lifted order back to $d$ orders the two projection ratios. If $\alpha>0$, the displayed identity and $\sin\alpha\le\alpha$ give $I_t\le200\pi R^3\eta/v$. Also $|K_t|\le M\le R$. Consequently
+\[
+I_t\le E:=10^4\eta,\qquad |I_t|\le200 RH<100.
+\]
+
+Keep exactly the masses $m_p$, rows $V_p^\pm$, corrected vectors $u_p,v_p$ and weights $\widehat\omega$ of FT \S\S6--7. The ingredients used from that construction are the ordered bounds
+\[
+ m_p\ge0,\quad\sum_p m_p=A,\quad \sum_{p:e(p)=j}m_pc_p\le1,\quad
+      \sum_p m_pV_p^-\le I\le\sum_p m_p V_p^+ .
+\]
+The third bound applies to each edge $j$. The last is componentwise.
+Set $\widehat\omega=\omega+\sum_p m_p(u_p-v_p)$. The lower comparison
+\[
+\widehat\omega\cdot I\ge
+\left\|\sum_p m_p L_p\right\|^2+\sum_{p,r}m_pm_rD_{pr}
+\ge .001 A^2
+\]
+uses only the ordered integral bounds, the nonnegative correction vectors, the edge constraints and $A\ge.015$. In particular this direction does not require signs for $I$ or $\widehat\omega$. The last inequality uses the verified block 63 coefficients on all compatible pairs.
+
+To bound the same expression above, sum the correction inequality of FT \S7 with weights $m_p$. The row sums of $\lambda$ are below 5. Thus
+\[
+-5E\le -\sum_j\lambda_{tj} I_j\le\widehat\omega_t
+\le 1+2000A\le2001.
+\]
+For the lower bound use $\sum m_p V_{pj}^-\le I_j$ and the four edge budgets, whose $b_{te}$ sum is at most $\omega_t$. For the upper bound, in \texttt{high/strict.py} the uncorrected rows have magnitude at most $10^{10}/10^7=1000$, and so does the adjustment limit. The update only decreases $v_p$ and leaves $u_p\le2000$ componentwise. It follows that
+\[
+.001\cdot.015^2\le \widehat\omega\cdot I
+\le 6(2001+5\cdot100)E\le2\cdot10^8\eta ,
+\]
+which is impossible. Hence $A<.015$.
+
+\subsection{Small distance and the cubic estimate}
+
+Now $.985\le k\le1.015$ and $H\le Z=\int\sqrt{r_*}E_*|h|<.01531$ by FT \S4. Use the forward and backward errors of FT Appendix B meeting at $d=z_2$, with $q_i=\sqrt{\omega_i}$, $e_i=q_i\delta_i/t_i$, $m_i=q_iM_i$ and $f_i=q_i F_i$. Here $f$ denotes the vector in the differential identity. All vector norms below are Euclidean. The reference weights $\omega_i$ are proportional to contact weights divided by the respective physical energy integrals. Write $\theta_i$ for the lifted reference angle and $\delta_i$ for the actual minus reference angle, starting at zero error from the left endpoint on the left piece and from the right endpoint on the right piece. Use
+\[
+ \widehat S_i=\int_0^1\sin(2\theta_i+2u\delta_i)\dd u,\quad
+ \phi=\sum_i\omega_i K_{t_i},\quad
+ U=k(m^Te+e^TPe/2).
+\]
+Here $P$ is the piecewise smooth symmetric matrix of FT Appendix B, with the same traces at the joins. In the interior it solves $(Pf)_i=m_i(t_i\sin(2\theta_i)-B')$, giving $U'=k(h\phi+e^T\widehat Q e/2)$ for the matrix in the cited differential identity. Below $D(\cdot)$ denotes a diagonal matrix. The joining coefficient
+\[
+a=m(d)+P(d)(e_L(d)+e_R(d))/2
+\]
+satisfies $0<a_i<2m_i(d)$ by the \textbf{absolute} bound in the anchor test. A determinant-one transport acts on angles with derivative $1/|T u|^2$ at a unit vector $u$, at most $R$. Transporting the preceding one-sided angle error backwards gives
+\[
+(e_L(d)-e_R(d))_i\le q_i \pi R^3\eta/v\le20 q_i\eta .
+\]
+Therefore the sum of the integrals of $U'$ on the two sides of $d$ is at most
+\[
+U_L(d)-U_R(d)=k(d)a^T(e_L(d)-e_R(d))
+\le1.015\cdot 2R\cdot20\eta<60\eta
+\]
+for $\eta>0$, with the weak bound $\le60\eta$ also at zero.
+
+Write $Y_L,Y_R$ for the exterior first moments $\int |s-z||h|\,ds$ at the adjacent reference contacts. The interior matrix check yields $\widehat Q\succeq .009\,\mathrm{Id}$ in the quadratic form used in the differential identity. Both exterior brackets exceed $.0001$. The interior integral of $kh\phi$ is nonnegative on each plateau by FT \S4. Thus
+\[
+.985\left(.0045\int_{z_1}^{z_4}|e|^2\,ds + .0001(Y_L+Y_R)\right)\le60\eta .
+\]
+In particular $\int_{z_1}^{z_4}|e|^2\le14000\eta$ and $Y_L+Y_R\le10^6\eta$. The exterior masses $H_j=\int_j|h|$ satisfy $H_j^2\le 2Y_j$ since $|h|\le1$ and filling the closest interval of length $H_j$ minimizes the moment. Hence $H_L+H_R\le2000\sqrt\eta$.
+
+The relative transport formula in FT Appendix B gives $|e(s)|\le3\int_{[a,s]}|h|$, where $a$ is the corresponding endpoint and the interval is unoriented. This uses $|F_i|\le1$, $\sum_iq_i^2=1$ and $R^2\exp(13R\cdot.01531)<3$. In particular $|e|\le6000\sqrt\eta$ at $z_1,z_4$. On each side of $d$,
+\[
+e'=hf-D(b_r t\widehat S)e,\qquad |e'|\le.432+6\cdot3\cdot.01531<1.
+\]
+Let $M_e$ be the maximum of $|e|$ on the two closed interior pieces, keeping both traces at $d$. If $M_e>12000\sqrt\eta$, moving from a maximizing point toward the exterior contact on its side gives a segment of length $M_e/2$ on which $|e|\ge M_e/2$ by the Lipschitz bound. Hence $M_e^3\le8\cdot14000\eta$. Including the complementary case and using $\eta\le10^{-20}$ gives
+\[
+M_e\le50\eta^{1/3}.
+\]
+
+On each of the three interior plateaus the monotonicity of $r$ gives at most two sign intervals for $h$. Their endpoints include the meeting point whenever needed. On each such interval, take the scalar product of the differential equation with $f$, multiply by the constant sign of $h$, and integrate by parts. The interior test gives $|f|^2>.01$. Also $|f|\le1$, $|f'|\le13(1+.432)+1<20$ by the formula in FT Appendix B, and $\|D(b_rt\widehat S)\|<6$. There are at most twelve boundary terms and the total length is less than one. Consequently
+\[
+.01\int_{z_1}^{z_4}|h|\,ds\le(12+20+6)M_e .
+\]
+Adding the exterior masses proves $H\le2\cdot10^5\eta^{1/3}$.
+
+\subsection{Return to physical distance}
+
+The inverse clocks are $y(s)=c^{-1}\int_0^s E_r^{-1}$ and its reference analogue, with $c=\int_0^\pi E_r^{-1}\ge\pi/R>2$. Since $E_r^{-1}-E_*^{-1}=-Bh$, we have $|c-c_*|\le H$ and $\|y-y_*\|_\infty\le 2H/c$. First compare the two clock profiles at the same $s$ using $dy=ds/(c E_r)$. The cost is at most $RH/c$. Moving the four reference jumps from $y(z_j)$ to $y_*(z_j)$ costs at most $(R-1)2H/c$ by summing jump heights. The total is less than $2H$ for $H>0$ and zero for $H=0$.
+
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{ft} J. Choi, The first global transition beyond five layers in a symmetric vibrating string, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25694530}{doi:10.5281/zenodo.25694530}.
+\href{https://github.com/serabing-hash/chatgpt/tree/69334d1c899ffc66acefb005aafa1ac84d7b7f90/string-first-v1}{Versioned source and verification materials}.
+\bibitem{st} J. Choi, Structural transitions and global optimality criteria for vibrating strings with symmetric single-well densities, preprint (2026), \S\S9--11.
+\href{https://github.com/serabing-hash/chatgpt/tree/811b4bee312f6749a023570665b418e7c9e765c9/string-transitions}{Archived source and verification materials}.
+\bibitem{arb}
+F. Johansson, Arb: Efficient arbitrary-precision midpoint-radius
+interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017),
+1281--1292. \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
+\bibitem{zettl}
+A. Zettl, \emph{Sturm--Liouville Theory}, Mathematical Surveys and
+Monographs, vol.~121, American Mathematical Society, Providence,
+RI, 2005.
+\end{thebibliography}
+
+\end{document}
