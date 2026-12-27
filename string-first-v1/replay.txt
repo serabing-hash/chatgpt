@@ -1,0 +1,103 @@
+The first global transition beyond five layers in a symmetric vibrating string
+Version 1.0.0, 28 December 2026
+Selected results of internal verification runs. Paths and timings omitted.
+The records below come from separate executions, not from a single invocation.
+A claim of open status within an earlier archive records the scope of the earlier work.
+Verification is computer-assisted and shares analytic and computational inputs.
+
+
+Earlier public archive, nested replay
+-------------------------------------
+PASS 570958 nodes, 283951 exterior, 1592 local, depth 120
+PASS complete replay — unrestricted equality remains open.
+PASS new and endpoint checks including prior proofs
+
+Physical shooting and identification of the event
+-------------------------------------------------
+contraction on 1e-23 [3.314253799e-15 +/- 3.96e-25]
+contraction on 1e-41 [3.313162615e-33 +/- 2.34e-43]
+image of 17-dimensional original root box contained
+R3 [1.4311212175251744966839181111379385387187 +/- 2.86e-41]
+v [0.5122806506121772578084673053139709538067 +/- 4.19e-41]
+Gxx speed [0.107384170916128688182344947 +/- 4.72e-28]
+PASS reversed shooting, root identity and transverse opening data only.
+PASS all 256 masks [(215, 16), (219, 32), (223, 16), (239, 128), (247, 16), (251, 32), (255, 16)]
+PASS remaining 108 descriptions [(247, 8), (251, 20), (255, 80)]
+
+Independent bounds at the joins
+-------------------------------
+Upper bound |D_TT| [198.488987756 +/- 4.13e-10]
+Right tube min signed terminal at .512281 and rank ([0.021262391605223376662808012500743053224984348965 +/- 1.05e-49], 9)
+Right tube tail margin at 45 [0.00327251368182 +/- 3.12e-15]
+Residual transport upper, right and left [3.2481902856 +/- 3.38e-11] [5.0568565680 +/- 4.07e-11]
+Physical gradient five-row Gram determinant [1.871e-17 +/- 8.44e-21]
+Scaled curvature slope over tube, reverse variables [0.67471 +/- 7.61e-6]
+PASS seam inequalities only, conditional on the inherited tubes and comparison inputs
+
+Reference, support and discrete comparisons
+-------------------------------------------
+PASS integrity 1141
+PASS 197 interval joins and 5 event matches
+PASS regime 1 tubes 40 rank tests 840 space cells 1753 maximum depth 6
+PASS regime 2 tubes 96 rank tests 2167 space cells 4400 maximum depth 7
+PASS regime 3 tubes 64 rank tests 1344 space cells 3388 maximum depth 10
+PASS continuous five-level reference and full contact test, including all rank transitions
+PASS 23 parameter boxes
+PASS 55 records, 50894655 pairs. Minimum 108770943878 over 200000000000000 largest absolute bound 257567789828961582
+PASS 384 records, 249647966 pairs. Minimum 60924911164 over 200000000000000 largest absolute bound 52868462679488674
+PASS 350 records, 233373434 pairs. Minimum 3819917942 over 200000000000000 largest absolute bound 35637086981071522
+PASS 252 records, 66336432 pairs. Minimum 354898182462 over 200000000000000 largest absolute bound 103296978175687968
+PASS matched each count and minimum 55 50894655 108770943878
+PASS matched each count and minimum 384 249647966 60924911164
+PASS matched each count and minimum 350 233373434 3819917942
+PASS second arithmetic on every record
+
+Additional last-range integer replay
+------------------------------------
+PASS 252 66336432 (354898182462, (2, 32, 0, 1, 247), [4, 56, 4, 56, 3040]) 12 37254888
+PASS selected checks: alternate
+The last row of numbers gives record count, total pair count, minimum with its indices,
+number of minima changed by an alternate order of division, and scalar transfer comparisons.
+
+Small-distance matrix comparison
+--------------------------------
+contrast slices 4 / blocks 36 / accepted cells 82602 / maximum depth 8
+contrast slices 8 / blocks 36 / accepted cells 164389 / maximum depth 7
+contrast slices 5 / blocks 36 / accepted cells 103046 / maximum depth 7
+contrast slices 5 / blocks 36 / accepted cells 103046 / maximum depth 7
+The last two use directed rounding with two initializations.
+
+Explicit rounding
+-----------------
+join lower (twice factor) 0.040305588525801656, exterior lower (left, right) 0.10750190914854138 0.063023546149202733
+join lower (twice factor) 0.040305588632653433, exterior lower (left, right) 0.10750190917379726 0.063023546163116145
+PASS selected checks: directed
+
+Diagnostic profiles
+-------------------
+PASS 1120 pointwise comparisons only
+Verified 1728 rows; 108 types; 11 contrasts
+PASS finite score checks and neighborhood margins only
+PASS selected checks: core
+
+Negative controls on temporary copies
+-------------------------------------
+PASS unchanged 2 32 0 1 247 pairs 288524 minimum 354898182462 bound 15658875302497490 U 1345136
+PASS reject missing record AssertionError
+PASS reject inconsistent threshold AssertionError
+PASS reject negative dual multiplier AssertionError
+PASS reject excess allocation AssertionError
+PASS reject invalid Gram square AssertionError: ((2, 32, 0, 1, 247), -320200107470759187)
+PASS reject zero certificate AssertionError: ((2, 32, 0, 1, 247), -65100000000000)
+PASS restored 2 32 0 1 247 pairs 288524 minimum 354898182462 bound 15658875302497490 U 1345136
+PASS six negative controls and restored comparison
+
+Separate rational contrast 1.43112122
+-------------------------------------
+PASS 571050 nodes, 283995 exterior, 1594 local, depth 120
+odd tail from 45 certified
+2.681482214015419e-33 < F(six) - stationary score < 2.681482214015420e-33
+PASS singleton restricted comparison at R=1.43112122
+
+The rational contrast is outside the right interval in Theorem 1.1.
+The upper difference applies only to the particular six-layer construction.

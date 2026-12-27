@@ -1,0 +1,857 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\usepackage[margin=26mm,headheight=17pt]{geometry}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{teal}{HTML}{00685F}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,
+pdfauthor={Jongmin Choi},pdftitle={The first global transition beyond five layers in a symmetric vibrating string}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Jongmin Choi}
+\fancyhead[R]{\small\color{teal}The first global transition beyond five layers}
+\fancyfoot[L]{\footnotesize\color{ink}Preprint v1.0.0 \quad 28 December 2026}
+\fancyfoot[R]{\thepage}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}\raggedbottom
+\lefthyphenmin=3\righthyphenmin=3
+\hyphenpenalty=5000\clubpenalty=8000\widowpenalty=8000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\artifacts}{\url{https://github.com/serabing-hash/chatgpt/tree/main/string-first-v1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Rcut}{1.338308974256132096965641875}
+\title{\bfseries\color{ink}The first global transition beyond five layers\\in a symmetric vibrating string}
+\author{Jongmin Choi\\
+\small Independent Researcher, Seoul, Korea\\
+\small\texttt{24ping@naver.com}\\
+\small\href{https://orcid.org/0009-0008-7448-514X}{ORCID 0009-0008-7448-514X}}
+\date{\small 28 December 2026 \quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We maximize the infimum of the odd eigenfrequencies of a fixed-end string, starting at index three, each divided by its index and the second eigenfrequency. The density is symmetric, measurable and nondecreasing from the midpoint to either end, with contrast at most \(R\). A five-layer branch on each half has two changes of binding indices before a contact loses curvature. We prove by a computer-assisted comparison that the branch is the unique global optimizer up to and including this third event, at \(R_3=1.43112121752517449668\ldots\). Together with an earlier strict six-layer improvement immediately to its right, this identifies the infimum of the contrasts at which five layers cease to suffice. The proof restricts the support of an optimizer of six spectral tests and divides the comparison at a common weighted distance. A matrix differential inequality treats small distances. At larger distances, the increments available at the four interfaces give coupled inequalities for ordered integrals. Both estimates allow simultaneous changes of density and interface position.
+\end{abstract}
+\noindent\textbf{Keywords.} Vibrating string, eigenfrequency ratios, monotone density, global optimization, computer-assisted proof.\\[5pt]
+\textbf{Source and verification materials.}\par\noindent\artifacts
+
+\section{Which transition is global?}\label{intro}
+For the density \(\rho\) consider the Dirichlet problem
+\[
+ -u''=t^2\rho u\quad (0<x<2),\qquad u(0)=u(2)=0.
+\]
+Let \(0<t_1<t_2<\cdots\) be its frequencies. Let \(\mathcal A_R\) consist of symmetric densities between \(1\) and \(R\), nondecreasing on moving from the midpoint to an end. We work modulo equality almost everywhere. A layer means an interval of constant density on \emph{one half}. Let \(\mathcal A_{R,j}\) allow at most \(j\) such intervals partitioning that half, with all heights and sites free. Put
+\begin{align}
+ f_n(\rho)&=\frac{t_n}{n t_2},&
+ F(\rho)&=\inf_{n\ge3,\ n\ {\rm odd}} f_n(\rho),\label{score}\\
+ V(R)&=\max_{\rho\in\mathcal A_R}F(\rho),&
+ B_j(R)&=\max_{\rho\in\mathcal A_{R,j}}F(\rho).\nonumber
+\end{align}
+In particular the comparison with \(B_5\) is against the best value in a whole class. The constant density gives \(1/2\). By Helly selection and bounded convergence, the admissible set is sequentially compact in \(L^1\). Allowing coincident breakpoints and levels proves compactness for the restricted classes. Simple frequencies vary continuously by the transfer integral equation and simplicity of the endpoint zeros. The score is upper semicontinuous as an infimum. Thus the maxima exist, including their finite-test counterparts.
+
+Our question differs from an individual frequency ratio comparison \cite{kiss,hedhly}. In particular, one cannot impose \(t_n/t_2\le n/2\) on the present class. For distance \(y\in[0,1]\) from the center, take
+\[
+ h_0=(1-\cos\pi y)/2+(1-\cos 2\pi y)/16,\qquad \rho=1+D h_0.
+\]
+Here \(h_0'\ge0\) and \(0\le h_0\le1\). The odd modes have a Neumann condition at the midpoint and the even modes a Dirichlet condition, by reflection and oscillation \cite{zettl}. With mass norm one, differentiation at the constant density yields, for each fixed odd \(n\ge3\),
+\[
+ \left.\frac{\mathrm d}{\mathrm dD}\log(2f_n)\right|_{D=0}
+ =-\tfrac12\int_0^1 h_0(\cos 2\pi y+\cos n\pi y)\dd y=1/64.
+\]
+This single-mode calculation does not interchange a derivative and an infinite infimum.
+
+\begin{theorem}[First global transition, computer-assisted]\label{main}
+Let \(R_3\) be the isolated zero of the third contact curvature specified in Section~\ref{continuation}. Denote the continued reference by \(\rho_*(R)\) and its score by \(v(R)\). Then
+\begin{align*}
+ 1<R\le R_3 &\quad\Longrightarrow\quad V(R)=B_5(R)=v(R),\\
+ R_3<R\le R_3+10^{-13}&\quad\Longrightarrow\quad B_5(R)<B_6(R)\le V(R).
+\end{align*}
+In the first range \(\rho_*\) is the unique maximizer in \(\mathcal A_R\). In particular
+\[
+ R_3=\inf\{R>1:V(R)>B_5(R)\},\qquad V(R_3)=B_5(R_3).
+\]
+\end{theorem}
+
+The second line is the restricted-optimum theorem of \cite{open}, recalled in Section~\ref{opening}. The new comparison fills the interval on the left, including profiles with no prescribed finite number of layers. A local cubic loss \cite{isolation} and a comparison at a single endpoint \cite{global} leave room for a competing maximizer elsewhere. The proof below rules out even a tie at one contrast. It uses neither persistence of ties nor regularity of any branch of competitors. We make no assertion about the full set of improving contrasts farther to the right.
+
+\section{Reference equations and input checks}\label{continuation}
+\subsection{A definition independent of global optimality}
+Set \(D=R-1\), \(c=t_2\). Use four physical sites \(0<a_1<\cdots<a_4<1\) measured from the center and four positive fractions \(p_j\) of total one. The levels from the center are \(r_j=1+D\sum_{i\le j}p_i\) for \(0\le j\le4\). Let \(L_0=\int_0^1\sqrt{\rho_*}\dd y\) and write
+\[
+ c L_0=\pi-D T_*,\qquad vcL_0=\pi/2-D B_*.
+\]
+Use the three test lists
+\[
+ J_0=(5,7,9,11,23,25),\quad J_1=(5,7,11,23,25),\quad
+ J_2=(5,7,11,13,23,25).
+\]
+For shooting from the fixed end take the coordinate \(x=1-y\), \(u(0)=0\), \(u'(0)/t=1\). On a constant layer \(u'/t+i\sqrt{\rho_*}u\) rotates by its optical length times \(t\). Thus the endpoint state is
+\[
+ e^{itL_0}-iD\sum_j\frac{p_j u(1-a_j)}{\sqrt{r_j}+\sqrt{r_{j-1}}}
+ e^{itL_j^+},
+\]
+where \(L_j^+\) is the remaining unscaled optical length. Require zero imaginary part at \(c\) and zero real part at each \(nvc\), dividing the residuals by \(D\) with continuous extensions at zero.
+
+Normalize the resulting half modes \(u_0,u_n\) to squared mass norm one with \(u_0\) denoting the Dirichlet ground mode. For a probability vector \(q\) on the test list put
+\[
+ {\cal C}(x)=2\pi\int_0^x(u_0^2-\textstyle\sum_n q_n u_n^2)\dd x'.
+\]
+Impose equal values at all four \(1-a_j\), and zero derivative there. Together with the two sum equations this gives sixteen equations in \((a,p,q,T_*,B_*)\) for a six-element list. For the middle list reserve a zero weight for rank 13 in place of its endpoint equation. Append one more equation at each event, with \(D\) now variable:
+\[
+ \begin{array}{ccl}
+ R_1& J_0 &q_9=0,\\
+ R_2& J_2 &q_{13}=0,\\
+ R_3& J_2 &{\cal C}''(1-a_3)=0.
+ \end{array}
+\]
+The event boxes are specified by the three rows of \texttt{tubes/seeds.txt} and the coordinate definitions of \texttt{events.py}. The first two roots are approximately \(1.131317564560727\) and \(1.266121673935766\). For the third put
+\[
+ r_- =1.4311212175251744966839181111379385387187.
+\]
+Then \(r_-<R_3<r_-+10^{-40}\), with \(v(R_3)\simeq0.51228065061217725781\).
+The four internal contacts are still equal maxima there.
+
+\subsection{Continuation used in this paper}
+We invoke the reference theorem in Section 2 of \cite{global} in the following form. The three pieces join continuously, with one-sided analytic extensions. We use \(v(0)=1/2\) in the contrast variable \(D\) and \(.024<v^\prime(D)<.034\) on the open pieces to bound the relocation trials below. All listed ranks attain \(v\) on the corresponding closed pieces, and every odd rank in \eqref{score} is at least \(v\). The weights are nonnegative, strictly positive except for the switching weights at the appropriate ends. The contact primitive has its global maxima at the four sites. Its third curvature is negative before \(R_3\) and has derivative between \(0.67\) and \(0.69\) on the final predictor block of the third piece. No global optimality assertion from that result is needed.
+
+Here is how the computational input is checked. In 40, 96 and 64 closed parameter blocks, degree-twelve predictors with coordinate error at most \(10^{-16}\) are verified by interval contraction. The residual after preconditioning is below \(2\cdot10^{-20}\), the Lipschitz bound below \(10^{-7}\). There are 197 internal joins and five endpoint matches. The correction to the freely rotating phase is bounded by \((\log R)/4\le D/4\), by the jump calculation below. The bound \(B_*>.0045\) thus suffices at every odd \(n\ge57\). For the omitted lower ranks, the signed terminal residual is checked, with a derivative estimate next to a switching zero. On a layer the contact derivative is a sum of sines and shifted cosines. Taylor bounds on its integral use the fourth derivative of the integral, bounded by the sum of absolute amplitudes times cubed frequencies. At a flat site one uses the outward third derivative and the sign of the initial curvature. The replay checks 4,351 rank tests and 9,541 spatial cells.
+
+As a check on event identification, \texttt{prior/reverse\_check.py} shoots from the other end in a reduced system, with free intermediate densities and five independent weights. It encloses the image of the original event box inside a contraction box of radius \(10^{-23}\), then tests radius \(10^{-41}\) about the same center. Uniqueness in the larger box identifies the roots. The derivative of the scaled curvature is between \(0.67471\) and \(0.67472\) at the event. These intervals are used to identify the event, independently of the global comparison.
+
+\subsection{The reduction to finitely many inequalities}
+Write \(M_i=\min_{n\in J_i}f_n\) in this paragraph and \(W_i=\max_{\mathcal A_R} M_i\). On the respective pieces,
+\begin{equation}\label{sandwich}
+ v\le B_5\le V\le W_i .
+\end{equation}
+It suffices to identify every optimizer of \(M_i\) with the reference. Indeed the reference then gives \(W_i=v\), and every maximizer of \(F\) also maximizes \(M_i\). Importantly, a restriction proved for optimizers of \(M_i\) need not hold for an arbitrary density passing a lower trial score.
+
+Use the rational subdivision point \(R_c=\Rcut\), the start of block 28 of the last piece (indices start at zero). The first three comparisons, up to \(R_c\), use a direct ordered integral bound. On \([R_c,R_3]\) we first restrict the support of a six-test optimizer. A differential estimate and a second ordered integral bound then meet at exactly the same discrepancy. This division avoids a positive lower bound on the curvature at the third contact.
+
+
+\section{Where can the density rise?}\label{moving}
+\subsection{Optical relocation}
+Use the scaled optical coordinate
+\[
+ Y(y)=c\int_0^y\sqrt\rho\dd y',\quad L=Y(1),\quad
+ T=\tfrac14\log R,\quad \dd\mu=\dd\log\rho/(4T).
+\]
+The rise measure in \(Y\) has mass at most one. Use a trial score \(w_0\) and \(t=nw_0\). After removal of the initial antinode angle in a mixed mode, the free advances are \(Y\) and \(tY\). At a rise of mass \(m\), the tangent of the angle is multiplied by \(\exp(2\sigma Tm)\), with \(\sigma=+1\) for the ground mode and \(-1\) for the mixed mode. This is the change of scale in a derivative component. Continuous lifts are understood. Differentiating in \(m\) bounds the correction on any path by \(T\) times its rise mass. Write \(d_0,d_n\) for the two terminal corrections. Thus \(L=\pi-d_0\) and \(f_n\ge w_0\) is equivalent to
+\[
+ \big(d_0-\pi+\pi/(2w_0)-d_n/t\big)/T\ge0.
+\]
+The correction can be computed by formal rotations on a common larger interval because free propagation after the final rise adds no correction.
+
+For \(w_0=v\) the following table gives the intervals in which rises can be retained, in optical position. The last two columns bound the first ground angle from below and the last transformed angle \(\tau_R(s)=\arg(\cos s+i\sqrt R\sin s)\) from above. The ground angle \(s\) uses the unscaled derivative component, as specified in Section~\ref{clock}.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Test list & permitted trials & optical window & \(s_{\min}\)&\(\tau_{\max}\)\\
+\midrule
+\(J_0\) & \([.5,.505]\) & \([.185,1.35]\)& .185 &1.39\\
+\(J_1\) & \([.5,.510]\) & \([.19,1.32]\)& .19 &1.38\\
+\(J_2\) & \([.506,.515]\) & \([.16,1.34]\)& .16 &1.43\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row uses its own contrast range. The corresponding \(T\) bounds are \(.032,.06,.09\). At full contrast, the initial level is one and the terminal level is \(R\). The first rise has \(s=Y\) and at the last \(\tau_R=Y+d_0\) by propagation across the terminal plateau.
+
+\begin{lemma}\label{reloc}
+One can fill any unused contrast and move all rises outside the indicated optical window into it, strictly increasing all the listed residuals if mass was added or moved.
+\end{lemma}
+\begin{proof}
+Redistribute to \((.43,.68,1.02)\). For \(J_0\) use proportions \((46,33,21)/100\). For \(J_1,J_2\) use \((52,21,27)/100\) for low positions and unused mass, and \((40,50,10)/100\), \((46,44,10)/100\), respectively, for high positions. We give the bounds underlying the three \texttt{relocate.py} tests.
+
+For the first row the insertion derivative at \(x\) differs from
+\(K_t^0(x)=\sin(2x)+\sin(2tx)/t\) by at most \((1+1/t)(e^{2T}-1)\). Indeed, with preceding mass \(p\), the local sine error is at most \(2Tp\) and subsequent angular slopes lie between \(e^{\pm 2T(1-p)}\). The error per mode is at most
+\(2Tp e^{2T(1-p)}+e^{2T(1-p)}-1\le e^{2T}-1\).
+Here \(e^{2T}-1<.064\) from the event bound. On closed intervals of length .001 the weighted destination value minus the source value exceeds twice this error allowance using .064.
+
+For the other rows take \(a=\min(x,z), b=\max(x,z)\) and set
+\[
+ A_t^0(x,z)=\sin(2a)\cos(2b)-\sin(2ta)\cos(2tb)/t.
+\]
+The derivative equals \(K_t^0(x)+2T\int A_t^0(x,z)\dd\mu(z)\) with absolute error at most \((1+1/t)M_*/2\), where
+\[
+ M_*=2T^2\int_0^1(1-r)(e^{2rT}+3e^{4rT}+2e^{6rT})\dd r.
+\]
+The mixed insertion derivative at zero for frequency \(f\) is \(2T^2\sin(2fa)\cos(2fb)\). Along \(r\mu\) the terminal complex vector has norm at least \(e^{-rT}\) and its derivatives of order \(k\) in unit mass directions have norm at most \(T^ke^{rT}\), by the product of rotations and diagonal stretches. The third logarithmic derivative gives the displayed remainder after taking its imaginary part and integrating. Coincident positions use the group law.
+
+On the source rectangles with \(0\le z\le3.24\), compare the destination average of \(K_t^0+2TA_t^0\) with its source value. The difference exceeds \((1+1/t)M_*\). The check uses 64 right endpoint bounds for the integral and a grid of width .01 split on the ordering diagonal. Bounds for the absolute second derivatives in \(xx,xz,zz\) of this difference, divided by \(4(1+t)\), are \(1+2T,2T,4T\). Each centered second moment under barycentric interpolation is at most \(.01^2/4\), giving error at most \(4(1+t)(1+10T)/80000\). Complete subprobabilities at zero, using \(A_t^0(x,0)=0\). Insertion at zero has zero derivative, so this also proves the unused-mass claim.
+
+Integrate along the redistribution chord. Finite atomic approximations suffice because moving mass \(m\) at frequency \(f\) changes a correction at rate at most \(2fTm e^{2T}\) in position, by the angular slope bound across and after the jump. Approximate the moved and retained parts separately. The strict uniform gain per unit moved persists. The resulting profile is realizable since its final rise precedes \(\pi-T\). Integrate \(\dd Y/\sqrt\rho\) and normalize the physical half length to one.
+\end{proof}
+
+\subsection{A sharper window for optimizers}
+\begin{proposition}\label{support}
+For \(R_c\le R\le R_3\), each maximizer of the minimum over \(J_2\) uses full contrast, equals 1 until \(s=.38\), and equals \(R\) from \(s=1.026\) onwards.
+\end{proposition}
+The proof is in Appendix~\ref{support-app}. We explain the role of optimality here. For \(w>0\) write \(d_w=\pi-\pi/(2w)\). A lower trial with \(d_w/T=.84342-.034T\) is beaten by the reference. A higher trial with \(d_w/T=.847\) cannot be attained even in the relocated class. By Lemma~\ref{reloc} this bounds the optimum over the entire class. The optimum itself is now in the relocation range. Applying the lemma at that exact value proves full contrast and the broad window for \emph{every} optimizer. The contact argument then sharpens the window. Since the reference is feasible, a maximizer passes the six tests at \(v\). The reference lies within the same cuts by the parameter enclosures.
+
+\section{The common distance and the sign of first variation}\label{clock}
+Let \(s\) be the continuous argument of \(u_y/c+i u\) for the half-Dirichlet ground mode starting at the center with positive derivative. It increases from zero to \(\pi\). Express each density \(r\) in its own clock, with stars for the reference. Then
+\begin{align*}
+ B&=\sin^2s,\quad E_r=1+(r-1)B,\quad b_r=(r-1)/E_r,\\
+ h&=b_r-b_*=(r-r_*)/(E_r E_*),\quad c=\int_0^\pi E_r^{-1}\dd s,\quad
+ y(s)=c^{-1}\int_0^s E_r^{-1}\dd s'.
+\end{align*}
+These identities follow from the angle derivative \(cE_r\) in physical distance. The clock is bi-Lipschitz and equality of profiles in this coordinate gives equality in physical distance. Denote the four reference sites by \(z_j\) in this clock. Put \(w=\sqrt{r_*}\) and
+\begin{equation}\label{distance}
+ k=\exp\!\int_{z_3}^s h B'\dd s',\quad G=k^{-1},\quad
+ H=\int_0^\pi|h|\dd s,\quad A=\int_0^\pi kw E_* |h|\dd s .
+\end{equation}
+The quantity \(A\) is asymmetric. Its anchor is always \(z_3\). Since \(|k'|\le k|h|\), one has \(|k-1|\le A\) and
+\begin{equation}\label{small}
+ A\le a_0:=.015\quad\Longrightarrow\quad
+ H\le Z:=\int_0^\pi wE_*|h|\dd s\le A/(1-A)<.0153 .
+\end{equation}
+
+At each \(t=nv\), use the reference mixed state \(W=(X_n,Y_n)^\top\) starting at \((1,0)^\top\), with second component minus the physical derivative divided by \(ct\) using the reference \(c\). Then
+\[
+ W'=t(J+b_*N)W,\qquad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ N=\begin{pmatrix}0&B\\1-B&0\end{pmatrix}.
+\]
+Write \(M=|W|^2,\ S_t=2X_nY_n/M,\ C_t=2X_n^2/M-1,\ F_t=X_n^2/M-B,\ K_t=MF_t\). Here \(F_t\) is a local factor. The score \(F\) has no subscript. Put \(D_n=r_* X_n^2+Y_n^2,\ \mathcal N_n=\int_0^1D_n\dd y\). For the ground mode use subscript zero and the same energy convention. Define
+\[
+ C=\sum_n q_n/\mathcal N_n,\qquad
+ \omega_n=q_n/(C\mathcal N_n),\qquad \phi=\sum_n\omega_n K_{nv}.
+\]
+\begin{lemma}\label{sign}
+On each reference plateau \(\int kh\phi\dd s\ge0\). In fact each positive suffix and negative prefix has a nonnegative signed cost when integrated against \(\phi/E_*^2\).
+\end{lemma}
+\begin{proof}
+Each \(D_n\) is constant on a plateau and integration by parts gives \(\mathcal N_n=2\int r_*X_n^2\dd y\). The jumps of \(\sum q_nD_n/\mathcal N_n-D_0/\mathcal N_0\) vanish because each equals the density jump times \(\sum q_n X_n^2/\mathcal N_n-X_0^2/\mathcal N_0\), which vanishes at contact. Its integral vanishes, so it is zero. Now \(X_0^2=D_0 B/E_*\) and \(K_t=E_*X_n^2-D_n B\). Consequently
+\[
+ \frac{\mathrm d}{\mathrm dy}\mathcal C(1-y)=4\pi C\phi/E_* .
+\]
+Using \(\dd y=\dd s/(c_* E_*)\), the equal global maxima give the asserted prefix and suffix signs, with zero total on an interior plateau and \(\phi=0\) at each contact. On that plateau \(khE_*^2=k(r-r_*)E_*/E_r\) is nondecreasing. Indeed for fixed \(r\) the logarithmic derivatives of \(k\) and \(E_*/E_r\) cancel. The derivative in \(r\) is \(k E_*^2/E_r^2>0\) at fixed \(k,s\). Parametrize the completed monotone graph by \(s\) plus variation. The coordinates are Lipschitz and the chain rule proves the assertion, including singular continuous rises and vertical jumps. Integrating the positive and negative superlevel intervals gives the result.
+\end{proof}
+
+\section{An estimate that survives the flat contact}\label{local}
+\begin{proposition}\label{near}
+Assume \(R_c\le R\le R_3\), the support conclusion of Proposition~\ref{support}, and \(f_n\ge v\) on \(J_2\). If \(A\le a_0\) then \(r=r_*\) almost everywhere.
+\end{proposition}
+Here is the mechanism. For each mixed angle use two initial value problems at the same trial, one forward from the center and one backward from its terminal target. Write \(e_i=\sqrt{\omega_i}\delta_i/t_i\) for the scaled difference from the corresponding reference angle, where the index denotes a position in the test list. The two solutions meet for comparison at \(z_2\). This choice leaves \eqref{distance} unchanged.
+
+The proof in Appendix~\ref{matrix-app} constructs a symmetric matrix \(P\) for the potential
+\[
+ U=k(m^\top e+e^\top Pe/2),\qquad m_i=\sqrt{\omega_i}M_i .
+\]
+In the interior the condition \(Pf=g\), with \(f_i=\sqrt{\omega_i}F_{t_i}\) and \(g_i=m_i(t_i S_{t_i}-B')\), removes the entire term linear in both the angle error and the density change. The remaining derivative is \(k(h\phi+e^\top\widehat Qe/2)\). Lemma~\ref{sign} handles the integral of the first term. A positive matrix inequality handles the second, and two separate first moments control the exterior intervals. The passed tests order the two solutions at \(z_2\). The sign of the potential difference then forces all three nonnegative contributions to vanish. In particular this estimate remains strict for a nonzero discrepancy when the third contact has zero curvature. No bound on the number of rises is used.
+
+
+\section{Ordered integral comparison}\label{ordered}
+We now give the argument for arbitrary distances through \(R_c\) and for \(A\ge a_0\) thereafter. On the first three comparison intervals one can assume the broad support of Lemma~\ref{reloc}. If relocation changes a passing profile, all residuals become strictly positive, which is impossible once every relocated passing profile is identified with the reference. For the last interval use Proposition~\ref{support} on a finite-test optimizer.
+
+\subsection{Exact tests after projection}
+Fix \(t=nv\) from the appropriate list. In the notation of Section~\ref{clock} let \(P(s,u)\) be comparison transport from \(u\) to \(s\) with \(b_r\) replacing \(b_*\). At \(d=z_3\) take \(\ell=W(d)/\sqrt{M(d)}\). Write \(a=P(d,s)^\top\ell\), \(e=W/\sqrt M\), and
+\[
+ p=\frac{a\cdot Je}{a\cdot e},\qquad Y_t=\frac{M(d)}{(a\cdot W)^2}.
+\]
+The initial denominator is positive. The chart enclosures below prevent a pole on the comparison interval. Beyond the cuts \(a\cdot W\) is constant. In the frame \((e,Je)\), the rows of \(N\) are \((S_t/2,C_t-F_t)\) and \((F_t,-S_t/2)\). Differentiating gives
+\begin{align*}
+ p'/t&=-b_* C_t+h(F_t-C_t)+b_r S_t p+hF_t p^2,\qquad p(d)=0,\\
+ (\log Y_t)'&=h\lambda_t,\qquad \lambda_t=t(S_t+2pF_t),\quad Y_t(d)=1 .
+\end{align*}
+The derivative of the ratio of the \(J\ell\) and \(\ell\) components of \(P(d,s)W(s)\) equals \(-t h K_t Y_t/M(d)\), by the determinant-one identity. For a passing score the comparison terminal angle at the trial is at most the target. Its shortfall in optical angle is at most \((1+t)T<\pi\), using \(t\pi\ge n\pi/2\). Rescaling the endpoint preserves the axes and a separation less than a half-turn. Backward transport preserves lifted order and this same strict half-turn bound. Both vectors at the anchor have positive projection on \(\ell\), so the ratio at \(s=\pi\) is at least the one at zero. We have proved
+\begin{equation}\label{ineq}
+ I_t:=\int_0^\pi h K_t Y_t\dd s\le0 .
+\end{equation}
+
+On each reference plateau set \(\tau=\arg(\cos s+iw\sin s)\) with continuous lift. Then \(\tau'=w/E_*\). On a sign part \(b\) with sign \(\epsilon_b\) let \(g_b=k E_*^2|h|\) and extend by zero on the remainder of its plateau. Define
+\[
+ J_t=GY_t,\qquad k_t=K_t/(wE_*),\qquad
+ l_t=\operatorname{sgn}(s-d)GJ_t(\lambda_t-B')/(wE_*).
+\]
+The symbols \(J_t\) here refer to scalar functions indexed by trial value. With \(I[d,s]\) the unoriented interval between its arguments, the identities are
+\begin{align}
+ I_t&=\sum_b\int_b\epsilon_b g_b k_tJ_t\,|\dd\tau|,\label{ordered1}\\
+ J_t(s)&=1+\sum_b\int_{b\cap I[d,s]}\epsilon_b g_b l_t\,|\dd\tau|,\qquad
+ A=\sum_b\int_b g_b\,|\dd\tau|.\label{ordered2}
+\end{align}
+All nonlinear dependence on the competing density remains in these formulas.
+
+\subsection{How the two sides share an increase}
+The eight possible parts are
+\[
+ P_0,N_1,P_1,N_2,P_2,N_3,P_3,N_4 .
+\]
+Here \(P_j\) is a positive suffix of plateau \(j\), measured from the right, and \(N_j\) a negative prefix measured from the left. Let \(x\) denote distance in \(\tau\) from that starting edge. Lemma~\ref{sign} shows that \(g_b\) is nonincreasing in \(x\). Hence \(g_b\) is a positive superposition of indicators of initial intervals, with height measure \(\gamma_b\) on lengths. Include any nonzero terminal height as an atom at the full length.
+
+Pair \(P_{e-1},N_e\) at edge \(e\). With \(\alpha=r_{e-1},\ \beta=r_e\), if both occur, the comparison traces satisfy \(\alpha<x_-\le x_+<\beta\). Set \(\Delta=\beta-\alpha\). The sum of their starting heights divided by the respective caps \(k\Delta E_\alpha/E_\beta\), \(k\Delta E_\beta/E_\alpha\), is
+\begin{align*}
+ \frac{(x_--\alpha)E_\beta}{\Delta E_{x_-}}
+ +\frac{(\beta-x_+)E_\alpha}{\Delta E_{x_+}}
+ &=1-\frac{(x_+-x_-)E_\alpha E_\beta}{\Delta E_{x_-}E_{x_+}}\le1.
+\end{align*}
+If only one sign occurs its height can exceed the adjacent-level cap. For each allowed part on plateau \(j\), take \(M_b\) bounding \(k|o-r_j|E_{r_j}/E_o\) at its start, using the applicable upper level \(o\) for \(P_j\) and lower level for \(N_j\). These bounds dominate the adjacent caps and individually cover a single sign. Thus
+\begin{equation}\label{cap}
+ \sum_{b\ {\rm at}\ e}\|\gamma_b\|/M_b\le1 .
+\end{equation}
+
+For the final comparison, presence means positive measure. Use the following table, with lower and upper strings indicating reference level indices in order on the five plateaus. The case number is the mask of allowed signs in the above bit order, least significant first.
+\begin{center}\small
+\begin{tabular}{rlllrr}
+\toprule
+Case & Assignment & Lower & Upper & Pairs & Minimum numerator\\
+\midrule
+239 & \(\neg P_2\)&00000&22244&10,364,688&405,489,019,853\\
+219 & \(P_2,\neg N_3,\neg P_1\)&00033&11444&6,045,392&388,775,465,860\\
+215 & \(P_2,\neg N_3,P_1,\neg N_2\)&00233&44444&6,861,392&644,383,526,809\\
+223 & \(P_2,\neg N_3,P_1,N_2\)&00133&22444&9,627,152&439,097,228,269\\
+251 & \(P_2,N_3,\neg P_1\)&00022&11344&9,286,032&405,042,398,442\\
+247 & \(P_2,N_3,P_1,\neg N_2\)&00222&33344&10,364,688&354,898,182,462\\
+255 & \(P_2,N_3,P_1,N_2\)&00122&22344&13,787,088&396,773,713,148\\
+\bottomrule
+\end{tabular}
+\end{center}
+An occurrence of \(P_j\) bounds later levels below by \(r_j\), while \(\neg N_j\) gives that bound already on plateau \(j\). Reverse both statements for upper bounds. This proves the table and covers even equality on subintervals. The logical assignment partitions all 256 masks before any monotonicity exclusions. The pair counts and numerators will be explained below.
+
+\subsection{From continuous lengths to finite coefficients}
+Let \(x_p>0\) be a grid node on part \(b(p)\), with piecewise affine hat \(\theta_p\), and set
+\[
+ m_p=x_p\int\theta_p\dd\gamma_{b(p)},\qquad c_p=(x_pM_{b(p)})^{-1}.
+\]
+The zero node contributes no length and omitting it can only reduce the height sum. By interpolation of length and \eqref{cap},
+\begin{equation}\label{masses}
+ m_p\ge0,\quad \sum_p m_p=A,\qquad
+ \sum_{p:e(p)=e}m_p c_p\le1 .
+\end{equation}
+For the nonnegative cost \(C_b(x)=\int_0^x\epsilon_b\sum_n\omega_n k_{nv}\dd u\) from Lemma~\ref{sign}, choose nonnegative fees \(\nu_p\) satisfying
+\[
+ C_b(x)\ \ge\ M_b\left(\sum_{p\ {\rm on}\ b}x_p\nu_p\theta_p(x)\right)^2 .
+\]
+Cauchy--Schwarz on the two measures at each edge, using \eqref{cap}, gives
+\[
+ \sum_b\int C_b\dd\gamma_b\ge
+ \sum_e\left(\sum_{p:e(p)=e}m_p\nu_p\right)^2 .
+\]
+Write \(E_{pr}=\mathbf1_{e(p)=e(r)}\nu_p\nu_r\) for this contribution.
+
+There is a useful variant on the first contrast range only. With \(D_+\) an upper bound on the block and \(R_+=1+D_+\), take
+\[
+ M_b\ge D_+ R_+\sup_b\frac{E_{r_j}^2}{G E_{R_+}^2}.
+\]
+Actual rises contribute height \(E_{r_j}^2\dd r/(G E_r^2)\). They are counted at most once on the open plateaus. A full-length atom on an interior plateau can be omitted in this estimate, since both cost and fee there vanish. At an exterior cut a nonzero terminal height comes from an actual rise. Since \(r/E_r\le R_+/E_{R_+}\),
+\[
+ \sum_b\|\gamma_b^{\rm actual}\|/M_b
+ \le(R_+/D_+)\int_1^{R_+} r^{-2}\dd r=1 .
+\]
+Use one square over all parts, \(E_{pr}=\nu_p\nu_r\), in this variant. A separate bound \(P_b\) for the \emph{whole} height, including endpoint atoms, follows from \(R_+^{-2}\le G\le R_+^2\) by integrating \(|hB'|\). One may use \(R_+^3(R_+-r_j)\) or \(R_+^3(r_j-1)\) according to sign.
+
+\begin{lemma}[Ordered prefix bounds]\label{prefix}
+There are explicit lower and upper rows \(V_{pt}^\pm\) and symmetric lower coefficients \(R_{pr}\) such that
+\begin{align}
+ \sum_p m_p V_{pt}^-&\le I_t\le\sum_p m_p V_{pt}^+,\label{rows}\\
+ \omega\cdot I&\ge\sum_{p,r}m_pm_r(R_{pr}+E_{pr}).\label{kernel}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{rows} take bounds on the averages of \(\epsilon_b k_tJ_t\) on prefixes. For \eqref{kernel} insert \eqref{ordered2} in \eqref{ordered1}. The constant term has just been estimated. The remaining kernel before symmetrizing has entries bounded from below by bounding
+\[
+ \epsilon_b\epsilon_{b'}\sum_n\omega_n k_{nv}(s)l_{nv}(u)
+ \,\mathbf1_{\{u\in I[d,s]\}} .
+\]
+For distinct physical cells the order is fixed. Complete rectangular integrals separate into products of means. If either cell is only partially covered, pointwise bounds on both factors suffice. In one physical cell take pointwise bounds. For the same sign the ordered triangle contributes half the squared cell mass since \(g_b|\dd\tau|\) has no atoms. This is applied to the aggregate measure before expansion. For opposite signs the negative part precedes the positive in increasing \(s\).
+
+For precision about interpolation, a length between nodes \(j-1,j\) covers the first \(j-1\) cells completely and a fraction of the next. In the nodal bound at \(j\) use complete-cell means through \(j-1\) and a pointwise bound on cell \(j\). The bound at \(j-1\) may use a pointwise bound on its own last complete cell. Both enclose the complete integral there. Interpolating the primitive integrals therefore gives a valid bound at every length. Apply this rule in both variables, with pointwise bounds on the last row and column and on shared cells. Integration against the length measures gives the stated rows and symmetrized coefficients, after division by prefix lengths.
+
+Opposite signs on the same interior plateau have reversed grids. For \(N\) cells their positive node indices cannot sum to more than \(N+1\) if both masses are positive. Each contributing length extends strictly past its preceding node, but the two lengths together are at most the plateau length. These are the only omitted pairs.
+\end{proof}
+
+
+\section{A strict quadratic inequality}\label{strict}
+\subsection{Nonnegative corrections to spectral weights}
+Take vectors \(u_p,v_p\ge0\) indexed by the trials, with
+\[
+ \widehat\omega_t=\omega_t+\sum_p m_p(u_{pt}-v_{pt})\ge0 .
+\]
+Here \(\omega_t\) means \(\omega_n\) at trial \(t=nv\), and \(v_p\) are auxiliary coefficients. Through \(R_c\) a sufficient check uses \(U\max_p v_{pt}\le\omega_t\), with \(U\) an upper bound on \(A\). For any \(\alpha\ge0\), \eqref{ineq} and \eqref{rows} imply
+\[
+ A\le \sum_b P_b\max\left(0,\max_{p\ {\rm on}\ b}x_p(1-\alpha\cdot V_p^-)\right).
+\]
+Here \(P_b\) bounds the entire height on part \(b\). Indeed \(\sum m_p\alpha\cdot V_p^-\le0\), and on each part the interpolated node reward never exceeds its maximum. Take \(P_b=M_b\) in the four-edge version. The test allows a switching weight to vanish.
+
+On \([R_c,R_3]\) require instead nonnegative \(\lambda_{tj},b_{te}\) with
+\begin{equation}\label{correction}
+ v_{pt}-u_{pt}\le\sum_j\lambda_{tj} V^-_{pj}+b_{t,e(p)}c_p,\qquad
+ \sum_e b_{te}\le\omega_t .
+\end{equation}
+Summing with weights \(m_p\) and using \eqref{masses}, \eqref{rows} and \(I\le0\) proves the desired nonnegativity.
+
+\subsection{The additional constraint at large distance}
+For \(A\ge a_0\), let \(d_{pe}\le\min\{16,\ a_0\mathbf1_{e=e(p)}c_p-1\}\).
+The same total mass occurs for each edge, so \eqref{masses} gives
+\begin{equation}\label{added}
+ \boxed{\displaystyle\sum_p m_p d_{pe}\le a_0-A\le0\qquad(e=1,2,3,4).}
+\end{equation}
+A short prefix of large mass uses a large fraction of its allowed height. Inequality \eqref{added} permits these four constraints to enter a homogeneous quadratic comparison.
+
+Take \(y_p\ge0\) in four dimensions, setting \(y_p=d_p=0\) on the earlier intervals where \eqref{added} is unused. For real Gram rows \(L_p\) set
+\begin{align*}
+ T_{pr}&=u_p\cdot V_r^- -v_p\cdot V_r^+ + y_p\cdot d_r,\\
+ D_{pr}&=R_{pr}+E_{pr}-L_p\cdot L_r+(T_{pr}+T_{rp})/2 .
+\end{align*}
+The term \(y_p\cdot d_r\) enters \(T_{pr}\) with a plus sign because \(\sum_{p,r}m_pm_r y_p\cdot d_r\le0\). Adding it decreases the lower bound. From \eqref{rows} and \eqref{kernel} we obtain
+\begin{equation}\label{decisive}
+ 0\ge\widehat\omega\cdot I\ge
+ \left\|\sum_p m_p L_p\right\|^2+\sum_{p,r}m_pm_r D_{pr}.
+\end{equation}
+This uses the complete nonlinear trials. No expansion in an unknown distance is truncated.
+
+\begin{proposition}[Finite inequality]\label{finite}
+On every compatible pair the lower coefficients in \eqref{decisive} are positive. The following least numerators have denominator \(2\cdot10^{14}\). Pairs are unordered, include diagonals, and are counted separately in different records.
+\begin{center}\small
+\begin{tabular}{llrrr}
+\toprule
+Range & Label & Records & Pairs & Least numerator\\
+\midrule
+\(1<R\le R_1\)&\texttt{one}&55&50,894,655&108,770,943,878\\
+\(R_1\le R\le R_2\)&\texttt{two}&384&249,647,966&60,924,911,164\\
+\(R_2\le R\le R_c\)&\texttt{three}&350&233,373,434&3,819,917,942\\
+\(R_c\le R\le R_3,\ A\ge a_0\)&\texttt{high}&252&66,336,432&354,898,182,462\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+We specify the finite certificate, the enclosure rules and the integer test. The versioned data in \texttt{verification.tar.xz} form part of the proof. The mathematical supplements in \texttt{one}, \texttt{two} and \texttt{three} give their respective site cuts, masks, cells and numerical scales. Each directory has a finite record list and an additional integer check. No optimizer or optimization tolerance is used in replay.
+
+\paragraph{Domains.}
+The first piece uses 40 blocks, bisecting the final 15. On the middle piece the first 48 blocks use three cases and the last 48 use five. On the third piece put
+\[
+ d_0=.26612167393576578607587-10^{-20},\qquad
+ d_1=.43112121752517449668392+10^{-20}.
+\]
+Use consecutive closed blocks with endpoints \(1+d_0+i(d_1-d_0)/64\), intersected with the exact domain. The boundary for \(i=28\) is \(R_c\). For blocks 0--19 use five cases, then six until block 27, with equal subdivisions given by \texttt{three/plan.py}. The logical split first tests whether plateau 2 lacks either sign. If both occur, test presence of \(P_1\) and then of \(N_3\) when needed. For blocks 28--63 use the seven rows in Section~\ref{ordered}. The upper optical cut is valid since \(\arctan(\sqrt{1.431122}\tan(1.026))<1.102\). The last grid has nominal counts \((144,160,112,144,448)\). On each end of an interior plateau replace two nominal cells by six cells of widths \(1,1,2,4,8,16\) in sixteenths, in inward order. Both cuts round outwards. No competing interface is required to coincide with a grid point.
+
+\paragraph{Enclosures.}
+Real balls \cite{arb} applied to the predictor and its coordinate errors enclose the derived data pointwise. The errors can be treated as constant offsets in a third-degree Taylor evaluation with fourth-order interval remainder, because only enclosure at each parameter is needed. In the first regime the angular deviation of the transported perpendicular from \(Je\) is bounded by \(tD|s-d|<\pi/2\) on the window. For the later Riccati computations a box enclosing the entrance interval is enlarged and the integral step over the cell is checked for strict inclusion. In the final two comparisons the enlargement is .35 on both sides and includes both outward-rounded entrance endpoints. Every partial integral is in the hull with the entrance interval, so a first exit is impossible. Intersect with this hull and repeat three times. For fixed coefficients scalar solutions preserve order. Thus propagation from the two enclosing endpoints gives a further valid enclosure. The derivatives of \(\log G,\log J_t\) are \(-hB'\), \(h(\lambda_t-B')\), respectively. The interval right sides contain zero, so endpoint integration encloses intermediate values as well.
+
+For a full cell of width \(\Delta\) in \(\tau\), a smooth factor \(f\) and a Lipschitz factor \(g\) obey
+\[
+ |\langle fg\rangle-f_{\rm mid}\langle g\rangle|
+ \le\frac{\Delta^2}{24}\big(\|f''\|_\infty\|g\|_\infty+
+ 2\|f'\|_\infty\|g'\|_\infty\big).
+\]
+Subtract the tangent, use the zero mean of the centered variable, and integrate its square. For left state \((x,y)\), \(a=x^2+y^2/w^2\), rotation gives \(k_t=(X_n^2-a\sin^2\tau)/w\) and derivative bounds \(a(t+1),2a(t^2+1)/w\). For the two smooth factors \((tS_t-B')/(wE_*),2tF_t/(wE_*)\) use \(4t^2,12t^3\) as in Section 7 of \texttt{three/Proof.md}. The accompanying Lipschitz factors are \(GJ_t,GJ_tp\), with derivatives bounded directly by their equations. No differentiation of the competitor is involved.
+
+The linear cost satisfies \(C_b''=-\sum\omega_n\partial_\tau k_t\) for both orientations. Integrate its curvature from the contacts and intersect with direct bounds. In the last computation candidate fees are downward bounds on \(.968\sqrt{C_b/M_b}/x\) at positive nodes. For the residual of the cost inequality let \(u,v\ge0\) bound its two endpoint values below, and \(D\ge0\) bound its second derivative above. At fraction \(z\) the lower bound is
+\[
+ (1-z)u+zv-z(1-z)D\Delta^2/2 .
+\]
+Thus \((\sqrt u+\sqrt v)^2>D\Delta^2/2\) suffices, by minimizing \(u/z+v/(1-z)\). Also use the double-zero test by curvature or refine into sixteen subcells. In the final regime if a cell remains undecided, set both endpoint fees to zero. Lemma~\ref{sign} bounds the cost there, and decreasing nonnegative fees preserves adjacent tests. This step accommodates the flat contact.
+
+\paragraph{Integer certificate on the last range.}
+Write \(S=10^7,\ P=20000,\ T_0=10^{12}\). Scale the ordered factors and their lower kernel by \(P\), the multipliers \(\lambda,b\) by \(T_0\), and the remaining rows by \(S\). Overbars denote integers. The data give four evenly spaced knots per part for \(u,v,y\), two for the 16-dimensional Gram rows. Interpolate in node index, rounding down. For an integer \(w_p\le S c_p\), require \(\sum_e\bar b_{te}S\le T_0\lfloor S\omega_t\rfloor\) using lower weight bounds, and set
+\[
+ j_{pt}=\min\left(10^{10},\left\lfloor
+ (\bar\lambda_t\cdot\bar V_p^-+\bar b_{t,e(p)}w_p)/T_0\right\rfloor\right).
+\]
+Replace \(\bar v\) by \(\min(\bar v,\max(0,\bar u+j))\) and then \(\bar u\) by \(\max(\bar u,\bar v-j)\). Check \eqref{correction} and the signs. On the incident edge take \(\bar d_{pe}=\min(16S,\lfloor15000 w_p/10^6\rfloor-S)\), and elsewhere \(-S\). These products use arbitrary precision.
+
+Take minimum endpoint products for the six modes, exact integer widths, the order factors from Lemma~\ref{prefix} and downward division. The implementation in \texttt{high/matrix.py} corrects the last row and column of a full-cell rectangular prefix, counting their intersection once. It checks signed 64-bit magnitude bounds. The second implementation in \texttt{high/second.cpp} adds complete-cell corrections to a pointwise prefix, using signed 128-bit arithmetic and physical cell indices for order. It compares eligibility, rows, kernel, count and minimum. The table in Section~\ref{ordered} gives the resulting counts by case. The least coefficient occurs in block 32, case 247. The lower bound \(354898182462/(2S^2)=.00177449091231\) applies to a certificate coefficient. It supplies no uniform spectral gap.
+\end{proof}
+
+
+\section{The right-hand interval and the first transition}\label{opening}
+\subsection{Why comparison with the optimized five layers matters}
+We use the restricted-optimum theorem in the section \emph{The best five layers and their strict defeat} of \cite{open}. We recall its inputs and the step from the sign of curvature to actual improvement. Throughout
+\[
+ [R_3-5\cdot10^{-14},R_3+10^{-13}]
+\]
+the stationary four-rise continuation is the unique maximizer among at most five layers for both \(F\) and the minimum on \(J_2\). The optical support reduction and mass constraints there give four positions and three independent masses. In the local region a negative quadratic form after correction by active gradients has seven strict pivots. Outside it the interval subdivision starts from 128 boxes, visits 570,958 nodes and ends in 1,592 local and 283,951 excluded leaves. Both children are verified at each split. A residual on exterior boxes lies below \(-3.69\cdot10^{-13}\) at the event. The transfer costs of \(5.2|R-R_3|\) on the left and \(3.30|R-R_3|\) on the right preserve exclusion.
+
+For \(R>R_3\) in this interval, the third curvature is positive. Moving infinitesimal rise mass to a nearby site with larger contact primitive gives a six-vector \(b\) of log-score velocities with \(q^\top b>0\) by first variation. The old six log-score gradients have rank five, and their image in score space equals \(q^\perp\). Therefore a simultaneous change of the old variables adds \((q^\top b)\mathbf1-b\) to this velocity. All six scores then improve, all old jumps remain positive and only one new site is needed. Slack at the other ranks persists by finite checking and a uniform optical tail. This proves strict improvement over the optimized value as in \cite{open}. The additional check \texttt{prior/seams.py} verifies a five-row Gram determinant above \(1.86\cdot10^{-17}\), curvature derivative above .67470 and the right-hand residual transfer bound below 3.249. It checks inactive odd ranks through 43 at the larger trial .512281 and the optical tail from 45.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For \(1<R\le R_c\), a relocated passing profile satisfies \eqref{decisive}. Proposition~\ref{finite} forces \(A=0\), so the profile agrees with the reference. A strict relocation would leave strict slack at every tested rank, impossible for that reference. This proves uniqueness on the first three ranges.
+
+For \(R_c\le R\le R_3\) maximize the minimum over \(J_2\). Proposition~\ref{support} applies. If \(A\le a_0\), Proposition~\ref{near} proves equality. If \(A\ge a_0\), \eqref{decisive} bounds zero below by a positive constant times \(A^2\), a contradiction. The two closed estimates refer to exactly \eqref{distance}. Hence \eqref{sandwich} yields \(V=B_5=v\) and uniqueness for the full score. The right-hand result supplies improving contrasts arbitrarily close to \(R_3\) from above. The infimum follows, with no strict improvement at the event itself.
+\end{proof}
+
+\subsection{Why rounding the threshold changes the assertion}
+The exact rational \(R'=1.43112122\) exceeds the event and lies outside the short right-hand interval of Theorem~\ref{main}. A separate comparison with a particular rational six-layer density gives
+\[
+ 2.681482214015419\cdot10^{-33}
+ < F(\rho_6)-B_5(R') <
+ 2.681482214015420\cdot10^{-33}.
+\]
+The data \texttt{prior/decimal\_six.txt} specify the sites from the fixed end, descending densities, and a seed for the second eigenfrequency. The program \texttt{decimal\_check.py} re-centers the stationary system, checks its contraction, applies the local restricted comparison and verifies a new exterior subdivision at this single contrast. Here \(1.431121215<R'<\exp(4\cdot .08961456)\), so the reduction theorem of \cite{open} applies. The stationary six-test score exceeds .51228065. Every omitted odd rank in the objective exceeds .512281 for such a profile. This identifies the restricted optimum for the full score. Direct layer propagation brackets the active frequencies of the example and verifies the remaining indices, with a tail bound from 45. This is a counterexample to extending equality through the rounded decimal. Its upper bound is specific to this example. The main theorem uses neither this calculation nor an extrapolation to \(R'\).
+
+\section{Computational scope and reproducibility}\label{checks}
+The data and source for this version are at\par
+\noindent\artifacts\par
+\noindent The archive includes a manifest, an offline verification driver, exact input fractions, mathematical supplements, integer witnesses and auxiliary checks. The earlier public archive is used unchanged and pinned by SHA-256. From a clean extraction, use \texttt{python -B verification/run.py} with assertions enabled. See the accompanying README for build settings and optional replays.
+
+The three parts of our internal verification are as follows.
+\begin{enumerate}
+\item Reconstruct the branch and event, test the endpoint labels, contact signs, support hypotheses, and the restricted comparison on the right. The earlier theorems are invoked in the exact forms indicated above.
+\item Recompute the continuous bounds and finite inequalities. Recheck the small-distance estimate with finer subdivisions and explicit directed rounding. Reconstruct the integer comparison with distinct accumulation orders. Widening the initial chart to include both outward-rounded endpoints changes six individual record minima in the third comparison and one in the last. Counts, signs and the reported global minima on those ranges are unchanged. Compare outputs at identical enclosure settings.
+\item Test possible failures by perturbing the designs and by checking the adjacent rounded contrast. The 1,728 reconstructed profiles across 108 earlier sign descriptions have \(H>.001\), with certified shortfall greater than \(1.4264\cdot10^{-9}\). An additional 1,120 physical profiles include centered splits, simultaneous changes at all four sites and profiles with unused contrast. Each has a failing test against a directly checked feasible five-layer trial. A missing certificate, a mismatched threshold, a negative multiplier, an excessive allocation, an invalid Gram factor and an all-zero adjustment were each rejected in separate negative controls. These finite samples do not establish the universal inequality.
+\end{enumerate}
+This is a computer-assisted proof. It relies on the stated earlier results, interval enclosures, arithmetic implementations and compiler assumptions. The extra implementations share some data and analytic bounds. They are internal checks, with no assertion of mechanized formalization or independent peer review. The author used OpenAI's ChatGPT and Codex in mathematical exploration, drafting, programming and verification.
+
+\appendix
+
+\section{Proof of the optimizer support bound}\label{support-app}
+Use the reference from Section~\ref{continuation} and Lemma~\ref{reloc}. For $R_c\le R\le R_3$ write $V$ locally in this appendix for the maximum of the six-test minimum. Take any optimizer. We use optical distance $y$ from the center in place of the earlier coordinate $Y$. Put $T=(\log R)/4$, $c=t_2$, $d=\pi-L$ for the optical length $L$, $d_w=\pi-\pi/(2w)$, and let $y=c\int\sqrt\rho$ increase from the midpoint. Write $\mu=d\log\sqrt\rho/(2T)$ in that coordinate.
+
+We shall prove Proposition~\ref{support} together with
+\[
+ .86<d/T<.92,\qquad .84342-.034T<d_V/T<.847,\qquad \mu((.38,.46))>.058 .
+\]
+The last interval is in optical distance. The supporting programs are under \texttt{support/}.
+
+
+\subsection{Transfer measures and a three-point inequality}
+Here $.0728<T<.0898$. Set $g=.84342-.034T$ and $w=\pi/(2(\pi-Tg))$. The certified reference score exceeds both $w$ and $.5099$ by \texttt{lower.py}, which subdivides each relevant predictor into 96 closed intervals. First consider profiles using full contrast, supported in $[.16,1.34]$ in $y$, satisfying the six scores at $w$. Then $p=d/T\in[.75,1]$ by the ground and rank 25 correction bounds $|d|\le T$, $d\ge d_w-T/(25w)$.
+
+For clarity, in the complex free rotation coordinate, a rise of fraction $m$ maps $Z$ to $\cosh(Tm)Z+\sigma\sinh(Tm)\overline Z$, where $\sigma=1$ for mixed and $-1$ for ground. Propagation multiplies by $\exp(it\Delta y)$ with $t=nw$ or $1$. Expand from the initial $Z=1$. Even and odd conjugation terms have phases $t(L-2y')$ with $y'$ the alternating sum of selected positions, last position positive. Thus the even law $P_e=\delta_0+U$ has mass $\cosh T$, and the unsigned odd law $P_o=S P$, $S=\sinh T$, has mass $S$ with $P$ a probability on $[.16,1.34]$. Even positions are nonnegative. Single conjugations show $P\ge (T/S)\mu$. These facts persist for monotone limits by weak compactness and transfer convergence, using the relocation input's approximation estimate. The real-linear transfer has determinant one for every frequency, so the squared Fourier moduli differ by one. By uniqueness of the Fourier transform,
+
+\[
+P_e*\widetilde P_e-P_o*\widetilde P_o=\delta_0
+\]
+
+where the tilde reflects positions. For $Y,Z$ independent with law $P$, testing an even function gives
+
+\[
+2\int f(r)dU(r)=S^2\mathbb E f(|Y-Z|)-\iint f(|r-s|)dU(r)dU(s).
+\]
+
+
+Take $A=Tt(p-g)$ for mixed tests, $A=Tp$ for ground. The terminal signed sine tests give
+
+\[
+\sigma\int\sin(A+2tr)dP_e(r)+S\mathbb E\sin(A+2tY)\ge0.
+\]
+
+Indeed the ground imaginary part vanishes. The mixed real part multiplied by $\sin(n\pi/2)$ is nonnegative since the terminal phase lags the target by between zero and $T+tT(1-g)<\pi$. Substitution and the unit sine bound imply $\mathbb E D(Y,Z)\ge0$ componentwise for the seven rows
+
+\[
+\begin{aligned}D_t(Y,Z)&=\sigma\sin(A)/T+(\cosh T-1)^2/(2T)
+\\&\quad+\frac J2[\sin(A+2tY)+\sin(A+2tZ)]+\frac{\sigma TJ^2}2\sin(A+2t|Y-Z|),\quad J=S/T.\end{aligned}
+\]
+
+
+For each parameter rectangle the data supply a nonnegative $\kappa$ and a seven-vector $\lambda$ given by nonnegative nodes linearly interpolated on seven equal pieces of $[.15,1.35]$. The verifier proves, where \(\operatorname{cyc}\) is the average of three cyclic permutations and $W=(.38,.46)$,
+
+\[
+\operatorname{cyc}\lambda(X)\cdot D(Y,Z)+\kappa(.060-\operatorname{cyc}1_W(X))<0.
+\]
+
+With three independent draws from $P$ the first term has nonnegative expectation. Controls 17--21 have $\kappa=0$, excluding $p\in[.75,.86]\cup[.92,1]$. Controls 0--16 now imply $P(W)>.060$, hence $\mu(W)>.058$ by $1-T/S<.00135$.
+
+Control 22 uses $g=.847$ and $\kappa=0$ on $.86\le p\le.92$. It excludes six scores at that higher trial since they imply all the previous lower tests as well. This gives the upper bound for \emph{all} admissible profiles. Indeed any that passed the higher test could be relocated at that trial, yielding a full contrast profile in the tested box still passing the trial. Thus $.5099<V<.5125$, and relocating any six-test optimizer at $V$ would improve all its scores strictly if any mass had to be added or moved. This proves the claimed structural hypotheses for each optimizer.
+
+\subsection{Interpolation and rounding in the three-point inequality}
+
+The integer endpoints in bounds are scaled by $10^5$ in $T$ and 100 in $p$, followed by the numbers of equal subintervals. Pure second derivative bounds in $p$ are
+
+\[
+t^2 T^2 (1.06+u),\qquad u=1\ \text{for ground},\qquad u=.16t\ \text{otherwise}.
+\]
+
+Use $|\sin A|\le T u$. A pure second derivative bound in $T$ is 230. In detail $J=\int_0^1\cosh(Tx)dx$ gives $J<1.002$, $|J'|<.031$, $|J''|<.34$. For the second term use $T^3(\int_0^1(1-x)\cosh(Tx)dx)^2/2$, giving second derivative below .1 in absolute value. The bounds $t\le13$, $|t'|\le3.7$, $|t''|\le2.2$ imply for $z=A/T$ that $|z|\le2.08$, $|z'|\le1.04$, $|z''|\le.7$. Write $\sin(A)/T=z\int_0^1\cos(Ax)dx$, giving second derivative below 10. The phases $A+2tr$, $0\le r\le1.35$, have first and second derivative bounds 13 and 9. The product rule gives the stated 230.
+
+In each ordering chamber the sums of the absolute spatial gradient and Hessian entries of $D_t$ are bounded by $2.4t$ and $6t^2$. Hence for each multiplier component bounded by $U_0$ with slope bounded by $U_1$ the weighted term's Hessian sum is at most $5 U_1t+6U_0t^2$. Multiply each second derivative bound by the squared mesh width divided by eight for interpolation, summing across parameters and the spatial term. For the spatial interpolation, sort the coordinates, clip dyadic cubes to their order chambers and use barycentric corner weights. Equal intervals produce ordered simplices, so all vertices are cube corners. Linear terms vanish and each coordinate variance is at most the squared width divided by four, also bounding the absolute mixed moments by Cauchy--Schwarz. Only whole closed intervals strictly inside $W$ count toward the subtracted indicator, conservatively rounding the endpoints inward. No derivative across a diagonal or indicator edge is needed.
+
+Each stored smooth factor has error below $2/10^{12}$, measured by Arb. The rounded multipliers are below 4 and the true row magnitude below 4 by its formula. Thus $7(4\cdot8+4\cdot2)/10^{12}<10^{-9}$ covers the error. The positive pad is rounded up and the subtracted coefficient down. All four-term factor sums fit signed 64-bit integers and products and thresholds fit signed 128-bit integers.
+
+\subsection{Endpoint contacts}
+
+Write $a,b$ for the first and last rises. We recall why the exact contact test applies. Use physical distance $x$ from the fixed end to the midpoint, and ground and mixed modes $u,v_n$ normalized by $\int\rho v^2=1$ on this half. Separating the derivatives on probability chords of the measure representing $\rho=1+(R-1)m([x,1])$ gives a probability $q_n$ on active indices for which
+
+\[
+G(x)=\int_0^x (u^2-\sum q_n v_n^2)
+\]
+
+is maximal on the rise support. Indeed along any chord the component derivative of log score is $(R-1)/2$ times the integral of its corresponding primitive against the change of measure. Attainable derivative vectors form a convex set disjoint from the strictly positive orthant. Thus $G'=0$ at all rises, which are interior.
+
+Divide each mode by its positive initial amplitude $\sqrt{e_j}$, with $e_0=(u'(1)/c)^2$, $e_n=v_n(1)^2$. Call the result $U_j$. Put $w_0=\sqrt\rho$, $\eta=\log w_0$, $D_j=-\partial_x U_j/(ct)$, with $t=1$ or $t=nV$. Then
+
+\[
+E=(D^2+w_0^2U^2)/w_0,\quad X=(D^2-w_0^2U^2)/w_0,\quad Y=2UD,
+\]
+
+
+\[
+dE=-X\,d\eta,\quad dX=-2tY\,dy-E\,d\eta,\quad dY=2tX\,dy.
+\]
+
+These equations hold on the completed graph parametrized by $y+\eta$. The unscaled $e_j w_0 E_j$ has differential equal to the original mode squared times $d\rho$, and integral two in physical distance. Hence its ground value equals the $q$-average throughout, by $G'=0$ at the rises. Thus $\gamma_n=q_ne_n/e_0$ sum to one and $E_0=\sum\gamma_nE_n$.
+
+For $H=Y_0-\sum\gamma_nY_n/t$, direct differentiation gives $dH=4c\rho\,dG/e_0$. Thus $H-4c\rho(G-\max G)/e_0$ is constant and every rise maximizes $H$. Integrating the rotations forward from $(E,X,Y)=(1,\pm1,0)$ or backward from $(E,E,0)$ at $L$ gives in both directions
+
+\[
+ F(x)=\sum \lambda_n\left[h_t(x)-\int k_t(\omega(x-r))\,dM_n(r)\right],
+\]
+
+
+\[
+h_t(x)=\sin(2(x+D))+\sin(2tx)/t,\qquad k_t(z)=\sin(2z)-\sin(2tz)/t\quad(z\ge0),
+\]
+
+with $k_t=0$ on negative arguments. Here $x$ is now the optical coordinate specified below.
+
+\noindent\emph{Forward.} $x=y$, $D=0$, $\omega=1$, $\lambda=\gamma$, $F=H$, $dM_n=E_n\,d\eta$. The endpoint is $e=a$.
+
+\noindent\emph{Backward.} $\delta=d-d_V$, $x=y+\delta$, $D=d_V$, $\omega=-1$, $\lambda_n=\gamma_nE_n(L)/E_0(L)$, $F=H/E_0(L)$, and $dM_n=(E_n/E_n(L))\,d\eta$ translated by $\delta$. The endpoint is $e=B=b+\delta$. Use $2t(\pi-d_V)=n\pi$.
+
+Both weights are probabilities. Zero-weight rows can use zero measures. Since $|X|\le E$, each mass is at most $e^{2T}-1<.197$. The kernels vanish through second order at zero, so $\sum\lambda_n h'_t(e)=0$ and $\sum\lambda_n h''_t(e)\le0$. For any probe $x$ the weighted average of
+
+\[
+ h_t(e)-h_t(x)+.197\max_{0\le z\le(\omega(x-e))_+} k_t(z) 
+\]
+
+is nonnegative.
+
+\subsection{Testing the possible contacts}
+
+A leaf in tree0 or tree1 gives nonnegative coefficients for a combination of $h'_t(e),-h'_t(e),-h''_t(e)$ and the probes $.25,.27,\dots,1.25$ in that order. Its weighted average must be nonnegative. The verifier shows strict negativity in every row, excluding $a\in[.16,.341]$ and $B\in[1.026,1.37]$. The upper endpoint covers $1.34+\delta$ since $0<\delta<.08T$. Internal nodes bisect the indexed variable in millionths. Kernel maxima are bounded at zero, the upper endpoint and all possible critical points $j\pi/(t\pm1)$, for which $j\le7$ suffices on these spans. For endpoint intervals with center $c_0$ and radius $r$, replace $h_t(e)$ by $h_t(c_0)+2(1+t)r^2$ as an upper bound \emph{after averaging}, since the weighted derivative at $e$ vanishes.
+
+Suppose now $.341\le a\le.38$. A second contact $p\in(.38,.46)$ exists by the mass test. The average of $F'''$ with density $6z(1-z)$ at $a+(p-a)z$ equals
+
+\[
+ 6[(p-a)(F'(a)+F'(p))-2(F(p)-F(a))]/(p-a)^3=0.
+\]
+
+The identity follows by integration by parts since $F''$ is Lipschitz. In the convolution the third derivatives are bounded almost everywhere and Fubini applies. For $0<r\le.119$, $k_t'''(r)\le8(t^2-1)$ because $tr\le25(.5125)(.119)<\pi/2$. Thus a lower bound per row is
+
+\[
+J_t=-8[C(1)+t^2C(t)+.197(t^2-1)] ,
+\]
+
+where $C(u)$ bounds the averaged cosine above. With $m=(a+p)/2$, $l=p-a$, take
+
+\[
+ C(u)=\cos(2um)(1-(ul)^2/10)+\max(\cos(2um),0)(ul)^4/280.
+\]
+
+By symmetry the average factors into a midpoint cosine and a centered cosine average bounded with the quadratic and quartic Taylor inequalities. The moments of $2z-1$ are $1/5,3/35$ in orders two and four. Tree2 checks the same nonnegative contact combination strictly below $J_t$ in every row. Averaging would give a positive third derivative average, a contradiction. Therefore $a>.38$.
+
+The first rise in the profile's own ground angle is $a$. At the last rise $\tau_R(s)=\arg(\cos s+i\sqrt R\sin s)=b+d=B+d_V<1.026+.847T$. For $s=1.026$ the function $\tau_R(s)$ is concave in $T$ since its derivative is $\sin(2\tau_R(s))$ and $\pi/4<\tau_R(s)<\pi/2$. The endpoint check at $.0898$ in \texttt{lower.py} yields $\tau_R(1.026)\ge1.026+.847T$. Strict increase in $s$ finishes the proof.
+
+
+\section{Proof of the small-distance comparison}\label{matrix-app}
+Use the assumptions of Proposition~\ref{near} and the notation in Section~\ref{clock}. Put \(L=wE_*\), \(K=.01531\). By \eqref{small} we have \(H\le Z<K\). The symbol \(q_i\) in this appendix denotes the square root of the normalized angular weight, distinct from the physical multiplier in Section~\ref{continuation}. Source filenames here refer to \texttt{low/} unless indicated otherwise.
+\subsection{Relative transport estimate}
+
+
+Let \(t_i=n_i v\) denote the trial ratio in the rest of the proof. Use the reference state \((X_i,Y_i)\) starting at \((1,0)\) with matrix
+\[
+ t_i(J+b_*N),\qquad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ N=\begin{pmatrix}0&B\\1-B&0\end{pmatrix}.
+\]
+Set
+\[
+ M_i=X_i^2+Y_i^2,\quad S_i=2X_iY_i/M_i,\quad C_i=2X_i^2/M_i-1,
+ \quad F_i=X_i^2/M_i-B.
+\]
+The reference angle \(\theta_i=\arg(X_i+\mathrm iY_i)\) has continuous lift from 0 to \(n_i\pi/2\). Solve the actual angle equation
+\[
+ \theta_{a,i}'=t_i[1+b(\cos^2\theta_{a,i}-B)]
+\]
+from 0 with initial angle 0 on the left, and backwards from \(\pi\) with target angle \(n_i\pi/2\) on the right. Meet at \(d=z_2\), independently of the anchor for \(k\). Let \(\delta_i=\theta_{a,i}-\theta_i\), \(q_i=\sqrt{\omega_i}\), \(e_i=q_i\delta_i/t_i\). The positive weights \(\omega_i\) of Section~\ref{clock} are proportional to the contact weights divided by the reference physical energy integrals, and sum to one. Introduce
+\[
+ f_i=q_iF_i,\qquad m_i=q_iM_i,\qquad g_i=m_i(t_iS_i-B'),\qquad
+ \phi=\sum_i \omega_i M_i F_i.
+\]
+The vector \(f\) has six components indexed by position in the test list, distinct from the scores with rank subscripts.
+
+Let \(T(s,u)\) be actual linear transport at one trial from \(u\) to \(s\). Its determinant is one and its norm in either direction is at most \(\sqrt R\). Indeed, \(r X^2+Y^2\) increases and its quotient by \(r\) decreases along actual solutions, first for steps and then by monotone profile approximation. Let \(V(u)=T(s,u)(X_i(u),Y_i(u))^T\). Differentiating the source gives \(V'=-t_i h T N T^{-1} V\). Since \(N\) is a convex combination of the two off-diagonal unit matrices, the symmetric part of \(TNT^{-1}\) has norm at most \(R/2\). Each conjugated unit matrix is rank one with trace zero, so its symmetric part has half its norm, and \(\|T\|\|T^{-1}\|\le R\). Thus
+\[
+ |(\log |V|^2)'|\le R t_i |h|.
+\]
+Differentiating the angle of \(V\) by a determinant and integrating from the corresponding endpoint \(a=0\) or \(\pi\) gives
+\[
+ e_i(s)=\int_a^s h(u) f_i(u)\frac{M_i(u)}{M_i(s)}D_i(s,u)\,du,\quad
+ D_i(s,u)=\frac{M_i(s)}{|V(u)|^2},\quad
+ |\log D_i(s,u)|\le R t_i\int_{[s,u]}|h|.
+\]
+The interval in the bound is unoriented. The formula respects continuous angular lifts by continuity from \(u=s\). For \(0\le x\le.4\) one has \(e^x\le1+x+.61x^2\) by the exponential series. Write \(\gamma_i(p)=x+.61x^2\), \(x=1.432t_i p\). We can therefore bound \(D_i\) between \(1/(1+\gamma_i(p))\) and \(1+\gamma_i(p)\) whenever the intervening mass is at most \(p\) and \(x\le.4\).
+
+\subsection{Exact differential identity}
+
+Set
+\[
+ k(s)=\exp\left(\int_{z_3}^s h B'\right),\qquad
+ U=k\left(m^T e+\tfrac12 e^TPe\right).
+\]
+The symmetric matrix \(P(s)\) is constructed below, with \(Pf=g\) on the interior \([z_1,z_4]\) and constant extensions at the two ends. This choice cancels the term that is linear in both \(h\) and \(e\) on the interior. Let
+\[
+ \widehat S_i=\int_0^1\sin(2\theta_i+2u\delta_i)\,du
+ =S_i+\delta_i\widehat C_i,\qquad
+ \widehat C_i=2\int_0^1(1-u)\cos(2\theta_i+2u\delta_i)\,du .
+\]
+Thus \(|\widehat S_i-S_i|\le |\delta_i|\) and \(|\widehat C_i-C_i|\le2|\delta_i|/3\). With \(D(a)\) the diagonal matrix of a vector, and products within it componentwise, write
+\[
+ Q=P'+hB'P-PD(btS)-D(btS)P-2D(bMt^2 C).
+\]
+Define \(\widehat Q\) by putting hats on \(S,C\). Since \(M'=t b_* SM\) and \(e'=h f-D(bt\widehat S)e\), one obtains exactly
+\[
+ U'=k\left[h\phi+h(P f-g)^T e+\tfrac12 e^T\widehat Q e\right].
+\]
+
+The integral of \(k h\phi\) on each interior plateau is nonnegative. To recall the sign argument of Section~\ref{clock}, the contact primitive \(\mathcal C\) has its equal global maxima at the four contacts. In reference physical distance its derivative is a positive constant times \(\phi/E_*\), with \(ds/dx=c_* E_*\). Thus the integral of \(\phi/E_*^2\) is nonpositive from the left contact to any interior point and nonnegative from any such point up to the right contact. On the plateau, \(khE_*^2=(r-r_*)kE_*/E_r\) is nondecreasing. For constant \(r\) the logarithmic derivative of \(kE_*/E_r\) vanishes, and at a rise the signed expression increases. Approximation gives the assertion for general monotone \(r\). Integrate the positive and negative parts by superlevel sets to conclude the sign.
+
+\subsection{Interior tests}
+
+For each component, bound the following expression from above on a spatial cell by \(\rho_i\):
+\[
+ \frac{K(1+\gamma_i(K))}{M_i(s)}
+ \sup_{u\in J_s}\frac{|M_i(u)F_i(u)|}{L(u)}.
+\]
+Here \(J_s\) extends from the corresponding end of the support window up to \(s\). The transport formula and \(Z<K\) give \(|\delta_i|/t_i\le\rho_i\). The checker accumulates these suprema starting at the exterior and proceeding inwards toward \(d\). Each fifth of an interior plateau is included in full before evaluating the test on it. Let \(c_i,d_i\) be upper bounds on
+\[
+ \min(1,|C_i|+2t_i\rho_i/3),\qquad
+ \min(1,|S_i|+t_i\rho_i/2),
+\]
+respectively. Taylor's formula in the integrals defining the hats gives
+\[
+ |\widehat S_i-S_i|\le t_i\rho_i c_i,\qquad
+ |\widehat C_i-C_i|\le (2/3)t_i\rho_i d_i .
+\]
+For example the second integral has linear increment \(-(2/3) S_i\delta_i\) with remainder at most \(\delta_i^2/3\).
+
+The coefficient has the global upper bound \(b\le.432/(1+.432 B)\). There is a useful second bound on an interior plateau ending at \(z\). If \(r(s)>r_*(s)\), the right part of that plateau contributes at least
+\[
+ \int_s^z L|h|\ge \frac{w(z-s)(r(s)-r_*)}{1+.432 B(z)}
+\]
+to \(Z\), by monotonicity of both \(r\) and \(B\). Since \(h=(r-r_*)/(E_r E_*)\), this gives the bound
+\[
+ b(s)\le b_*(s)+\frac{K(1+.432 B(z))}{w(z-s) E_*^2(s)},
+\]
+also valid if \(r(s)\le r_*\). Use the smaller of the two upper enclosures, omitting the second close to the right endpoint.
+
+For any positive diagonal coefficients \(\alpha_i\), define
+\[
+ J_\alpha=P D(\rho c\alpha)P+
+ D\left(\rho\,t^3(t c/\alpha+4M \mathbf d/3)\right).
+\]
+In this formula \(\mathbf d=(d_i)\) denotes the vector of the six scalar bounds. The checker validates
+\[
+ Q-bJ_\alpha\succ0
+\]
+at the two endpoints in \(b\) on each cell. For the upper endpoint it tries a finite list of choices of \(\alpha\). This suffices for the entire interval by affinity, since at zero the choice is immaterial. The two terms in the cross product obey
+\[
+ 2 t_i^2 |(Pe)_i e_i|\le \alpha_i(Pe)_i^2 + t_i^4 e_i^2/\alpha_i .
+\]
+Using this with the two bounds on the hats gives \(e^T\widehat Qe\ge e^T(Q-bJ_\alpha)e\). Consequently the interior contributes a nonnegative integral of \(U'\), strictly positive unless \(e=0\) almost everywhere there.
+
+\subsection{The two exterior intervals}
+
+Use \([.38,z_1]\) and \([z_4,1.026]\) separately. Let \(z\) be the adjacent reference contact, \(x=|s-z|\), \(p\) an upper bound on \(K/\inf L\) on this interval, \(h_0=\int |h|\le p\), \(Y=\int x|h|\), and \(a(s)=\int_{J_s}|h|\). The checker finds a lower bound \(\lambda\) on
+\(-\phi'=\sum_i\omega_i M_i(t_iS_i+B')\).
+Since \(\phi(z)=0\) and \(h\) is nonnegative on the left and nonpositive on the right, \(h\phi\ge\lambda x|h|\).
+
+Where \(a(s)>0\), put \(y=e(s)/a(s)\). This is a positive weighted average of the vectors
+\[
+ \left( M_i(u)f_i(u) D_i(s,u)/M_i(s) \right)_i,\qquad u\in J_s.
+\]
+On the right, reversing the integration direction cancels the negative sign of \(h\). Define
+\[
+ D_0(s)=(Pf-g)(s)/(s-z).
+\]
+Since \(Pf=g\) at the contact and \(P\) is constant here, \(D_0(s)\) is an average of \(P f'-g'\) between \(z\) and \(s\). Thus the mixed term in \(U'/k\) is exactly \(-x|h|a\,D_0^T y\). At \(a=0\) both error terms vanish.
+
+The interval test finds nonnegative upper bounds \(C_1,C_2\) on \(D_0^T y\) and \(-y^T\widehat Q y\) respectively. It divides each exterior into 64 cells ordered outwards from \(z\). For a point in the current cell it encloses the components of \(D_0\) by the interval hull through the current cell and the source numerators \(M_i(u)f_i(u)\) by the hull from this cell onwards. The latter are multiplied by \([1/(1+\gamma_i(p)),1+\gamma_i(p)]/M_i(s)\). This gives componentwise intervals for \(y\). The hats in \(\widehat Q\) use \(|\delta_i|\le t_i p |y_i|/q_i\) and the basic bounds immediately after their definitions. The two endpoints \(0\) and \(.4320001/(1+.4320001 B)\) cover the entire coefficient interval by affinity.
+
+Fubini gives \(\int a^2\le h_0Y\). Also \(\int x|h|a\le h_0Y/2\) because in the pair integral with measure \(|h|\,ds\) twice, the distance used is the smaller of the two, and each unordered pair occurs once. Let \(k_-,k_+\) be the minimum and maximum here. Since \(k_+/k_-\le e^p\le1+1.1p\) for the checked \(p<.016\), we have
+\[
+ \int U'\ge k_-\left[\lambda-p(1+1.1p)(C_1+C_2)/2\right]Y .
+\]
+The bracket is strictly positive on both exteriors by the final test in the exterior check.
+
+\subsection{Joining at the second contact}
+
+For \(u\) in the support window set
+\[
+ c_j(u)=\frac{M_j(u) f_j(u)}{L(u)M_j(d)}.
+\]
+For each row of \(P(d)\), the checker validates throughout that window
+\[
+ K\left(|(P(d)c(u))_i|+
+ \sum_j |P_{ij}(d)c_j(u)|\,\gamma_j(K)\right)<2m_i(d).
+\]
+Use the transport formula at \(s=d\), and split each transfer factor as \(1+(D_j-1)\). The two integration intervals are complementary and \(Z<K\), so this implies
+\[
+ m_i(d)+[P(d)(e_L(d)+e_R(d))/2]_i>0 .
+\]
+Every passing score has its terminal trial angle at most the target, by monotonicity in physical frequency. Backward transport preserves angular order because its determinant is one. It follows that \(e_L(d)\le e_R(d)\) componentwise. Hence
+\[
+ U_L(d)-U_R(d)=
+ k(d)\left[m(d)+P(d)(e_L(d)+e_R(d))/2\right]^T(e_L(d)-e_R(d))\le0 .
+\]
+Both endpoint potentials vanish, and outside the window the corresponding error is identically zero. The displayed difference is the sum of the integrals of \(U'\), and all contributions above are nonnegative. Thus both exterior moments vanish and \(e=0\) on the interior. The differential equation for \(e\) gives \(hf=0\) there and the check \(\|f\|^2>.01\) implies \(h=0\) almost everywhere. The inverse ground clock now gives equality also in physical coordinates.
+
+\subsection{Construction and verification of the matrix}
+
+The file h.npy contains symmetric integer matrices. The five tabulated groups of matrices are placed at subdivisions 0, 9, 18, 27 and 36 of the 36-block interval, with integer scale \(10^8\). They are auxiliary numerical witnesses found by semidefinite optimization. No optimality claim about that optimization enters the argument. For each contrast subinterval the binary values H and G assembled in verify.py determine an exact affine witness \(H+\xi G\), where \(-1\le\xi\le1\) parametrizes the subinterval. These names only refer to arrays in the code. The witness can be chosen independently on different contrast subintervals.
+
+Split each of the three interior reference plateaus into five equal subintervals in \(s\). The 32 matrices give the values and one fiftieth of the derivatives at 16 successive knots. Use ordinary cubic Hermite interpolation for an auxiliary matrix \(A\). To enforce the constraint at all points, set
+\[
+ u=f/(f^Tf),\quad v_0=g-Af,\quad
+ z_0=v_0-u(v_0^Tf)/2,\quad
+ P=A+z_0u^T+uz_0^T .
+\]
+Then \(Pf=g\). This gives a continuous, piecewise differentiable matrix, also at the common boundaries since \(f,g\) are continuous. The anchor test uses the right limit at \(z_2\). The code differentiates this projection with
+\[
+ f_i'=\sqrt{\omega_i}[-t_iS_i(1+b_* F_i)-B'],
+\quad
+ g_i'=m_i[t_i b_* S_i(t_iS_i-B')+2t_i^2 C_i(1+b_* F_i)-2(1-2B)] .
+\]
+For a plateau of density \(w^2\), write
+\[
+ \tau=s+\arctan\frac{(w-1)\sin s\cos s}{1+(w-1)B}.
+\]
+The exact state across a displacement \(\Delta\tau\) is obtained using the matrix with diagonal \(\cos(t_i\Delta\tau)\) and off-diagonal entries \(-\sin(t_i\Delta\tau)/w,w\sin(t_i\Delta\tau)\). Exterior calculations propagate from the adjacent knot. 
+
+The programs subdivide each of the 36 validated predictor blocks 28 through 63, on segment 2 with zero-based indices, into four closed subintervals. The supplied ref.py converts the degree-twelve predictors with their certified coordinate errors to initial states and weights. The Python routines evaluate Taylor coefficients in \(\xi\) through degree three at zero, and the degree-four remainder coefficient over the whole interval, using Arb. The input perturbations from the predictor enclosure are interval constants in that Taylor calculation, valid pointwise with no need to bound derivatives of perturbations. The first two coefficients are retained. Their conversion errors, the higher coefficients and remainder are enclosed by the independent radius in rr, enlarged by 0.1 percent and \(10^{-25}\).
+
+In validate.cpp a scalar V represents \(c+x\xi+y\zeta+[-r,r]\), where \(\zeta\) parametrizes a spatial cell. The spatial variable is always a fraction of a contrast-dependent interval, retaining the correlation with \(\xi\). All higher terms go into the radius. With \(d=|x|+|y|+r\), products charge \(d_1d_2+|c_1|r_2+|c_2|r_1\). Reciprocation charges \(r/|c|^2+d^2/[(|c|-d)|c|^2]\). Strict guards require \(|c|>1.01d+10^{-20}\). The trigonometric polynomials have degrees 45 and 44 for sine and cosine, and 23 for arctangent. On the guarded domains \(|x|\le4.001\) and \(|x|\le.151\), respectively, the neglected terms are below \(10^{-16}\), which is added.
+
+The implementation assumes IEEE binary64 round-to-nearest, ordinary operations without reassociation or fused contraction. Addition, multiplication and reciprocal pad each radius by \(10^{-11}(10^{-15}+L)\), where \(L\) is the sum or product of absolute enclosures or \(1/(|c|-d)\), respectively. A sum of the nonnegative terms forming \(d\) has relative error at most \(3u\), with \(u=2^{-53}\), apart from subnormal errors. A subtraction \(|c|-d\) in the reciprocal can thus amplify that error by at most 102 plus rounding. The other factors in the radius have no cancellation. Counting fewer than 100 operations for any of the three formulas, the total error in the affine coefficients and radius is bounded by \(2000uL\) plus \(10^{-29}\). Subnormal roundoff is covered by the absolute pad, including the powers of reciprocal denominators bounded below by \(10^{-20}\). Scalar tests have slack beyond rounding in forming their endpoints. The radius on each auxiliary witness entry also includes \(10^{-10}\).
+
+For the matrix inequalities it suffices to use the endpoints in \(b\), because the target matrix is affine in \(b\). On the interior, the code uses zero and the upper bound from the interior tests. The exterior upper bound slightly enlarges \(.432/(1+.432B)\). For each symmetric affine matrix box, subtract from each diagonal the sum of that row's radii and \(10^{-5}\), enough for summation errors under the row cap \(10^6\). The row sums dominate the symmetric remainder in quadratic form by \(2|xy|\le x^2+y^2\). At each of the four affine vertices \((\xi,\zeta)\in\{-1,1\}^2\), verify positivity by successive interval Schur complements with strict positive pivots. Convexity gives the bound throughout the box. If a test is inconclusive the interior spatial cell is bisected, with failure compulsory at depth 12. The primary run used maximum depth 8 and 82,602 accepted interior cells. Each contrast subinterval also uses 64 cells on each of the two exterior intervals and 64 cells in each fifth of each interior plateau for the transport bounds. These subdivisions do not constrain the comparison density.
+
+For the scalar bounds outside affine arithmetic, m, upper and lower include a further endpoint allowance \(10^{-13}(|c|+d)+10^{-26}\). The expressions in rel and the bounds on the component errors have final pads of at least \(10^{-10}\) for quantities of order one. Box hulls use \(10^{-8}\) at each inclusion and on conversion back to an affine scalar. The anchor test sums nonnegative terms and compares with margin \(10^{-7}\). The exterior scalar test uses margin \(10^{-6}\). For instance even its positive right side before that margin must be smaller than the derivative bound \(\sum_i\omega_i M_i(t_i+1)\le1.432\cdot14\), so rounding in its few scalar products is far below the margin. The values in the list of positive diagonal coefficients can be taken as the exact binary numbers used in the test.
+
+
+\subsection{Changes of arithmetic and partition}
+The second run uses eight contrast subdivisions per block, disables vectorization and increases the arithmetic allowance by a factor of twenty. It accepts 164,389 interior cells at maximum depth seven. A further check in \texttt{directed/} uses AVX-512 directed operations, recomputing the initial data also by physical layer propagation. With five subdivisions per block, each of its two runs accepts 103,046 interior cells at maximum depth seven. Twice the joining coefficient exceeds .04030, and the left and right exterior brackets exceed .10750 and .06302, respectively. The controls and predictor data are shared. These inequalities give the comparisons in this appendix under the arithmetic assumptions stated above.
+
+\clearpage
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{open} J. Choi, Structural transitions and global optimality criteria for vibrating strings with symmetric single-well densities, preprint (2026), section on the restricted optimum.
+\href{https://github.com/serabing-hash/chatgpt/tree/811b4bee312f6749a023570665b418e7c9e765c9/string-transitions}{Archived source and verification materials}.
+\bibitem{global} J. Choi, Global uniqueness and a uniform comparison for five-layer vibrating strings, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25685512}{doi:10.5281/zenodo.25685512}.
+\href{https://github.com/serabing-hash/chatgpt/tree/40b8685a76012ed52edea1e28fb5d2257990f84a/string-global-v1}{Versioned supplement}.
+\bibitem{isolation} J. Choi, Cubic isolation and spectral coincidences for symmetric vibrating strings, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25692845}{doi:10.5281/zenodo.25692845}.
+\bibitem{hedhly}
+J. Hedhly, Eigenvalue ratios for vibrating string equations with
+single-well densities, \emph{J. Differential Equations}
+\textbf{307} (2022), 476--485.
+\href{https://doi.org/10.1016/j.jde.2021.11.006}{doi:10.1016/j.jde.2021.11.006}.
+\bibitem{arb}
+F. Johansson, Arb: Efficient arbitrary-precision midpoint-radius
+interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017),
+1281--1292. \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
+\bibitem{kiss}
+M. Kiss, Eigenvalue ratios of vibrating strings,
+\emph{Acta Math. Hungar.} \textbf{110} (2006), 253--259.
+\href{https://doi.org/10.1007/s10474-006-0020-1}{doi:10.1007/s10474-006-0020-1}.
+\bibitem{zettl}
+A. Zettl, \emph{Sturm--Liouville Theory}, Mathematical Surveys and
+Monographs, vol.~121, American Mathematical Society, Providence,
+RI, 2005.
+\end{thebibliography}
+
+\end{document}
