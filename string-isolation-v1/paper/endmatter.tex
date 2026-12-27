@@ -1,0 +1,89 @@
+\section{A simple coincidence and the limits of the comparison}
+\label{sec:example}
+
+At $R_0=7/5$, freeze the physical normalized shape
+$m_0=(\rho_*(R_0)-1)/(R_0-1)$. By the reference equations,
+$g(m_0,R_0)=0$ for the pair $(5,7)$. The zero is simple. In fact
+\[
+ .00940889 <
+ \left.\frac{d}{dR}\left(\frac{t_5(m_0,R)}5-
+                          \frac{t_7(m_0,R)}7\right)\right|_{R=R_0}
+ < .00940890 .
+\]
+To reproduce the enclosure, take the four enclosed physical interfaces
+and the five enclosed normalized levels from the validated root at
+$R_0$. On a layer of length $l$ and normalized height $m$ set
+$d=\sqrt{1+(R-1)m}$ and propagate $(U,U'/t)$ by
+\[
+ \begin{pmatrix}
+ \cos(tdl)&\sin(tdl)/d\\-d\sin(tdl)&\cos(tdl)
+ \end{pmatrix}.
+\]
+With initial data $(1,0)$ let $P(t,R)$ be the output displacement.
+Evaluate $-P_R/(jP_t)$ at each of the enclosed roots $t_j$, with
+the lengths and normalized heights held fixed. The two denominators
+are separated from zero. The difference of these enclosures gives
+the asserted bounds. Along the moving reference the very same
+difference of normalized frequencies is identically zero. Thus the
+distinction between freezing a shape and varying it is essential even
+for these particular modes.
+
+\paragraph{What remains open.}
+For $R_c\le R\le R_3$ we have $v\le B_5(R)\le V(R)$.
+A strict improvement over $B_5$ requires a profile with $H>10^{-7}$.
+The contact argument permits nonconstant analytic pieces, and even a
+fixed number of pieces leaves continuous parameters. Theorem~\ref{thm:frozen}
+limits how a tie can persist in contrast, but it allows moving shapes
+with varying interfaces and heights. These results leave open whether
+$V(R)>B_5(R)$ anywhere before $R_3$ in this interval.
+In particular the rounded decimal $1.43112122$ lies strictly to the
+right of the enclosed root and cannot serve as its exact definition.
+
+\section*{Data, code and verification}
+The companion files are available at\par
+{\small\artifacts\par}
+\smallskip
+\noindent Run \texttt{python -B run.py} from the release directory with
+assertions enabled. The replay rebuilds the reference predictors from
+decimal seeds in a temporary directory, checks the enclosures, and
+compiles the integer verifier. It uses Arb ball arithmetic \cite{arb}
+through python-flint. The source code, input data, environment versions,
+sample output and checksums accompany the article. No stored success
+flag is used as a premise.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Numerical assertion & Files in the release\\\midrule
+Reference continuation and endpoint & \texttt{cubic/tubes/}, \texttt{cubic/reverse\_check.py}\\
+Local estimates and sharpness & \texttt{cubic/local/}\\
+Fixed-shape differentiation & \texttt{coincidence/frozen.py}\\
+Optical exclusion & \texttt{optical/}, including the six controls\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The author used OpenAI's ChatGPT and Codex for mathematical
+exploration, drafting, implementation and verification. The automated
+checks address the numerical inputs described in the proofs. They do
+not constitute a formal verification of the manuscript.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{hedhly}
+J. Hedhly, Eigenvalue ratios for vibrating string equations with
+single-well densities, \emph{J. Differential Equations}
+\textbf{307} (2022), 476--485.
+\href{https://doi.org/10.1016/j.jde.2021.11.006}{doi:10.1016/j.jde.2021.11.006}.
+\bibitem{arb}
+F. Johansson, Arb: Efficient arbitrary-precision midpoint-radius
+interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017),
+1281--1292. \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
+\bibitem{kiss}
+M. Kiss, Eigenvalue ratios of vibrating strings,
+\emph{Acta Math. Hungar.} \textbf{110} (2006), 253--259.
+\href{https://doi.org/10.1007/s10474-006-0020-1}{doi:10.1007/s10474-006-0020-1}.
+\bibitem{zettl}
+A. Zettl, \emph{Sturm--Liouville Theory}, Mathematical Surveys and
+Monographs, vol.~121, American Mathematical Society, Providence,
+RI, 2005.
+\end{thebibliography}

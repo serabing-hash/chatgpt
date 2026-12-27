@@ -1,0 +1,662 @@
+\section{Sharp cubic isolation at a flattening interface}\label{sec:cubic}
+
+We give a local comparison in the full space of bounded monotone
+densities. The comparison remains quantitative when the curvature at one
+of the four interfaces of a five-layer reference vanishes. The sharpness
+construction uses only six layers. The proof uses interval certificates
+for a particular reference family, with all numerical ingredients
+specified below.
+
+\subsection{Statement and definition of the reference}
+
+On a half-string write $x\in[0,1]$ for distance from the midpoint.
+The full problem is $-U''=t^2\rho U$ on a string of length two, with
+fixed ends and reflection symmetry. The density is measurable,
+nondecreasing in $x$, and lies in $[1,R]$. The positive frequencies in
+increasing order are $t_j$. Write
+\[
+ c=t_2,\qquad f_n=\frac{t_n}{nc},\qquad
+ F=\inf_{n\ge3,\ n\ {\rm odd}} f_n,\qquad
+ \mathcal I=(5,7,11,13,23,25).
+\]
+Reflection gives the first Dirichlet frequency $c$ on the half-string
+and the Neumann--Dirichlet problem for odd indices. Take the positive
+Dirichlet ground solution $u$ on this half and use its continuous angle
+$s=\arg(u'/c+i u)$ from $0$ to $\pi$. Let $r(s)$ denote the density
+in this coordinate. With
+\[
+ B=\sin^2 s,\qquad E_r=1+(r-1)B,\qquad b_r=(r-1)/E_r,
+\]
+the equation $ds/dx=c E_r$ gives
+\[
+ c=\int_0^\pi E_r^{-1}\,ds,\qquad
+ x(s)=\frac1c\int_0^s E_{r(u_1)}(u_1)^{-1}\,du_1 .
+\]
+In the second integral the integrand is evaluated at $u_1$. Conversely
+these formulas construct a physical profile from any admissible $r$.
+Each density uses its own clock. Denote the reference by a star and put
+\[
+ h=b_r-b_{r_*}=\frac{r-r_*}{E_r E_{r_*}},\qquad
+ H=\int_0^\pi |h(s)|\,ds .
+\]
+In particular $H=0$ forces equality almost everywhere in physical
+coordinates.
+
+To define the reference, take five increasing constant levels
+$1=r_0<r_1<r_2<r_3<r_4=R$, with physical interfaces
+$x_1<\cdots<x_4$ and corresponding ground angles $z_1<\cdots<z_4$.
+At frequencies $c_*$ and $n c_* v$, $n\in\mathcal I$, impose the seven
+endpoint equations with the labels just given. For this paragraph
+normalize each mode $U_j$ by $\int_0^1\rho_* U_j^2\,dx=1$.
+Take six positive weights $q_n$ summing to one and set
+\[
+ \mathcal C(x)=\int_0^x
+ \left(\sum_{n\in\mathcal I}q_n U_n^2-U_2^2\right)\,dy .
+\]
+Impose $\mathcal C'(x_j)=0$ and equality of the four contact heights
+$\mathcal C(x_j)$. The reference is the solution of these equations
+in the validated polynomial neighborhoods described below.
+The final contrast $R_3$ is the root there of $\mathcal C''(x_3)=0$.
+The lower limit is a rational subdivision point
+\[
+ R_c=1.338308974256132096965641875 .
+\]
+The endpoint check gives
+\[
+ 1.4311212175251744966839<R_3<1.4311212175251744966840 .
+\]
+
+\begin{theorem}[Cubic isolation, computer-assisted]\label{thm:cubic}
+For $R_c\le R\le R_3$ the reference has $F(\rho_*)=v$. Every
+admissible comparison with $H\le10^{-7}$ satisfies
+\begin{equation}\label{cu:loss}
+ v-F(\rho)\ \ge\ v-\min_{n\in\mathcal I} f_n(\rho)
+ \ \ge\ 10^{-6} H^3 .
+\end{equation}
+At $R_3$ there are six-layer comparisons with $H\downarrow0$ and
+$v-F(\rho)=\Theta(H^3)$. Hence no exponent below three works with a
+fixed positive coefficient even at that single contrast.
+\end{theorem}
+
+The assertion concerns variation of the density at fixed contrast.
+It leaves open whether a more distant comparison can improve the
+reference. No assertion of global optimality enters its proof.
+
+\subsection{Exact mixed-mode tests}
+
+We give the estimates that lead to \eqref{cu:loss}, then specify how to
+verify their numerical inputs. The validated reference has
+$1<R<1.432$, $v>1/2$, $2<nv<13$ for $n\in\mathcal I$ and
+$z_4-z_1<.56$. All four contacts are global maxima of $\mathcal C$.
+
+Fix $n\in\mathcal I$, set $t=nv$ and let
+\[
+ \mathcal J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+ \qquad N=\begin{pmatrix}0&B\\1-B&0\end{pmatrix}.
+\]
+The mixed state consists of the displacement and its negative spatial
+derivative divided by the physical trial frequency. The reference state
+$W$ starts at $(1,0)^{\mathsf T}$ and satisfies
+$W'=t(\mathcal J+b_{r_*}N)W$, where primes now denote $s$ derivatives.
+Use $P(d,s)$ for transport from $s$ to $d=z_3$ under the same equation
+with $b_r$ in place of $b_{r_*}$. Define
+\[
+ M=W^{\mathsf T}W,\quad C=2W_1^2/M-1,\quad S=2W_1W_2/M,\quad
+ F_t=W_1^2/M-B,\quad K=MF_t .
+\]
+Suppress $t$ on the right when it is fixed. Set
+\[
+ p_d=\frac{B'(d)/t-S(d)}{2F_t(d)},\quad
+ a_d=\frac{W(d)+p_d\mathcal JW(d)}{M(d)},\quad
+ a=P(d,s)^{\mathsf T}a_d,\quad
+ p=\frac{a^{\mathsf T}\mathcal JW}{a^{\mathsf T}W}.
+\]
+Use the scalar functions
+\begin{align*}
+ Y&=(a^{\mathsf T}W)^{-2},&
+ G&=\exp\left(-\int_d^s h B'\right),&
+ f&=h/G,\\
+ J&=GY,& D&=t(S+2pF_t)-B',& L&=GJD .
+\end{align*}
+Here $J$ is a scalar and $f$ has no rank subscript. Our choice gives
+$J(d)=1$ and $L(d)=0$. Direct differentiation yields
+\begin{align*}
+ p'&=t[-b_{r_*} C+h(F_t-C)+(b_{r_*}+h)Sp+hF_t p^2],\\
+ J'&=f L,\qquad K'=-M(tS+B'),\qquad
+ L'=GJ(L_0+hL_1),\\
+ L_0&=2t^2(C-pS)-2tpB'-2\cos(2s),\\
+ L_1&=\tfrac12[3D^2-(t^2-1)(B')^2].
+\end{align*}
+Indeed $C'=-2tS(1+b_{r_*}F_t)$ and $S'=2tC(1+b_{r_*}F_t)$, giving
+$D'=L_0+h((D+B')^2-t^2(B')^2)/2$. Also $(\log(GJ))'=h(D-B')$.
+Using $C^2+S^2=1$ gives the cancellation
+\begin{equation}\label{cu:diag}
+ KL'-K'L=GJ\{M(t^2-1)(1+C\cos(2s))+hKL_1\}.
+\end{equation}
+
+For any state $(U,V_0)$ the energy $rU^2+V_0^2$ is nondecreasing in
+the direction of increasing density and the ratio of energy to $r$ is
+nonincreasing. This follows first on step profiles from the energy
+jump $U^2\Delta r$ and then by approximation. The transfer matrices
+and their inverses have Euclidean operator norm at most $\sqrt R<1.2$,
+using determinant one. Thus $R^{-1}\le M\le R$.
+The verified bounds $|K(d)|>.1$ and $|p_d|<2.5$ give $|a_d|<3.24$.
+Let $a_*,p_*$ use reference transport. Variation of constants gives
+$|a-a_*|\le1.44\cdot13\cdot3.24 H$, since $\|N\|\le1$.
+Consequently $a_*^{\mathsf T}W=1$ and, when $H\le10^{-7}$,
+\[
+ |a^{\mathsf T}W-1|<7.3\cdot10^{-6},\quad
+ |p_*|<4.67,\quad |p-p_*|<10^{-4},\quad |GJ-1|<.00002 .
+\]
+For the last bound use $GJ=G^2Y$ and $|\log G|\le H$. Also
+\[
+ A=\int_0^\pi |f|\le1.01\cdot10^{-7},\qquad
+ H\le1.001 A,\qquad |f|\le.44,\qquad |h|\le.432 .
+\]
+
+Define $I_t=\int_0^\pi fKJ=\int_0^\pi hKY$ and
+$m=\max(0,\max_{n\in\mathcal I} I_{nv})$. We claim
+\begin{equation}\label{cu:test}
+ I_t>0\quad\Longrightarrow\quad v>f_n(\rho),\qquad
+ I_t\le40(v-f_n(\rho))\quad\text{when } I_t>0 .
+\end{equation}
+For $Z_0=P(d,s)W(s)$ the derivative of
+$(\mathcal Ja_d)^{\mathsf T}Z_0/(a_d^{\mathsf T} Z_0)$ is
+$-t|a_d|^2hKY$, by taking a determinant. The denominator stays
+positive. The transported true mixed state is constant along this
+path, equal to $Z_0(0)$. The terminal reference direction at $s=\pi$
+has the target angle $n\pi/2$ before transport. Continuous lifts agree
+at $s=0$, and transport preserves angular order. Thus a positive
+$I_t$ means the actual terminal trial angle exceeds its target.
+The ratio difference is bounded by $|a_d|^2 R^2/.99999^2$ times the
+transported angle difference, since $|Z_0|\le R$ and the denominator
+is greater than $.99999$. Transport increases an angular difference
+by at most $R$, by determinant one and the inverse norm bound.
+In physical coordinates the terminal angle derivative in frequency is
+the integral of the energy divided by the squared terminal norm, by
+differentiating the state equation. It is positive and at most $R$ by
+energy monotonicity. The frequency excess is $nc(v-f_n(\rho))$.
+Now $c\le\pi$ and $R^4\pi/(.99999^2 v)<40$, proving
+\eqref{cu:test}.
+
+\subsection{The linear cost and a quadratic identity}
+
+Write $\mathcal N_n$ for the physical integral of
+$\rho_* W_1^2+W_2^2$ on the reference half-string and set
+$\omega_n=(q_n/\mathcal N_n)/\sum_{j\in\mathcal I}q_j/\mathcal N_j$.
+Split the angle interval at $d$. On side $\sigma=\pm1$ let
+$x=|s-d|$ be outward distance, $a_\sigma$ its terminal value and
+$b_\sigma$ the distance to $z_1$ on the left or $z_4$ on the right.
+Write $Z$ for the following primitive on each side, suppressing its
+side index,
+\[
+ Z(x)=\int_x^{a_\sigma} f(d+\sigma u)\,du,\;
+ X^2=\sum_\sigma\int_0^{b_\sigma}Z^2\,dx,\quad
+ Y_e=\sum_\sigma Y_{e,\sigma}
+ =\sum_\sigma\int_{b_\sigma}^{a_\sigma}(x-b_\sigma)
+                 |f(d+\sigma x)|\,dx .
+\]
+Then $X^2\le.56 A^2$. Since $|f|\le.44$, filling the shortest
+distances first yields $|Z(b_\sigma)|^2\le.88Y_{e,\sigma}$.
+
+Put $\Phi_t=\int_0^\pi fK$ and $Q_t=I_t-\Phi_t$. The linear cost is
+\begin{equation}\label{cu:li}
+ \omega\cdot\Phi\ge .005 Y_e .
+\end{equation}
+To see the normalization, let $W_0$ be the ground state with the same
+derivative convention and with nonzero initial derivative. Define
+$\mathcal N_0$ analogously. Each energy integral is twice the
+corresponding mass norm squared by integration by parts. The difference
+between the normalized ground energy and the $q$-average of the
+normalized mixed energies is constant on plateaus with zero jumps by
+$\mathcal C'(x_j)=0$. Its integral is zero. As the fraction of ground
+energy in the squared displacement is $B/E_{r_*}$, it follows that
+\[
+ \left(\sum_n q_n/\mathcal N_n\right)\frac{\omega\cdot K}{E_{r_*}}
+ =\sum_n q_n W_1^2/\mathcal N_n-W_{0,1}^2/\mathcal N_0
+ =\tfrac12\mathcal C'(x(s)).
+\]
+Here $x(s)$ on the right is the physical reference clock. In this
+formula the ground fraction means squared displacement divided by total
+energy. In particular signed prefixes of
+$(\omega\cdot K)\,ds/E_{r_*}^2$ have nonnegative integral when taken
+with negative sign from the left contact or positive sign from the
+right contact. This follows from $\mathcal C\le\max\mathcal C$ and
+$ds/dx=c_*E_{r_*}$.
+
+On a plateau of reference density $w^2$, the positive or negative part
+of $f$ in absolute value is $g/E_{w^2}^2$, where
+\[
+ g=(\pm(r-w^2))_+\frac{E_{w^2}}{G E_r}.
+\]
+For the positive sign traverse from the right edge to the left, and for
+the negative sign from the left edge to the right. In either traversal
+$g$ is nonincreasing. At fixed $r$, the logarithmic derivative of
+$E_{w^2}/E_r$ is $-hB'$, cancelling $G$. At jumps the dependence on
+$r$ has the required monotonicity. Step approximation proves this for
+all monotone densities. The superlevel sets thus give exactly the
+signed prefixes just considered. On both exterior plateaus the
+certificate strengthens each nonnegative prefix integral to at least
+$.005\,l^2$ for its length $l$ in the variable
+$\tau=\arg(\cos s+iw\sin s)$. As $ds/d\tau=E_{w^2}/w\le1.2$ and
+$ds/E_{w^2}^2\le d\tau$, the first moment of the prefix in physical
+angle distance is at most $l^2$. Integrating in the superlevel
+parameter proves \eqref{cu:li}, including profiles of unused contrast.
+
+On each side set $P_t(x)=\sigma K'(d+\sigma x)$ and
+$T_t(x)=\sigma L(d+\sigma x)$. Here $P_t$ is scalar.
+From $J'=fL$ and two integrations by parts using $Z'=-f$,
+\begin{equation}\label{cu:q}
+\begin{split}
+2Q_t=\sum_{\sigma}\bigg[&
+ \int_0^{a_\sigma}(KL'-K'L)Z^2\,dx\\
+ &+2\int_{0<u<x<a_\sigma}P_t(x)L'(d+\sigma u)
+                   Z(x)Z(u)\,du\,dx\bigg].
+\end{split}
+\end{equation}
+Indeed $\int_0^x fT_t=-Z(x)T_t(x)+\int_0^x Z(u)T_t'(u)\,du$
+as $T_t(0)=0$, and $Z(a_\sigma)=0$ eliminates the outer boundary.
+Let $Q_t^c$ restrict the two integrals in \eqref{cu:q} to
+$x\le b_\sigma$, retaining the original $Z$. Equivalently replace each
+argument of the ordered kernel $K(d+\sigma x)T_t(u)$ by its minimum
+with $b_\sigma$. This follows by applying the same integration by parts
+to the clipped functions. Their derivatives vanish beyond the cut.
+Since
+\[
+ |K|\le1.432,\quad |K'|\le1.432(t+1),\quad
+ |L|\le12t,\quad |L'|\le113t^2 ,
+\]
+we obtain
+\begin{equation}\label{cu:tail}
+ |Q_t-Q_t^c|\le190t^2 A Y_e .
+\end{equation}
+The derivative bounds follow from $|p|<5$, $|D|\le11t+1$,
+$|L_0|\le18t^2$, $|L_1|\le217t^2$. For the error, integrate the
+two distances moved against $|f|$, using total mass at most $A$
+in the other coordinate.
+
+\subsection{One compensating square}
+
+Take the vector $\beta=(.74,\beta_7,-.55,-.31,.09,.02)$ in the
+order $\mathcal I$ and solve $\beta\cdot K(d)=0$ for $\beta_7$.
+Define
+\[
+ \chi=\sum_\sigma\int_0^{b_\sigma}(\beta\cdot P)Z\,dx.
+\]
+Let $\mathcal D$ denote the part of $2\omega\cdot Q^c$ in
+\eqref{cu:q} obtained by removing the explicit $h$ terms in
+\eqref{cu:diag} and in $L'=GJ(L_0+hL_1)$. The actual $p,GJ$ are
+retained. The central verified estimate, justified below, is
+\begin{equation}\label{cu:positive}
+ \mathcal D+15\chi^2\ge X^2 .
+\end{equation}
+It holds for arbitrary real square-integrable $Z$ on the two inner
+intervals.
+
+We now control the two removed terms. The absolute cross term is at
+most
+\[
+ 2\cdot1100\sqrt{.56}\sqrt{.432H}\,X^2\le .344 X^2 .
+\]
+This follows from Cauchy--Schwarz,
+$\int h^2\le.432 H$, and the following verified bound on the inner intervals,
+\[
+ \sum_n\omega_n\|P_t\|_\infty\|GJ L_1\|_\infty<1100 .
+\]
+For the diagonal put
+$W_h=\sum_n\omega_n G^2J K L_1$. We verify
+\[
+ |W_h(d)|<.12,\qquad \|W_h\|_\infty<500,\qquad
+ \|W_h'\|_\infty<100000 .
+\]
+We use the weaker bound $.9$ at $d$ in the arithmetic that follows.
+The diagonal is $\sum_\sigma\int_0^{b_\sigma} f W_h Z^2\,dx$.
+Integrating with $f Z^2=-(Z^3)'/3$ and using
+$|Z(0)|^3\le |Z(b_\sigma)|^3+3(.44)\int_0^{b_\sigma} Z^2$ bounds
+its absolute value by
+\[
+ .9\cdot.44 X^2+(.9+500)\cdot.88 A Y_e/3+100000 A X^2/3.
+\]
+Combining \eqref{cu:li}, \eqref{cu:tail}, \eqref{cu:positive} and
+$\sum\omega_n t^2<18$ gives
+\begin{equation}\label{cu:pay}
+ 2\omega\cdot I\ge .25 X^2+.009Y_e-15\chi^2 .
+\end{equation}
+
+The remaining verified scalar bounds are
+\begin{align*}
+ &\omega_n>.002,\qquad |\beta_n|<1,\qquad
+   \sum_n|\beta_n|<2,\qquad
+   \sum_n|\beta_n|1.432(t+1)<18,\\
+ &N_t^+=1.432(t+1)\sup GJ(|L_0|+.432 |L_1|),\qquad
+   \omega\cdot N^+<1000,\quad |\beta|\cdot N^+<50000,\\
+ &\sum_n\omega_n\|GJ K L_1\|_\infty<500 .
+\end{align*}
+It follows from \eqref{cu:q} that
+$\omega\cdot |Q^c|\le420 X^2$ and
+$|\beta|\cdot |Q^c|\le40000 X^2$.
+Indeed in twice the first estimate the two diagonal terms and the
+ordered double integral cost at most
+$1.001\cdot2\cdot1.432\cdot18+.432\cdot500+.56\cdot1000<840$
+times $X^2$. For twice the second estimate the coefficient is bounded
+by $1.001\cdot1.432(2+.432\cdot217)13^2\cdot2+.56\cdot50000<80000$.
+
+Integrate $\beta\cdot\Phi$ by parts. The two traces at $x=0$ vanish by
+$\beta\cdot K(d)=0$, and the exterior term costs at most $18Y_e$,
+using $\int_{b_\sigma}^{a_\sigma}|Z|\le Y_{e,\sigma}$. Since
+$m-I_t\ge0$ and $|\beta_n|\le500\omega_n$,
+\[
+ |\beta\cdot I|
+ \le2m+500(m-\omega\cdot I)
+ \le502m+500\,\omega\cdot |Q|.
+\]
+Consequently \eqref{cu:tail} yields
+\[
+ |\chi|\le260000 X^2+19Y_e+502m,\qquad
+ |\chi|\le18\cdot.56 A<1.1\cdot10^{-6}.
+\]
+For $|u|\le a+b$ with $a,b\ge0$, the inequality
+$u^2\le a^2+2|u|b$ follows by completing a square. Taking
+$a=260000X^2$ and using $X^2\le.56A^2$ gives
+\[
+ 15\chi^2\le.006X^2+.00063Y_e+.017m.
+\]
+Substitution in \eqref{cu:pay} and $\omega\cdot I\le m$ imply
+\begin{equation}\label{cu:mass}
+ m\ge .10 X^2+.004Y_e .
+\end{equation}
+
+Let $A_i$ and $A_o$ be the inner and outer masses of $|f|$.
+There are at most six sign intervals on the three inner plateaus,
+because $r$ is monotone on each of them. Over any such interval
+of mass $u$, $Z$ moves monotonically through an interval of length $u$,
+so $.44\int Z^2\ge\int Z^2|Z'|\ge u^3/12$.
+By convexity $X^2\ge A_i^3/(12\cdot.44\cdot36)$.
+Filling the two exterior intervals next to their contacts first gives
+$Y_e\ge A_o^2/1.76$. Thus
+$m\ge.0005(A_i^3+A_o^3)\ge.000125 A^3$.
+If $A=0$ the clocks agree. Otherwise \eqref{cu:test} and $H\le1.001 A$
+give \eqref{cu:loss}.
+
+\subsection{Sharpness at the terminal contrast}
+
+At $R_3$ put $\mathcal K=\omega\cdot K$. The contact normalization
+above and $\mathcal C'(x_3)=\mathcal C''(x_3)=0$ give
+$\mathcal K(d)=\mathcal K'(d)=0$. Each $K$ is continuously
+differentiable with piecewise bounded second derivative by its
+formula for $K'$. Thus $\mathcal K(s)=O((s-d)^2)$.
+
+Split the third jump in angle into two at $d-\epsilon,d+\epsilon$.
+The new intervening density $\widehat r$ is defined by
+\[
+ b_{\widehat r}(d)=\tfrac12\big(b_{r_2}(d)+b_{r_3}(d)\big).
+\]
+It is strictly between $r_2$ and $r_3$ since
+$\partial b_r/\partial r=E_r^{-2}$. On the two halves of the split
+interval $h$ has opposite nonzero leading constants, up to
+$O(\epsilon)$. Hence $H\asymp\epsilon$, $\Phi=O(\epsilon^2)$ and
+$\omega\cdot\Phi=O(\epsilon^3)$. On each side the integral in $J-1$
+starts at the anchor, where $L(d)=0$. Bounded $L'$ gives
+$Q=O(\epsilon^3)$.
+
+Now allow changes of order $\epsilon^2$ in all four original angles,
+translating the split pair together, and in the first interior level
+$r_1$. At $\epsilon=0$ the five columns of the differential of
+$\Phi$, apart from nonzero individual site factors, are
+\begin{equation}\label{cu:rank}
+ K(z_1),\quad \int_{z_1}^{z_2} K(s) E_{r_1}^{-2}\,ds,\quad
+ K(z_2),\quad K(z_3),\quad K(z_4).
+\end{equation}
+Here $K(s)$ is the vector over the six frequencies. A shifted site
+contributes the difference of the two traces of $b_r$ times the shift.
+The level derivative gives $E_{r_1}^{-2}$. All five columns are
+orthogonal to $\omega$ by the contact conditions. Their first five
+rows have nonzero determinant, as verified below.
+
+For clarity, the uncorrected $\Phi$ has an expansion
+$\epsilon^2 u+O(\epsilon^3)$ by integration of the two one-sided
+analytic expressions on the split intervals, including the
+exponential defining $G^{-1}$. The five added changes have
+$L^1$ cost $O(\epsilon^2)$ in $h$ and change $G^{-1}$ uniformly by
+$O(\epsilon^2)$. Since $\|G^{-1}-1\|_\infty=O(\epsilon)$, the
+leading change is exactly the differential in \eqref{cu:rank} applied
+to the corrections, with the original site factors. Translating
+the split edges contributes their summed jump in the limit. The errors
+in replacing each moving integrand by its limiting value are
+$O(\epsilon^3)$ by the uniform Lipschitz bounds. Choose the five
+correction coefficients to cancel the first five entries of $u$.
+The sixth then vanishes because $\omega\cdot u=0$ and
+$\omega_{25}>0$. For the ordered quadratic integral the terms
+involving the added changes are $O(\epsilon^3)$ by the bounded
+kernel, and the split--split term remains $O(\epsilon^3)$ by
+$L(d)=0$. Therefore all six $I_t$ are $O(\epsilon^3)$.
+
+The corrected layers preserve strict ordering and $H\asymp\epsilon$.
+The endpoint angle has positive frequency derivative at the reference
+roots, and the ratio coordinate in \eqref{cu:test} is smooth there
+with nonzero slope. Continuous dependence of the transfers and their
+frequency derivatives gives $f_n=v+O(\epsilon^3)$ on all six ranks.
+The remaining finitely many low ranks have strict slack, and the
+optical estimate below preserves the high-rank gap as the widths
+converge. This proves $v-F=\Theta(H^3)$ by \eqref{cu:loss}.
+
+\subsection{Reference and interval verification}\label{cu:certificate}
+
+We describe the certificates so that the calculation can be checked
+without a numerical optimizer. All decimal constants used as thresholds
+are rational. The companion code uses Arb ball arithmetic with outward
+rounding, exact integers and rational scalar comparisons. The entry
+point is \texttt{run.py}. All assertions must be enabled.
+
+\paragraph{Shooting and the event.}
+Write $\Delta=R-1$ and
+$\ell=\int_0^1\sqrt{\rho_*}\,dx$. Parametrize the reference by the
+four physical sites measured from the midpoint, four jump fractions
+$(r_j-r_{j-1})/\Delta$ summing to one, the six weights $q_n$ summing
+to one, and two variables $\alpha,\gamma$ defined by
+\[
+ c_*\ell=\pi-\Delta\alpha,\qquad
+ c_* v\ell=\pi/2-\Delta\gamma .
+\]
+On a layer of physical length $l$ and density $w^2$, use the matrix
+\[
+ \begin{pmatrix}\cos z&\sin z/w\\-w\sin z&\cos z\end{pmatrix},
+ \qquad z=\nu w l ,
+\]
+for $(U,U'/\nu)$ at frequency $\nu$. The verification from the fixed
+end starts at $(0,1)$ and uses the value residual at the midpoint
+for the ground equation, the scaled derivative residual there for
+the mixed equations, and division of both types by $\Delta$.
+In the equations the residuals are evaluated by a cancellation-free
+formula. The variable $U'/\nu+iwU$ rotates through $z$ and at a drop
+of size $\Delta p$ in density receives the increment
+$-i\Delta p U/(w_{\rm before}+w_{\rm after})$. Superpose these
+increments with the free terminal rotation to obtain the residuals.
+The four zero first derivatives of $\mathcal C$ and the three equal
+heights use the exact layer integrals of $U^2$. Together with the
+two unit sums these give sixteen equations. At the event add the
+zero curvature equation and vary $\Delta$. The seed data and
+\texttt{events.py} verify the root by frozen Newton contraction in
+seventeen variables, using the equivalent coordinates
+$4\pi\log(2v)/\Delta$ and $(\pi-c_*)/\Delta$ for the two losses.
+The independent midpoint calculation \texttt{reverse\_check.py}
+eliminates the unit sums and contracts the resulting fifteen-variable
+system on radii $10^{-23}$ and $10^{-41}$, verifying inclusion of
+the first root box after the coordinate change in its larger box.
+
+For the last branch use $64$ equal subintervals with outer endpoints
+\[
+ .26612167393576578606587,\qquad .43112121752517449669392
+\]
+in $\Delta$. We need blocks $28$ through $63$ counted from zero, up
+to the exact root. The verifier also checks the earlier branches.
+Each block uses a degree-twelve predictor $P_0$ in a normalized
+variable $u\in[-1,1]$, generated from the seeds. No accuracy of its
+coefficients is assumed. For the equation vector $\mathcal E$,
+a degree-five approximate inverse $A_0(u)$ verifies the maximum-norm
+bounds
+\[
+ \|I-A_0\mathcal E_z(P_0+e)\|<10^{-7},\qquad
+ \|A_0\mathcal E(P_0)\|<2\cdot10^{-20}
+ \quad(\|e\|_\infty\le10^{-16}).
+\]
+Here $z$ denotes all sixteen coordinates. The contraction gives a
+unique root inside the box within $3\cdot10^{-20}$ of the predictor.
+The joined predictors differ by less than $10^{-17}$ at their
+shared endpoints. The event matches the terminal predictor by the
+same box inclusion.
+
+For these inequalities the first twelve Taylor coefficients are
+enclosed at the center. The coefficient of order twelve is evaluated
+over the whole parameter interval as a Taylor remainder. The offset
+$e$ may be fixed independently at every point. Summing norms of the
+product coefficients bounds the residual and derivative. Applying
+the same argument to $\partial_u\mathcal E(P_0+e)$ with $e$ fixed,
+using the order-eleven remainder, and dividing by the half-width
+and by $1-10^{-7}$ bounds the derivative error in $\Delta$ by
+$10^{-8}$. The removable quotient $\sin(\Delta x)/\Delta$
+uses twenty terms. On the unit disc the two input polynomials $x$
+and $\Delta x$ have coefficient sums below one in absolute value.
+The omitted coefficients are bounded by $2/41!<10^{-48}$ by
+Cauchy's estimate.
+
+\paragraph{Labels and contact.}
+The phase of a free layer advances by its optical length times
+frequency. At a jump, rescaling the tangent changes the angle by
+at most half the absolute logarithm of its scale factor, by
+differentiation with respect to log scale. The total correction is
+at most $\log R/4\le\Delta/4$. The checks
+$.15<\alpha<.25$ and $.0045<\gamma<.005$ identify the low labels.
+All odd indices $n\ge57$ have strict slack since $57\gamma>1/4$.
+The remaining odd ranks through $55$ are checked by signed terminal
+values or derivatives. These tests establish the claimed value $v$.
+
+The contact check expands the derivative of the primitive in each
+outgoing layer, in fractional layer distance $u$ from a site, as a sum
+of terms $a(\cos(ku)-1)+b\sin(ku)$ by the transfer matrix and the
+exact zero derivative at the site. The bound on the fourth derivative
+of the primitive is $\sum(|a|+|b|)|k|^3$.
+On the cell touching a site one verifies negative second derivative
+or negative outgoing third derivative with nonpositive initial second
+derivative. The curvature at site three of the final block is zero
+at the event and has positive derivative along the branch, so it is
+nonpositive up to the event. On all other cells third-order Taylor
+upper bounds with this fourth derivative show strict loss relative to
+the contact value. The cells cover each interior layer from both ends
+to the middle and each exterior layer through its endpoint.
+No sign of the curvature beyond the event is needed.
+
+\paragraph{Exterior and rank tests.}
+All further interval calculations use both closed halves of each
+needed block, hence $72$ parameter boxes, except for the rank test
+at the event. The program \texttt{local/ref.py} uses Taylor
+coefficients through degree three and the fourth-order remainder
+over the full subblock, with independent fixed offsets of radius
+$10^{-16}$. For a plateau of density $w^2$ set
+$\tau=\arg(\cos s+iw\sin s)$. At the attached edge let the initial
+mixed state be $(x,y)$, write
+$u=x^2-y^2/w^2$, $v_1=2xy/w$, $a=x^2+y^2/w^2$ and take signed
+displacement $z$ in $\tau$ with outward sign $\sigma$.
+For the exterior prefix cost the first and second derivatives in
+positive distance are the $\omega$-weighted sums of
+\begin{align*}
+ &-\frac{\sigma}{2w}
+ \big(u\cos(2tz)-v_1\sin(2tz)+a\cos(2\tau)\big),\\
+ &\frac1w\big(t(u\sin(2tz)+v_1\cos(2tz))+a\sin(2\tau)\big).
+\end{align*}
+The cost and first derivative start at zero. The exterior calculation
+uses $400$ and $2000$ cells respectively. On the first cell the
+second derivative exceeds $.02$. On each subsequent cell the
+lower cost bound exceeds $.005$ times the squared right distance.
+Second-order integration is intersected with direct first-derivative
+integration. For \eqref{cu:rank}, integrate the first trigonometric
+expression with the appropriate sign and take the four site
+evaluations. On the last millionth of block $63$, containing $R_3$,
+the determinant of the first five rows in the displayed column
+order is less than $-.00011$.
+
+\paragraph{Bounds for the inner intervals.}
+Go outwards from the anchor, using layers $2,1$ on the left and
+layer $3$ on the right, numbered from zero. Their equal-$\tau$
+subdivisions have $200,600,480$ cells respectively. For the signed
+displacement $z$ put $c_0=\cos(tz)$, $s_0=\sin(tz)$.
+The reference state and the corresponding reference dual state rotate
+by
+\[
+ (x,y)\mapsto(xc_0-ys_0/w,yc_0+xws_0),\qquad
+ (u,v_1)\mapsto(uc_0-v_1ws_0,v_1c_0+us_0/w).
+\]
+The identity $a_*^{\mathsf T}W=1$ gives
+$C-p_*S=a_{*,1}W_1-a_{*,2}W_2$. The interval for $L_0$ is padded
+by $.0001(2t^2+2t)$ and the one for $|D|$ by $.003$ to account for
+the actual comparison.
+The derivative bound for $W_h$ uses
+$(\log(G^2J))'=h(D-2B')$ and
+$|L_1'|\le3|D||D'|+2t^2$.
+At the anchor $G=J=1$ and $D=0$. In particular the signed
+expression checked directly in \texttt{local/nonlinear.py} is
+\[
+ W_h(d)=-\tfrac12\sin^2(2d)
+              \sum_{n\in\mathcal I}\omega_n(t^2-1)K_t(d).
+\]
+The same code verifies the scalar bounds above. The last numerical
+absorptions use exact fractions in \texttt{local/scalars.py}.
+
+\paragraph{A lower bound on the entire quadratic form.}
+We give the details of \eqref{cu:positive} since arbitrary variation
+inside each cell is allowed. Let $\delta_i$ be the $s$-length of a
+cell, $\xi_i=\int_i Z$ and $\eta_i=\int_i |Z|$.
+Enclose the vectors $P$ and $(\omega_n GJ L_0)_n$ in the cell by
+midpoints $p_i,q_i$ and componentwise radii $r_i,s_i$.
+These cell indices are distinct from the earlier layer and rank
+indices. For $i\ge j$ on the same side, the cross kernel has midpoint
+$p_i^{\mathsf T}q_j$ and error bounded by
+\[
+ U_{ij}=|p_i|^{\mathsf T}s_j+r_i^{\mathsf T}(|q_j|+s_j).
+\]
+Extend both symmetrically, including reflection of each within-cell
+triangle, and use zero between sides. The total possible error is
+bounded by $\sum_i(\int_i Z^2)\sum_j U_{ij}\delta_j$, by
+$2\eta_i\eta_j\le\eta_i^2\delta_j/\delta_i+\eta_j^2\delta_i/\delta_j$
+and Cauchy--Schwarz. Endpoints round outwards at scale $10^5$,
+so the midpoints and radii have denominator $200000$. Their numerator
+bounds $2\cdot10^7$ keep the six-term products and sums within signed
+64-bit range. Lengths in the charge round up at scale $10^8$, and
+the code checks the maximum error numerator times the sum of length
+numerators before forming the integer charge.
+
+For cell midpoints $v_i$ and radii $e_i$ of $\beta\cdot P$, one has
+\[
+ 15\chi^2\ge12\left(\sum_i v_i\xi_i\right)^2
+             -60 X^2\sum_i e_i^2\delta_i .
+\]
+Indeed $15(a+b)^2-12a^2+60b^2=3(a+5b)^2$, and the integral of the
+interval error is bounded by Cauchy--Schwarz. Subtract both error
+charges and one from the lower diagonal of $\mathcal D$ in each cell.
+The resulting $k_i$ is checked positive. Use
+$\int_i Z^2\ge \xi_i^2/\delta_i$ on this remainder.
+
+To verify positive semidefiniteness, let $q=(q_i,v_i)$ and $p=(p_i,0)$
+be seven-component column vectors at cell $i$. A state $S_0$ starts at
+zero and is incremented by $q\xi_i$ after the cell. Reset the first
+six components to zero at the join of the two sides, retaining the
+seventh for the shared square. The cell contribution is
+\[
+ (k_i/\delta_i+p^{\mathsf T}q)\xi_i^2+2\xi_i p^{\mathsf T}S_0 .
+\]
+Start the backward verification with terminal matrix
+$M_0=12 e_7e_7^{\mathsf T}$, where $e_7$ is the seventh unit vector.
+If later terms have lower bound
+$(S_0+q\xi_i)^{\mathsf T}M_0(S_0+q\xi_i)$, put
+\[
+ z=p+M_0q,\qquad
+ g=\operatorname{lower}(k_i/\delta_i)+q^{\mathsf T}z .
+\]
+The verifier checks $g>0$ and completes the square in $\xi_i$,
+replacing $M_0$ by a lower matrix for $M_0-zz^{\mathsf T}/g$.
+The symmetric midpoint minus $2^{-56}$ times the identity is valid
+by the verified absolute row sums of the rounding error. At the join
+only entry $(7,7)$ is carried backwards. The initial state is zero.
+The smallest integer floor of a pivot was $19138$ in these units.
+This proves \eqref{cu:positive} on the entire function space and
+completes the verification of Theorem~\ref{thm:cubic}.

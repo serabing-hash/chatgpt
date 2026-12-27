@@ -1,0 +1,161 @@
+\section{A finite spectral test for every competitive profile}\label{sec:cut}
+Use the reference of Theorem~\ref{thm:cubic} on $[R_c,R_3]$. Write
+$M=\min_{n\in\mathcal I}f_n$ and
+\[
+ T=\tfrac14\log R,\quad Y=c\int_0^1\sqrt\rho\,dx,\quad
+ d=\pi-Y,\quad p=d/T,\quad D_w=\pi-\pi/(2w).
+\]
+Here $d$ denotes a phase correction. We impose no support cut,
+stationarity condition or requirement to use the full contrast.
+
+\begin{theorem}[Uniform cutoff, computer-assisted]\label{thm:cut}
+If $M\ge v$, then $.86<p<.92$, $D_M/T<.847$ and
+\[
+ \inf_{\substack{n\ge151\\n\ {\rm odd}}} f_n>M,\qquad
+ F=\min_{\substack{3\le n\le149\\n\ {\rm odd}}} f_n .
+\]
+The unrestricted and five-layer maxima are unchanged on replacing
+$F$ by this finite minimum.
+\end{theorem}
+
+\subsection{Optical transfer}
+Measure optical distance $y=c\int_0^x\sqrt\rho$ from the midpoint.
+The free angle at relative frequency $t$ advances by $t\,dy$.
+A rise with logarithmic density increment $4a$ changes the tangent
+by a factor $\exp(\pm2a)$, and the angle by at most $a$, by
+differentiating the scaling. Thus
+\begin{equation}\label{eq:tailall}
+ |d|\le T,\qquad |n f_n Y-n\pi/2|\le T\quad(n\ {\rm odd}).
+\end{equation}
+The reference enclosures, checked by \texttt{optical/lower.py}, give
+\[
+ .0728<T<.0898,\quad v>.5099,\quad
+ D_v/T>g_0(T)=.84342-.034T>.840 .
+\]
+Use the trial $w=\pi/(2(\pi-Tg))$ at $g=g_0$ or $g=.847$. If $M\ge v$,
+rank 25 at $g_0$ implies $p\ge g_0-1/(25w)>.75$.
+
+Start with step densities. Complete their contrast by placing any
+missing jumps at $y=0$ and $Y$ to start at density 1 and end at $R$.
+They rescale boundary coordinates by positive factors and preserve the sign of
+the mixed terminal displacement and the ground terminal zero. The
+optical length is unchanged. The mixed coordinate
+$\rho^{1/4}U-i\rho^{-1/4}U'/(ct)$ rotates freely, and a rise sends it
+to $\cosh(a)Z+\sigma\sinh(a)\overline Z$ with $\sigma=1$. For the
+Dirichlet ground solution multiply the coordinate by $i$ to start on
+the real axis, giving $\sigma=-1$.
+
+Starting at one, expansion by the number of conjugations gives
+\[
+ e^{itY}\left(\int e^{-2itr}\,dP_e(r)+
+          \sigma\int e^{-2itr}\,dP_o(r)\right)
+\]
+at the far end. Here $t=1$ for the ground row and $t=nw$ for mixed
+rows. Each position is an alternating sum of ordered rise positions
+with last sign positive, in $[0,Y]$. The even law $P_e=\delta_0+U_e$
+has mass $\cosh T$ and the unsigned odd law $P_o=S P$ has mass
+$S=\sinh T$, with $P$ a probability. They are common to all rows.
+The determinant of the real-linear transfer is one for every frequency,
+so the squared Fourier moduli differ by one. Denote reflection by a
+tilde. Uniqueness of Fourier transforms gives
+$P_e*\widetilde P_e-P_o*\widetilde P_o=\delta_0$.
+For independent $X_1,X_2$ of law $P$ and continuous $f$,
+\[
+ 2\int f(r)\,dU_e(r)=S^2\mathbb E f(|X_1-X_2|)
+       -\iint f(|r-s|)\,dU_e(r)dU_e(s).
+\]
+For general profiles, monotone step approximation gives convergence
+of the physical transfers by the integral equations. The augmented
+endpoint factors are fixed in the normalized coordinates. The measures
+have bounded masses and supports in a compact interval, so subsequences
+converge weakly to measures satisfying the same identities.
+
+Put $A=Tp$ in the ground row and $A=Tt(p-g)$ in mixed rows. The ground
+imaginary part vanishes. In a passing mixed test the terminal angle
+is at or below $n\pi/2$, within $|A|+T<\pi$ by the optical bound.
+Indeed, a layer rotation increases with frequency and each jump acts
+by an increasing lift independent of frequency. Step approximation
+preserves the resulting weak inequality.
+Multiplying the real part by $\sin(n\pi/2)$ gives a nonnegative result.
+Thus
+\[
+ \sigma\int\sin(A+2tr)\,dP_e(r)+S\mathbb E\sin(A+2tX_1)\ge0 .
+\]
+Put $J=\sinh(T)/T$ here. By the convolution identity and the unit
+sine bound, $\mathbb E D_t(X_1,X_2)\ge0$ in each row, where
+\begin{align*}
+ D_t(y,z)={}&\sigma\sin(A)/T+(\cosh T-1)^2/(2T)\\
+ &+\tfrac J2[\sin(A+2ty)+\sin(A+2tz)]
+ +\tfrac{\sigma T J^2}2\sin(A+2t|y-z|).
+\end{align*}
+
+\subsection{Separation and error bounds}
+For the following six rectangles the supplied nonnegative vector
+functions $\lambda(x)$ have seven components. Each satisfies
+\begin{equation}\label{eq:cycle}
+ \operatorname{cyc}_{x,y,z}\lambda(x)\cdot D(y,z)<0
+ \qquad(0\le x,y,z\le Y),
+\end{equation}
+where the cyclic operator takes the average. Integration against three
+independent copies of $P$ contradicts the seven inequalities.
+\begin{center}\small
+\begin{tabular}{llllr}
+\toprule
+File & $10^5 T$ & $p$ & $g$ & $(T,p)$ subdivisions\\
+\midrule
+$17+i$, $0\le i\le3$ & $[7280+425i,7705+425i]$ & $[.75,.86]$ & $g_0$ & $(6,4)$\\
+21 & $[7280,8980]$ & $[.92,1]$ & $g_0$ & $(10,4)$\\
+22 & $[7280,8980]$ & $[.86,.92]$ & $.847$ & $(10,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first five rectangles imply $.86<p<.92$. The sixth excludes all
+six mixed tests at the higher trial. Thus $D_M/T<.847$.
+For every $n\ge151$ odd,
+\[
+ f_n-M\ge\frac{M(d-D_M)-T/n}{Y}
+ >\frac T Y\left(.5099\cdot.013-\frac1{151}\right)>0 .
+\]
+Any maximizer of the truncated minimum reaches at least the reference
+score since the reference itself does so. The same argument works on
+the class of at most five layers. This proves the implications of
+\eqref{eq:cycle} used in Theorem~\ref{thm:cut}.
+
+Each multiplier is linear between the eight stored nodes at
+$.15+i(1.2/7)$, $0\le i\le7$, and constant on the outer extensions.
+One more cell on the left and eleven on the right give a grid covering
+$[0,\pi+.0898]$. The arithmetic in \texttt{optical/mass.py} and
+\texttt{boxes.cpp} checks the entire extended cube.
+For interpolation in $p$ use
+$|\partial_p^2 D_t|\le t^2T^2(1.06+u)$ with $u=1$ for the ground
+row and $u=.16t$ otherwise, from $|\sin A|\le Tu$.
+For interpolation in $T$ use $|\partial_T^2D_t|\le900$.
+Indeed $t\le13$, $|t'|\le3.7$, $|t''|\le2.2$ and $z_0=A/T$ has
+bounds $2.08,1.04,.7$ through order two. Writing
+$\sin(A)/T=z_0\int_0^1\cos(Au)\,du$ bounds its second derivative
+by 10. The second derivative of $(\cosh T-1)^2/(2T)$ is below $.1$
+by its power series. The bounds on $J,J',J''$ in absolute value are
+$1.002,.031,.34$ by integrating $\cosh(Tu)$ from zero to one.
+For $|r|\le3.26$ the phases $A+2tr$ have derivative bounds 27 and 18.
+The product rule now gives the stated bound.
+
+On each spatial order chamber the sums of absolute gradient and Hessian
+entries of $D_t$ are bounded by $2.4t$ and $6t^2$, respectively, by
+differentiating the two separate sines and the difference sine.
+For one multiplier component bounded by $U_0$ with slope bounded by $U_1$,
+the product therefore uses $5U_1t+6U_0t^2$ for its Hessian sum.
+Multiply each bound by the corresponding squared mesh width divided
+by eight and sum. This interpolation estimate follows by taking a
+barycentric combination of corner values, since linear terms vanish
+and each coordinate variance is at most one quarter of the squared
+width. The same bound on mixed moments follows by Cauchy--Schwarz.
+Dyadic cubes meeting a diagonal are clipped to the ordering chamber.
+The pieces are products of intervals and ordered simplices with cube
+corners as vertices. No derivative through a kink is used. Subdivide
+until the strict sign holds at all corners with the error included.
+The maximum depth allowed is nine and at most five were used.
+Each stored smooth factor has error below $2\cdot10^{-12}$ by ball
+arithmetic. The multipliers are below 4 and the row magnitudes below
+4. The extra $10^{-9}$ exceeds
+$7(4\cdot8+4\cdot2)10^{-12}$. The fixed point scale is $10^{12}$,
+with signed 128-bit products and sums. This completes the check.

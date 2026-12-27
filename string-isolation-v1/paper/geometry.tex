@@ -1,0 +1,165 @@
+\section{How many pieces can an optimizer have?}\label{sec:geom}
+We now allow all monotone profiles, including ones with singular
+continuous variation. Let $w$ be either the maximum of $F$ or the maximum
+of $M$ on the interval of Theorem~\ref{thm:cut}, at a fixed contrast.
+We orient this section's physical coordinate $x$ \emph{from the fixed
+end to the midpoint}, so that $\rho$ is nonincreasing. Write
+$\rho(x)=1+(R-1)\mu([x,1])$ almost everywhere for a probability $\mu$.
+An unused portion of the range can initially be encoded by endpoint atoms.
+
+\subsection{Contact equations and a uniform interior bound}
+Theorem~\ref{thm:cut} shows that a maximizer is a maximizer of a
+finite minimum, also in the all-odd problem. Existence follows from
+compactness in $L^1$ and continuity of each of the finitely many
+frequencies. Normalize each mode by $\int_0^1\rho U^2=1$. Write
+$u$ for the half-Dirichlet ground mode, $v_n$ for the active mixed
+modes, $b_n=cnw$ for their frequencies. There is a probability vector
+$q$ on the active modes for which
+\[
+ g=u^2-\sum_n q_n v_n^2,\qquad
+ G(x)=\int_0^x g(s)\,ds,\qquad
+ M_0=\max G,\qquad \operatorname{supp}\mu\subset C=\{G=M_0\}.
+\]
+Indeed, on the chord towards a probability $\nu$ the derivative of
+each active log score is $(R-1)/2$ times the integral of its own
+primitive against $\nu-\mu$. The attainable derivative vectors form
+a convex set disjoint from the strictly positive orthant. Separation
+and normalization give $q$ and $\int G\,d\nu\le\int G\,d\mu$ for
+every $\nu$.
+
+All frequencies in this argument are below 256, since
+$c\le\pi$ and $.5099<w<.5125$ by the cutoff estimates.
+The energy bound gives $|U|\le2$, $|U'|\le512$.
+At the midpoint $u(1)=0$ and $v_n(1)^2\ge 2/R^2$ by the Neumann
+condition and $E\ge 2/R$. Thus on $[1-2^{-12},1]$ one has $g<-1/2$.
+Mode normalization gives
+$G(1)=-(R-1)\int G\,d\mu=-(R-1)M_0$ and hence
+$R M_0\ge2^{-13}$. Since $G(0)=0$ and $|g|\le8$, all contacts
+are in $[2^{-17},1-2^{-12}]$. In particular both endpoint atoms
+vanish and every optimizer uses full contrast.
+
+Put
+\[
+ K=\sum_n q_n b_n^2 v_n^2-c^2u^2,\qquad
+ N=\sum_n q_n(v_n')^2-(u')^2,\qquad H_0=\rho K-N .
+\]
+The mode equations give $G'''=2H_0$, $N'=-\rho K'$ almost everywhere
+and $dG'''=2K\,d\rho+4\rho K'\,dx$ as measures.
+On $C$, $G'=0$, and successive differentiation on level sets of
+absolutely continuous functions gives $G'''=0$ almost everywhere on $C$.
+Globally $|K|\le2^{20}$, $|K'|\le2^{28}$, $|N|\le2^{19}$.
+At each contact,
+\[
+ K\ge c^2((3w)^2-1)u^2>2^{-34}.
+\]
+Here $c>2$, and concavity of $u$, whose maximum is at least
+$1/\sqrt{2}$, gives $u\ge2^{-17}/\sqrt{2}$ there.
+
+\subsection{A constructive bound}
+\begin{theorem}\label{thm:finite}
+Put $D=150$ for the full problem and $D=14$ for the six tests, twice
+the number of available frequencies including the ground frequency.
+Set $B=2^{100D+1000}$ and $Q=B^8$. Inside the closed convex hull
+of the density changes, $C$ has at most $2Q^D$ connected components.
+The density has at most $4Q^D+1$ constant or real analytic pieces up
+to null sets, with possible jumps at piece boundaries. There is no
+singular continuous component.
+\end{theorem}
+The count is deliberately loose. A finite description here allows a
+nonconstant analytic arc to occupy an entire interval.
+\begin{proof}
+By a gap hull we mean a closed interval from the left endpoint of one gap to the right endpoint of the same or another gap, where a gap is a component of the complement of $C$ in the hull of the changes. Work on any gap hull $I=[a,b]$ of length $\ell\le1/Q$. Throughout $I$, $K>2^{-35}$ by the bound on $K'$. Put $P=N/K$ temporarily and $S=\sup_I|K'|$. We have $|P|\le 2^{54}$ and $P'=-(\rho+P)K'/K$. Consequently $\operatorname{osc}_I P\le 2^{91}\ell S$.
+
+On a gap $(l,r)$, $\rho$ is constant and
+\[
+ \int_l^r (x-l)(r-x)H_0(x)\,dx=0 .
+\]
+This follows by integrating $G'''/2$ twice by parts and using $G(l)=G(r)$ and $G'(l)=G'(r)=0$. Since $H_0=K(\rho-P)$, the density there lies in the range of $P$ on the closed gap. On contacts, $\rho=P$ almost everywhere by the contact equations. Therefore
+\[
+ \operatorname*{ess\,osc}_I\rho\le 2^{91}\ell S,\quad
+ |\rho-P|\le 2^{91}\ell S\ \text{a.e.} \tag{G2}
+\]
+If $S=0$ then $\rho$ is constant there and $K'$ vanishes identically. For a constant density $r$, the expression $K'$ is a sum of trigonometric functions at the frequencies $2c\sqrt r$ and $2b_n\sqrt r$. The ground contribution has nonzero amplitude and its frequency is distinct from every other one. Such a sum cannot vanish on an interval. Thus $S>0$.
+
+In the local estimates $F$ will denote a rescaled contact primitive. Set $z=(x-a)/\ell$, $p(z)=K'(x)/S$, $F(z)=(G(x)-M_0)/(2\ell^4 S)$. Then
+\[
+ \|p\|_\infty=1,\quad F\le0,\quad
+ \|F'''\|_\infty\le 2^{111}<B,\quad
+ dF'''=\frac{K}{\ell S}\,d\rho+2\rho p\,dz\le 2\rho p\,dz. \tag{G3}
+\]
+The $d\rho$ on the right is pulled back to the $z$ coordinate. On an open gap the last inequality is an equality.
+
+\paragraph{Frozen jet estimates.}
+
+At $a$ start the entire mode system with its actual Cauchy data but a constant essential density value from $I$. Write $k_I$ for the resulting expression for $K'$ and $f(z)=k_I(a+\ell z)/S$. Uniformly on $[0,1]$ we claim
+\[
+ \|f-p\|_\infty\le B^{-12},\qquad
+ \|f^{(D)}\|_\infty\le B^{-12},\qquad
+ \max_{0\le j<D}\|f^{(j)}\|_\infty/j!\le B . \tag{G4}
+\]
+
+Here are estimates with slack for (G4). The matrix of each first-order mode system has maximum row-sum norm at most $2^{17}$. Its change when freezing is at most $2^{16}\cdot2^{91}\ell S$. Integrating over length $\ell$ using $e^{2^{17}\ell}<2$ and data norm at most 512 bounds each error in mode value and slope by $2^{119}\ell^2S$. For the quadratic expressions in $K'$ this gives an error bounded by $2^{153}\ell^2S$. In particular $\|f\|_\infty\le2$.
+
+The scaled frozen sum obeys the differential equation
+\[
+ \prod_{\omega}(\partial_z^2+\ell^2\omega^2) f=0
+\]
+with $D/2$ frequencies each below $2^{10}$. Pad by frequencies with zero coefficient if necessary. The sum of absolute values of coefficients below the leading term is at most $2^{11D}\ell^2<1$. For $A=\max_{j<D}|f^{(j)}(0)|/j!$, the first-order companion system has row norm at most one, giving
+\[
+ \sup_{j<D}\|f^{(j)}\|_\infty\le3(D-1)!A,\qquad
+ \|f^{(D)}\|_\infty\le3(D-1)!2^{11D}\ell^2 A .
+\]
+The degree $D-1$ Taylor polynomial at zero has supremum at most $2+3\cdot2^{11D}\ell^2 A$. By Lagrange interpolation at the $D$ equally spaced nodes including both endpoints, each coefficient in absolute value is at most $D(2D)^D$ times the polynomial supremum. Indeed each numerator polynomial has coefficient sum at most $2^{D-1}$ and each denominator is at least $(D-1)^{1-D}$ in absolute value. Therefore $A\le4D(2D)^D$ since $3D(2D)^D 2^{11D}\ell^2<1/2$. This proves (G4) for the stated $D,B$.
+
+A second estimate concerns a subhull $\widehat I\subset I$. Use the new freezing constructed from its own left endpoint. For $j<D$, throughout $\widehat I$ we have
+\[
+ \frac{\ell^j}{S j!}|k_I^{(j)}(x)-k_{\widehat I}^{(j)}(x)|\le B\ell\le B^{-7}. \tag{G5}
+\]
+Here both derivatives are physical. To check this, both mode systems differ from the actual data by at most $2^{119}\ell^2 S$ on $\widehat I$, and both frozen densities are essential values from $I$ up to closure. Their matrices differ by at most $2^{107}\ell S$. The difference of their $i$th powers has norm at most $i2^{17(i-1)+107}\ell S$ for $i\ge1$, by telescoping. Thus frozen mode jets through order $i<D$ are bounded by $2^{17i+10}$ and differ by at most $2^{17i+130}\ell S$. Apply the product rule to $2b^2 UU'$ viewing $U,U'$ as the two components of the state, each differentiated by powers of its matrix. Summing the probability and ground terms gives an error below $2^{18j+168}\ell S$. This implies (G5) with the stated constants. No derivative of a discontinuous density has been taken.
+
+\paragraph{Descent and count.}
+
+Say that a hull has degree at most $m$ in this argument if
+\[
+ \|f^{(j)}\|_\infty/j!\le B^{-2}\qquad (m<j<D).
+\]
+Every short hull has degree at most $D-1$. At degree zero, (G4) and the first derivative bound show that $p$ is strictly of one sign throughout. A positive sign excludes a whole gap since, on any clamped gap $(l,r)$ in scaled coordinates,
+\[
+ \int_l^r (z-l)^2(r-z)^2\,dF'''=24\int_l^r F\,dz<0 . \tag{G6}
+\]
+A negative sign makes $F''$ strictly concave by (G3). Three contacts would give at least five zeros of $F'$ by applying Rolle's theorem between successive contacts and using the three contact zeros themselves. Hence $F''$ would have at least four zeros, impossible for a strictly concave function. Thus a degree-zero hull has at most one gap.
+
+Now assume $1\le m<D$. Let $\widehat I$ be a gap hull of relative length $\epsilon\le1/Q$ inside a degree-at-most-$m$ hull $I$. Let $\theta$ be the left endpoint of $\widehat I$ in the parent's scaled coordinates. Since $F'$ vanishes at both ends of $\widehat I$, (G3) gives $|F''(\theta)|\le B\epsilon$. We claim
+\[
+ \max_{0\le j<m}|f^{(j)}(\theta)|/j!\ge B^{-2}. \tag{G7}
+\]
+Otherwise Taylor expansion at $\theta$, the definition of degree and (G4) give
+\[
+ |p(z)-A_m(z-\theta)^m|\le \eta=B^{-1},\qquad |A_m|\ge1-\eta .
+\]
+The latter estimate follows from $\|p\|_\infty=1$. Choose the farther endpoint of $I$, at distance $L\ge1/2$ in scaled coordinates, and let $t$ increase from $\theta$ towards it. The fourth derivative as a measure transforms without a sign under reflection. Thus in either orientation (G3) still bounds it above by $2\rho p\,dt$, with the fields evaluated at the corresponding point. There are two possibilities.
+
+If the monomial is negative on this side, use $\phi=t(L-t)^2$. Double zeros at the endpoints and two integrations by parts followed by the remaining polynomial integrals give
+\[
+ -B\epsilon\le L^2 F''(\theta)=\int_0^L \phi\,dF'''
+ \le -2(1-\eta)\int_0^L\phi\,t^m\,dt+4\eta .
+\]
+The integral is at least $2^{-2D-15}$ by restricting to $[L/2,3L/4]$. This contradicts $\epsilon\le B^{-8}$ and $\eta=B^{-1}$.
+If the monomial is positive, $p>0$ on $[L/4,L]$. The outer endpoint belongs to the closure of an adjacent whole gap by construction. This gap lies on this side since $\theta$ is a contact. By (G6) its other endpoint $t_0$ must lie below $L/4$. Use $\phi=(t-t_0)^2(L-t)^2$ on the gap. There, (G3) is an equality and
+\[
+ \int_{t_0}^L\phi\,dF'''\ge 2(1-\eta)\int_{t_0}^L\phi\,t^m\,dt-4\eta>0 .
+\]
+Again the middle quarter gives the lower bound $2^{-2D-15}$ for the integral. This contradicts (G6).
+
+These identities are also valid for BV third derivatives. In the cubic test the function $\phi$ vanishes at both endpoints, and in the quartic test both $\phi,\phi'$ vanish at both endpoints. Endpoint atoms of the measure do not enter. This proves (G7).
+
+Write $\widehat S$ for the subhull value of $S$. From (G5), the order $j<m$ in (G7) gives a corresponding child jet in parent units of magnitude at least $B^{-2}/2$. By (G4) in child units this yields
+\[
+ (S/\widehat S)\epsilon^j\le 2B^3 .
+\]
+For each $m\le i<D$, every child jet of order $i$ in child units is therefore at most $2B^3\epsilon^{i-j}(B+B^{-7})\le4B^4/Q<B^{-2}$. The degree drops by at least one.
+
+Subdivide any short degree-at-most-$m$ hull into $Q$ cells. At most $Q-1$ gaps cross a subdivision point in their interior. The hull of any finite selection of whole gaps in a single cell has degree at most $m-1$ by the preceding argument. Starting with one gap for degree zero, induction gives at most $2Q^m-1$ gaps on the hull. The proof applies to arbitrary finite selections and so excludes an infinite family of gaps. A first subdivision of the full unit interval into $Q$ cells now gives at most $2Q^D-1$ gaps. Both endpoints of the closed hull of the changes are contacts. The claimed component bound follows, including the single-point case.
+
+On any positive-length contact interval $\rho=N/K$ almost everywhere and $(\rho K^2)'=0$ for that representative. The joint mode system after substitution is analytic with $K$ bounded away from zero. Such a contact interval cannot be entirely constant, since that would force $K'=0$ on a constant piece, contradicting the distinct-frequency argument. Its nonincreasing analytic representative is therefore strictly decreasing in the order sense, although its derivative can vanish at isolated points. Each gap has constant density, as do the two outer pieces. Singular continuous variation is impossible. If $h$ counts components and $a$ of them are nondegenerate intervals, then there are at most $h+1$ constant pieces, $a$ analytic pieces, and at most $h+a$ distinct possible jump locations. An isolated contact need not carry a jump. The estimate is an upper bound with redundant representations allowed.
+\end{proof}

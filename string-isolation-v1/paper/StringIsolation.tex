@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\usepackage[margin=26mm,headheight=17pt]{geometry}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{teal}{HTML}{00685F}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,
+pdfauthor={Jongmin Choi},pdftitle={Cubic isolation and spectral coincidences for symmetric vibrating strings}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Jongmin Choi}
+\fancyhead[R]{\small\color{teal}Cubic isolation and spectral coincidences}
+\fancyfoot[L]{\footnotesize\color{ink}Preprint v1.0.0 \quad 28 December 2026}
+\fancyfoot[R]{\thepage}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}\raggedbottom
+\lefthyphenmin=3\righthyphenmin=3
+\hyphenpenalty=5000\clubpenalty=8000\widowpenalty=8000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\artifacts}{\url{https://github.com/serabing-hash/chatgpt/tree/main/string-isolation-v1}}
+\title{\bfseries\color{ink} Cubic isolation and spectral coincidences\\for symmetric vibrating strings}
+\author{Jongmin Choi\\
+\small Independent Researcher, Seoul, Korea\\
+\small\texttt{24ping@naver.com}\\
+\small ORCID iD: \href{https://orcid.org/0009-0008-7448-514X}{0009-0008-7448-514X}}
+\date{\small 28 December 2026 \quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two kinds of isolation arise in a symmetric string with density increasing
+from the midpoint to the ends. For a fixed normalized physical shape,
+equality of two distinct normalized frequencies occurs at uniformly
+finitely many contrasts on compact intervals for a class of shapes with
+prescribed endpoint plateaus. A sublevel estimate quantifies how much a
+shape must move to sustain equality. The proof continues labeled roots
+into an auxiliary indefinite equation. At fixed contrast, we prove a
+uniform local cubic lower bound for the loss in a maximin spectral
+score around a five-layer reference and show that the exponent is
+sharp when one interface loses curvature. For the same contrast
+interval, a second certificate reduces every competitive profile to the
+odd indices from 3 through 149. We also bound the number of constant
+pieces and analytic arcs of an optimizer. The cubic and spectral cutoff
+results are computer-assisted. Global comparison against all distant
+profiles before the flattening event remains open.
+\end{abstract}
+
+\noindent\textbf{Reproducibility}\par
+{\small\artifacts\par}
+\medskip
+\noindent\textbf{Keywords}\quad vibrating string, spectral optimization,
+monotone density, eigenfrequency ratio, interval arithmetic.
+
+\section{The two isolation questions}\label{sec:setup}
+A coincidence of two modes can be isolated along a family of densities
+even when the same two modes agree throughout a different family.
+A second issue arises when a locally maximizing density loses quadratic
+curvature. How much must the score fall when the shape itself is
+perturbed at that contrast? The first question concerns a prescribed
+path in parameter space. The second concerns all nearby competitors.
+
+Consider the Dirichlet problem $-U''=t^2\rho U$ on a string of length
+two with reflection symmetry about its midpoint. Identify profiles equal
+almost everywhere. On the unit half, measured from the midpoint, take
+$1\le\rho\le R$ nondecreasing for $R>1$. Write $t_1<t_2<\cdots$ for
+the positive frequencies. Reflection and oscillation give the mixed
+Neumann--Dirichlet problem on the half for odd labels and the
+Dirichlet--Dirichlet problem for even labels \cite{zettl}. Define
+\[
+ f_n=\frac{t_n}{n t_2},\qquad
+ F(\rho)=\inf_{\substack{n\ge3\\ n\ {\rm odd}}} f_n,\qquad
+ V(R)=\max_\rho F(\rho),\qquad B_5(R)=\max_{\rho\in\mathcal S_5} F(\rho)
+\]
+where $\mathcal S_5$ permits at most five constant layers per half.
+The number of jumps of a general competitor is unrestricted.
+
+\paragraph{Choice of denominator.}
+Comparisons for vibrating strings include the work of Kiss \cite{kiss}
+and Hedhly \cite{hedhly}. A bound $t_n/t_m\le n/m$ for arbitrary
+$m<n$ in this class would rule out scores above $1/2$.
+The following calculation explains why we cannot use such a bound.
+In distance $x$ from the midpoint set
+\[
+ h_0=(1-\cos(\pi x))/2+(1-\cos(2\pi x))/16,\qquad \rho=1+D h_0 .
+\]
+This shape increases since
+$h_0'=(\pi/2)\sin(\pi x)(1+\cos(\pi x)/2)$.
+For a simple mode normalized by $\int_0^1\rho U^2=1$, differentiating
+the equation and integrating by parts gives
+$(\log t)'=-\tfrac12\int_0^1\dot\rho U^2$.
+At $D=0$, for each fixed odd $n\ge3$ this gives
+\[
+ \left.\partial_D\log(2 f_n)\right|_{0}=
+ -\tfrac12\int_0^1 h_0(x)\big(\cos(2\pi x)+\cos(n\pi x)\big)\,dx
+ =1/64 .
+\]
+This calculation is for a fixed index. It does not interchange a
+derivative and an infinite infimum.
+
+\paragraph{Energy and compactness.}
+For a mode of frequency $b$ put $E=(U'/b)^2+\rho U^2$.
+The increments satisfy $dE=U^2\,d\rho$ and
+$d(E/\rho)=(U'/b)^2\,d(1/\rho)$. Both identities hold across jumps as
+the value and slope are continuous. Thus the energy ratio between any
+two points is bounded by the density contrast. Integration by parts
+gives $\int_0^1 E=2$ for the stated normalization. This supplies
+uniform bounds on mode amplitudes for contrasts in compact positive
+intervals, including decreasing densities. Bounded monotone densities
+are compact in $L^1$ at fixed contrast. Fixed frequencies are continuous
+there by the mode equations and simplicity. The score is upper
+semicontinuous as an infimum. Both maxima therefore exist.
+
+\input{motion}
+\input{cubic}
+\input{optical}
+\input{geometry}
+\input{endmatter}
+\end{document}

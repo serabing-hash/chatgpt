@@ -1,0 +1,77 @@
+Checking build.py
+branch 0 segments 40
+branch 1 segments 96
+branch 2 segments 64
+Checking verify.py 3
+
+Event 1 ranks [5, 7, 9, 11, 23, 25]
+center error [2.25533e-49 +/- 2.69e-55] derivative norm [2.75515e-18 +/- 8.34e-25]
+R = [1.13131756456072700 +/- 3.86e-19]
+score = [0.504169544095371295 +/- 4.60e-19]
+six-rank event derivative = [-0.115799675293 +/- 5.35e-13]
+reduced branch missing-score derivative = [0.35453093 +/- 4.12e-9]
+positive support 5 pivot columns (0, 1, 2, 3)
+minus Hessian leading minor [0.7626710326643621 +/- 4.62e-17]
+minus Hessian leading minor [0.4557678013456859 +/- 4.91e-17]
+minus Hessian leading minor [0.000646876402491 +/- 4.41e-16]
+
+Event 2 ranks [5, 7, 11, 13, 23, 25]
+center error [2.45710e-49 +/- 4.67e-55] derivative norm [2.16016e-18 +/- 4.74e-24]
+R = [1.26612167393576579 +/- 3.93e-18]
+score = [0.508026335417444672 +/- 1.81e-19]
+six-rank event derivative = [0.0492384672781 +/- 3.78e-14]
+reduced branch missing-score derivative = [-0.2703214 +/- 5.19e-8]
+positive support 5 pivot columns (0, 1, 2, 3)
+minus Hessian leading minor [0.438486404044377 +/- 7.07e-16]
+minus Hessian leading minor [0.19273112726166 +/- 5.46e-15]
+minus Hessian leading minor [0.00042213938238 +/- 5.63e-15]
+
+Event 3 ranks [5, 7, 11, 13, 23, 25]
+center error [4.22382e-49 +/- 2.53e-56] derivative norm [4.39639e-17 +/- 2.36e-23]
+R = [1.43112121752517450 +/- 3.32e-18]
+score = [0.512280650612177258 +/- 1.92e-19]
+six-rank event derivative = [0.674715 +/- 8.38e-7]
+positive support 6 pivot columns (0, 1, 2, 3, 4)
+minus Hessian leading minor [0.1750634331712343 +/- 8.57e-17]
+minus Hessian leading minor [0.0001783226462647 +/- 6.75e-17]
+K [86.5786257426788503 +/- 4.24e-17]
+K_x [142.170633487787617 +/- 1.72e-16]
+rho left [1.31367885350759610 +/- 3.89e-19]
+rho arc [1.21498811054009780 +/- 4.10e-18]
+rho right [1.20390256484635887 +/- 1.26e-18]
+rho_x [-3.99026036446928655 +/- 2.71e-18]
+width derivative [0.0622264 +/- 5.10e-8]
+cubic log gain coefficient [3.45329e-7 +/- 8.98e-13]
+PASS: local algebra and derivatives. Also run contacts.py. No global claim.
+PASS 197 interval joins and 5 event matches
+PASS regime 1 tubes 40 rank tests 840 space cells 1753 maximum depth 6
+upper bounds on contraction, residual and derivative error [4.424684987e-8 +/- 4.24e-18] [7.333860330e-22 +/- 9.45e-33] [2.624780357e-9 +/- 1.30e-19]
+score derivative lower/upper, loss derivative lower/upper [0.03007430510 +/- 2.89e-12] [0.03355583213 +/- 3.92e-12] [-0.008823764695 +/- 2.56e-13] [-0.006011802138 +/- 2.54e-13]
+PASS regime 2 tubes 96 rank tests 2167 space cells 4400 maximum depth 7
+upper bounds on contraction, residual and derivative error [4.783137412e-8 +/- 3.31e-18] [1.596919256e-20 +/- 4.78e-30] [5.574930809e-9 +/- 7.63e-20]
+score derivative lower/upper, loss derivative lower/upper [0.02724351485 +/- 2.06e-12] [0.03007895003 +/- 2.76e-12] [-0.008704909756 +/- 2.41e-13] [-0.005310395713 +/- 4.57e-13]
+PASS regime 3 tubes 64 rank tests 1344 space cells 3388 maximum depth 10
+upper bounds on contraction, residual and derivative error [6.780743453e-8 +/- 3.93e-18] [6.270391793e-21 +/- 2.35e-31] [2.824976245e-9 +/- 2.49e-19]
+score derivative lower/upper, loss derivative lower/upper [0.02442397298 +/- 2.33e-12] [0.02724709104 +/- 2.66e-12] [-0.006958430106 +/- 3.92e-13] [-0.005208836707 +/- 4.86e-13]
+PASS continuous five-level reference and full contact test, including all rank transitions
+Global comparison to other profiles requires a separate argument.
+Checking reverse_check.py <temporary>/tubes/seeds.txt
+center displacement [2.029759123e-49 +/- 2.32e-59]
+contraction on 1e-23 [3.314253799e-15 +/- 3.96e-25]
+image of 17-dimensional original root box contained
+contraction on 1e-41 [3.313162615e-33 +/- 2.34e-43]
+R3 [1.4311212175251744966839181111379385387187 +/- 2.86e-41]
+v [0.5122806506121772578084673053139709538067 +/- 4.19e-41]
+x* from fixed end [0.7270842333907070963919852208981931077755 +/- 4.31e-41]
+Gxx speed [0.107384170916128688182344947 +/- 4.72e-28]
+opening slope [0.062226393908507143677806690 +/- 6.15e-28]
+PASS reversed shooting, root identity and transverse opening data only.
+Checking rank.py
+PASS site columns 1,2,3,4 and level 1, interleaved, determinant [-0.00011063 +/- 4.09e-9]
+Checking scalars.py
+PASS rational absorption and conversion constants
+Checking extcost.py
+PASS 72 exterior certificates
+Checking nonlinear.py
+PASS 72 records. Minimum pivot floor 19138
+PASS all cubic isolation certificates. No global comparison is asserted.

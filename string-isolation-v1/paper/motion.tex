@@ -1,0 +1,69 @@
+\section{Uniform finiteness of spectral coincidences}\label{sec:motion}
+Fix $0<a_0<b_0<1$ and let $I$ be any compact subinterval of $(0,\infty)$. Measure distance $x$ from the midpoint and set $\rho=1+(R-1)m(x)$. Write $\mathcal P$ for the nondecreasing measurable shapes between zero and one equal to zero on $[0,a_0]$ and one on $[b_0,1]$, modulo equality almost everywhere. Holding $m$ fixed means fixing all the normalized heights as well as the physical positions of their changes. There is no bound on the number of jumps.
+
+\begin{theorem}[Fixed physical shapes]\label{thm:frozen}
+Fix any two positive integers $n<k$. Put
+\[
+ g(m,R)=t_n(m,R)/n-t_k(m,R)/k.
+\]
+Over $\mathcal P$ the number of zeros in $I$ of each fixed-shape function $g(m,\cdot)$ is uniformly bounded. There exist $N\ge1$ and $C<\infty$, independent of the shape, such that
+\[
+ \big|\{R\in I:|g(m,R)|\le u\}\big|\le C u^{1/N},\qquad 0<u\le1 .
+\]
+The constants are existential and can depend on the pair. They can be made common to any finite list.
+\end{theorem}
+
+\subsection{Continuation of labeled roots}
+
+For this proof alone vary a real parameter $\lambda=1-R$ and allow $\rho=1-\lambda m$ to change sign in an auxiliary equation. All physical claims concern $R\in I$. Write $a=\sup\{x:m=0\text{ a.e. on }[0,x]\}$. Then $a_0\le a\le b_0$ and $m>0$ almost everywhere to its right.
+
+Solve $-U''=t^2\rho U$ starting $(U,U'/t)$ at $(1,0)$ for odd labels and $(0,1)$ for even labels. For $t>0$ the lifted phase $\theta=\arg(U-iU'/t)$ starts at $\theta_0=0$ or $-\pi/2$, respectively, and obeys
+\[
+ \theta'=t(1-\lambda m\cos^2\theta).
+\]
+At the target $\theta(1)=\theta_0+j\pi/2$ for the chosen parity, differentiation with respect to $t$ and the Wronskian give
+\[
+ \partial_t\theta(1)=
+ \frac{2\int_0^1 \rho U^2}{U(1)^2+(U'(1)/t)^2}>0,\qquad
+ \int_0^1\rho U^2=t^{-2}\int_0^1(U')^2>0 .
+\]
+This sign holds through the entire continuation. If $\lambda\ge0$ then $\theta(1)\le \theta_0+t$, while $\theta(a)=\theta_0+ta$. The phase cannot cross a half-odd multiple of $\pi$ downwards because its spatial derivative is strictly positive in a neighborhood of that level. Thus the root lies between $j\pi/2$ and $j\pi/(2a)$. Existence follows by continuity and uniqueness follows since every crossing in $t$ is strictly upward. For $\lambda<0$ the positive-density problem supplies the usual unique root, also seen by $\theta'\ge t$. The midpoint term in the Wronskian identity vanishes in either parity, including the case of an initial slope depending on $t$.
+
+The mode transfer is analytic in the parameters by iterating its first-order integral equation, with bounds of the form $B^j/j!$ on compact complex parameter boxes. The lifted angle is locally real analytic at each root. Simplicity gives a real analytic continuation of the labeled positive root over the whole real $\lambda$ axis. An identity on a set of positive measure in $I$ would therefore continue to large positive $\lambda$.
+
+\subsection{Strict ordering for large positive continuation parameters}
+
+Take $t_{\max}=k\pi/(2a)$, choose $0<e<1-a$ with $t_{\max}e<\pi/4$, and take $m_0=\operatorname{ess\,inf}_{[a+e,1]}m>0$. From the fixed end use $y=1-x$ and the backward defect
+\[
+ \delta'=t[1-\lambda m(1-y)\sin^2\delta],\qquad \delta(0)=0.
+\]
+For $\lambda m_0>2$ the solution stays in $[0,\arcsin((\lambda m_0)^{-1/2})]$ up through $y=1-a-e$, by the constant upper barrier. On the remaining distance $e$ its growth is at most $te$. Thus $0<\delta<\pi/2$ on $0<y\le1-a$ for $0<t\le t_{\max}$. Put $\psi=\delta/t$. At fixed $\lambda$ differentiation yields
+\[
+ (\partial_t\psi)'=-\lambda m(1-y)\sin(2\delta)(\psi+t\partial_t\psi).
+\]
+The initial value is zero, and the inhomogeneous term is strictly negative almost everywhere. Hence $\partial_t\psi(1-a)<0$.
+
+At the root $t_j$, the backward phase equals $\theta_0+j\pi/2-\theta(1-y)$ by uniqueness, for $j=n,k$. Matching at $a$ gives $a t_j+\delta(1-a;t_j)=j\pi/2$. As both defects lie in $(0,\pi/2)$, we have $t_n<t_k$ even for opposite parities, and
+\[
+ \frac{t_j}{j}=\frac{\pi/2}{a+\psi(1-a;t_j)} .
+\]
+Consequently $t_n/n<t_k/k$. This contradicts the continued identity. 
+
+\subsection{Uniform finite order and motion}
+
+The space $\mathcal P$ is compact in $L^1$ by monotonicity and boundedness. The mode integral equation gives locally uniform convergence on compact complex parameter sets under $L^1$ convergence, also for all finite parameter derivatives. Simplicity and the implicit equation therefore give continuity of $\partial_R^j g$ on $\mathcal P\times I$ for each $j$. On the same compact domain $g$ is uniformly Lipschitz in the shape in $L^1$. Indeed at fixed $R$, interpolate the shapes linearly and differentiate each log frequency, obtaining $-(R-1)\int (m_2-m_1)U^2/2$ with $\int\rho U^2=1$. The finitely many normalized modes in question are uniformly bounded by the monotone energy estimate, and the frequencies are bounded.
+
+At every pair $(m,R)$ some derivative of order $j\ge0$ is nonzero by the strict ordering just proved. A finite cover by product neighborhoods gives a common lower bound $c>0$ for the designated absolute derivatives on each such neighborhood and a finite largest order, which we increase to $N\ge1$ if necessary. Choose the contrast factors to be intervals. Each applicable interval has at most $j$ distinct zeros by Rolle's theorem. On a factor with $j>0$, if the sublevel set has length $L>0$, choose $j+1$ of its points at mutual distances at least $L/(3j)$ by successive removal of intervals of radius $L/(3j)$. The divided difference mean-value formula gives
+\[
+ c/j!\le (j+1)u(3j/L)^j .
+\]
+The factors with $j=0$ have no such points for $u<c$. Summing and increasing the constant proves Theorem~\ref{thm:frozen}.
+
+\begin{corollary}For any assignment of shapes $m_R\in\mathcal P$ on a set $S\subset I$ with $g(m_R,R)=0$, this implies for every fixed $p\in\mathcal P$
+\[
+ |\{R\in S:\|m_R-p\|_1\le r\}|^*\le C_1r^{1/N}
+\]
+with outer measure on the left. In particular a countable collection of normalized shapes cannot suffice on a set of positive measure. Covering the shapes by balls even gives positive Hausdorff $1/N$-measure of their image for $|S|>0$. On any interval of width $h$ on which the pair is sustained almost everywhere the diameter in $L^1$ is at least $c_1 h^N$. \end{corollary}
+
+At a limiting tie $b$ with limit shape $p$, the zero of $g(p,\cdot)$ has finite order $1\le j\le N$, so locally $\|m_R-p\|_1\ge c_p |R-b|^j$ by the same Lipschitz estimate.
+
