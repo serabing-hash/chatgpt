@@ -1,0 +1,806 @@
+PASS manifest 61
+five
+identities.py
+PASS norm derivative
+PASS kernel derivative
+PASS common integrating factor
+PASS clock displacement
+PASS projected Riccati equation
+PASS log Y equation
+PASS area primitive
+PASS linear test primitive
+PASS lambda derivative
+PASS anchor normalization
+PASS common height identity
+PASS monotone normalized trace
+PASS exact unused fraction at a simultaneous descent
+PASS two shared squares with disjoint blocks
+five
+support_masks.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS last ground rise upper bound [0.983353932646816308612705 +/- 3.68e-25]
+PASS no further optical rise through s=.44, y upper bound [0.441959422715805518428561 +/- 5.13e-25]
+PASS coarse and refined optical mass thresholds
+PASS physical support in both orientations, X upper bound [0.9711027226924914598744675 +/- 7.55e-26]
+PASS physical distance in millionths if H<=55e-6 [59.677133649432635078133161733336892526932878469 +/- 4.75e-46]
+PASS reset point and two branch bounds [0.89754132881441089569440 +/- 6.72e-24] [0.80953356466633151641406833225424752565317854174 +/- 3.75e-48] [0.51361131575683706674404135276751255493288441177 +/- 4.03e-48]
+PASS uniform distance through H=74e-6, valid independently of the number of sign changes
+five
+classification.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS 256 presence patterns, 14 with exactly five changes, 1 negative-first and 13 positive-first
+assignments [((1, 2, 3, 1, 2, 0), 3), ((1, 2, 4, 1, 2, 0), 1), ((1, 2, 4, 1, 3, 0), 3), ((1, 3, 4, 1, 3, 0), 1), ((1, 3, 4, 2, 3, 0), 3), ((2, 3, 0, 1, 2, 3), 1), ((2, 3, 4, 2, 3, 0), 2)]
+PASS 275 small-grid layouts and pair assignments
+PASS all 16 certificate layouts and the exact closed-box cover
+records by placement [((1, 2, 3, 1, 2, 0), 4), ((1, 2, 4, 1, 2, 0), 1), ((1, 2, 4, 1, 3, 0), 1), ((1, 3, 4, 1, 3, 0), 1), ((1, 3, 4, 2, 3, 0), 1), ((2, 3, 0, 1, 2, 3), 4), ((2, 3, 4, 2, 3, 0), 4)]
+all_edges
+classification.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS 256 patterns, exactly three with at least six changes
+PASS all four mixed pairs, all three overlaps, both exterior blocks and exact coverage of the closed cube
+.
+controls.py
+PASS nested source, event seed, local text and common flow and linear bounds
+PASS five rejected missing subdivision
+PASS five rejected duplicate replacing subdivision
+PASS five rejected missing negative-first order
+PASS five rejected lost last shared group
+PASS five rejected nonpositive adjusted coefficient bound
+PASS five rejected zeroed weights and Gram factor
+PASS all_edges rejected missing subdivision
+PASS all_edges rejected duplicate replacing subdivision
+PASS all_edges rejected lost last shared group
+PASS all_edges rejected nonpositive adjusted coefficient bound
+PASS all_edges rejected zeroed weights and Gram factor
+five
+check.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 1, 4, 0, 1) pairs 4761020 min 732299006813 cap 166499879017292206 chords 3618 depth 13 millionths upper 28950
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 2, 4, 0, 1) pairs 4761020 min 690448425236 cap 157227194878375520 chords 3618 depth 13 millionths upper 28950
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 0, 4, 0, 1) pairs 4761020 min 713325460432 cap 174148905294858158 chords 3618 depth 13 millionths upper 28950
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 3, 4, 0, 1) pairs 4761020 min 910627445973 cap 152891790052421694 chords 3618 depth 13 millionths upper 28950
+case (1, 2, 4, 1, 2, 0, 256, 2, 0, 0, 1, 0, 1, 0, 1) pairs 1481802 min 13247076991046 cap 90610778813813100 chords 2408 depth 15 millionths upper 30317
+case (1, 2, 4, 1, 3, 0, 256, 2, 0, 0, 1, 0, 1, 0, 1) pairs 1481802 min 13449493350839 cap 118977948050118736 chords 2397 depth 15 millionths upper 36886
+case (1, 3, 4, 1, 3, 0, 256, 3, 1, 0, 1, 0, 1, 0, 1) pairs 1481802 min 564323926814 cap 163165739513036320 chords 2293 depth 15 millionths upper 42953
+case (1, 3, 4, 2, 3, 0, 256, 3, 1, 0, 1, 0, 1, 0, 1) pairs 1509145 min 570262613307 cap 107934973934228854 chords 2260 depth 14 millionths upper 34846
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 0, 4, 0, 1) pairs 3344256 min 620816606773 cap 197153285653397870 chords 3113 depth 13 millionths upper 36875
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 1, 4, 0, 1) pairs 3344256 min 642892145117 cap 180958226950073398 chords 3113 depth 13 millionths upper 36252
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 3, 4, 0, 1) pairs 3344256 min 568793351562 cap 146943004106466010 chords 3113 depth 13 millionths upper 35032
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 2, 4, 0, 1) pairs 3344256 min 719114383955 cap 158689648654259728 chords 3113 depth 13 millionths upper 35638
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 0, 4, 0, 1, 0, 1) pairs 4849117 min 650302192860 cap 93574989412709656 chords 3610 depth 13 millionths upper 28297
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 1, 4, 0, 1, 0, 1) pairs 4849117 min 639495083996 cap 90694419650948609 chords 3610 depth 13 millionths upper 28297
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 2, 4, 0, 1, 0, 1) pairs 4852276 min 633723907314 cap 95263256410872464 chords 3611 depth 13 millionths upper 28297
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 3, 4, 0, 1, 0, 1) pairs 4852276 min 656578986318 cap 102235950061624152 chords 3611 depth 13 millionths upper 28297
+PASS both orders, seven placements, sixteen records
+unordered pairs 57778441 min numerator 564323926814 denominator 20000000000000000 integer cap 197153285653397870 chords 50724 max depth 15
+five
+alt_pairs.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS exact rational box cover, both sign orders and seven placements
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 1, 4, 0, 1) pairs 4761020 min 732445203974 slope rows 18 minimum at 4 0 4 222
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 2, 4, 0, 1) pairs 4761020 min 690547874357 slope rows 18 minimum at 0 256 1 427
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 0, 4, 0, 1) pairs 4761020 min 713325460432 slope rows 18 minimum at 2 418 5 256
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 3, 4, 0, 1) pairs 4761020 min 910803579780 slope rows 27 minimum at 0 0 1 10
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 1, 4, 0, 1) pairs 3344256 min 642892145117 slope rows 27 minimum at 2 143 4 511
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 0, 4, 0, 1) pairs 3344256 min 620816606773 slope rows 27 minimum at 2 491 5 127
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 3, 4, 0, 1) pairs 3344256 min 568951594598 slope rows 36 minimum at 2 64 2 64
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 2, 4, 0, 1) pairs 3344256 min 719323671759 slope rows 27 minimum at 1 55 3 0
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 0, 4, 0, 1, 0, 1) pairs 4849117 min 650302192860 slope rows 27 minimum at 1 26 4 441
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 1, 4, 0, 1, 0, 1) pairs 4849117 min 639664886260 slope rows 27 minimum at 3 128 3 128
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 2, 4, 0, 1, 0, 1) pairs 4852276 min 633723907314 slope rows 27 minimum at 1 0 5 481
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 3, 4, 0, 1, 0, 1) pairs 4852276 min 656723527008 slope rows 36 minimum at 0 255 1 472
+case (1, 2, 4, 1, 2, 0, 256, 2, 0, 0, 1, 0, 1, 0, 1) pairs 1481802 min 13247893417997 slope rows 0 minimum at 3 161 5 223
+case (1, 2, 4, 1, 3, 0, 256, 2, 0, 0, 1, 0, 1, 0, 1) pairs 1481802 min 13449901228538 slope rows 0 minimum at 4 226 6 0
+case (1, 3, 4, 1, 3, 0, 256, 3, 1, 0, 1, 0, 1, 0, 1) pairs 1481802 min 564425764809 slope rows 27 minimum at 1 35 2 220
+case (1, 3, 4, 2, 3, 0, 256, 3, 1, 0, 1, 0, 1, 0, 1) pairs 1509145 min 570691908278 slope rows 36 minimum at 1 20 3 244
+PASS 128-bit ordered products, 16 records, pairs 57778441 minimum numerator 564425764809 denominator 20000000000000000
+five
+lin_check.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+(1, 2, 4, 1, 2, 0) H <= [0.029864290479000000000000000000 +/- 3.40e-32]   crude cell sums before/after 0.042732117978636276 0.042637251912730184
+(1, 2, 4, 1, 3, 0) H <= [0.036219291793000000000000000000 +/- 7.44e-32]   crude cell sums before/after 0.05398624184086778 0.052886451788723546
+(1, 2, 3, 1, 2, 0) H <= [0.028536592873000000000000000000 +/- 4.76e-32]   crude cell sums before/after 0.04773675315663144 0.045876553287944655
+(2, 3, 0, 1, 2, 3) H <= [0.043816679014000000000000000000 +/- 9.68e-32]   crude cell sums before/after 0.049562723289066184 0.049562723289066184
+IDENTICAL caps, separate H bound strictly smaller (2, 3, 0, 1, 2, 3)
+(1, 3, 4, 2, 3, 0) H <= [0.035410669651000000000000000000 +/- 7.88e-32]   crude cell sums before/after 0.043477896926614905 0.04347684701736104
+(1, 3, 4, 1, 3, 0) H <= [0.042053401516000000000000000000 +/- 6.80e-32]   crude cell sums before/after 0.0652390236445764 0.058837454782024755
+(2, 3, 4, 2, 3, 0) H <= [0.027901993321000000000000000000 +/- 3.59e-32]   crude cell sums before/after 0.04702221816707639 0.04156616742434682
+PASS all seven placements, rounds 28 cuts 95
+five
+precision.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 1, 4, 0, 1) pairs 4761020 min 732299006813 cap 166499879017292206 chords 3618 depth 13 millionths upper 28950
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 0, 4, 0, 1) pairs 4761020 min 713325460432 cap 174148905294858158 chords 3618 depth 13 millionths upper 28950
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 2, 4, 0, 1) pairs 4761020 min 690448425236 cap 157227194878375520 chords 3618 depth 13 millionths upper 28950
+case (1, 2, 3, 1, 2, 0, 512, 3, 1, 0, 1, 3, 4, 0, 1) pairs 4761020 min 910627445973 cap 152891790052421694 chords 3618 depth 13 millionths upper 28950
+case (1, 2, 4, 1, 2, 0, 256, 2, 0, 0, 1, 0, 1, 0, 1) pairs 1481802 min 13247076991046 cap 90610778813813100 chords 2408 depth 15 millionths upper 30317
+case (1, 2, 4, 1, 3, 0, 256, 2, 0, 0, 1, 0, 1, 0, 1) pairs 1481802 min 13449493350839 cap 118977948050118736 chords 2397 depth 15 millionths upper 36886
+case (1, 3, 4, 1, 3, 0, 256, 3, 1, 0, 1, 0, 1, 0, 1) pairs 1481802 min 564323926844 cap 163165739513036320 chords 2293 depth 15 millionths upper 42953
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 0, 4, 0, 1) pairs 3344256 min 620816606773 cap 197153285653397870 chords 3113 depth 13 millionths upper 36875
+case (1, 3, 4, 2, 3, 0, 256, 3, 1, 0, 1, 0, 1, 0, 1) pairs 1509145 min 570262613307 cap 107934973934228854 chords 2260 depth 14 millionths upper 34846
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 1, 4, 0, 1) pairs 3344256 min 642892145117 cap 180958226950073398 chords 3113 depth 13 millionths upper 36252
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 2, 4, 0, 1) pairs 3344256 min 719114383955 cap 158689648654259728 chords 3113 depth 13 millionths upper 35638
+case (2, 3, 0, 1, 2, 3, 512, 3, 1, 0, 1, 3, 4, 0, 1) pairs 3344256 min 568793351562 cap 146943004106466010 chords 3113 depth 13 millionths upper 35032
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 0, 4, 0, 1, 0, 1) pairs 4849117 min 650302192860 cap 93574989412709656 chords 3610 depth 13 millionths upper 28297
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 1, 4, 0, 1, 0, 1) pairs 4849117 min 639495084670 cap 90694419650948609 chords 3610 depth 13 millionths upper 28297
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 2, 4, 0, 1, 0, 1) pairs 4852276 min 633723907314 cap 95263256410872464 chords 3611 depth 13 millionths upper 28297
+case (2, 3, 4, 2, 3, 0, 512, 3, 1, 3, 4, 0, 1, 0, 1) pairs 4852276 min 656578986318 cap 102235950061624152 chords 3611 depth 13 millionths upper 28297
+PASS both orders, seven placements, sixteen records
+unordered pairs 57778441 min numerator 564323926844 denominator 20000000000000000 integer cap 197153285653397870 chords 50724 max depth 15
+PASS 220-bit rerun
+220-bit change (1, 3, 4, 1, 3, 0, 256, 3, 1, 0, 1, 0, 1, 0, 1) 30
+220-bit change (2, 3, 4, 2, 3, 0, 512, 3, 1, 1, 4, 0, 1, 0, 1) 674
+PASS five records 16 pairs 57778441 primary, 220-bit and C++ minimum numerators (564323926814, 564323926844, 564425764809)
+all_edges
+check.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 1, 2, 4, 0, 1) pairs 6621568 min 629858113942 cap 167621747387782034 chords 4150 depth 13 millionths upper 41351
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 1, 3, 4, 0, 1) pairs 6621568 min 649979537790 cap 163707131215070386 chords 4150 depth 13 millionths upper 40748
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 1, 1, 4, 0, 1) pairs 6621568 min 617301942645 cap 177865922169258204 chords 4150 depth 13 millionths upper 41963
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 1, 2, 0, 4, 0, 1) pairs 5802112 min 707488001272 cap 107020806942372190 chords 3893 depth 13 millionths upper 40748
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 2, 0, 4, 0, 1) pairs 5802112 min 594000098637 cap 115102779521980360 chords 3882 depth 13 millionths upper 42543
+PASS all five closed boxes in the eight-block case
+unordered pairs 31468928 min numerator 594000098637 denominator 20000000000000000 integer cap 177865922169258204 chords 20225 max depth 13
+all_edges
+alt_pairs.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS exact rational box cover, eight-block class
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 1, 2, 4, 0, 1) pairs 6621568 min 629923509448 slope rows 27 minimum at 3 24 4 0
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 1, 1, 4, 0, 1) pairs 6621568 min 617301942645 slope rows 27 minimum at 1 511 7 64
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 1, 3, 4, 0, 1) pairs 6621568 min 649979537790 slope rows 36 minimum at 4 0 6 66
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 1, 2, 0, 4, 0, 1) pairs 5802112 min 707572959362 slope rows 27 minimum at 0 0 2 478
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 2, 0, 4, 0, 1) pairs 5802112 min 594051631419 slope rows 27 minimum at 5 448 6 0
+PASS 128-bit ordered products, 5 records, pairs 31468928 minimum numerator 594051631419 denominator 20000000000000000
+all_edges
+lin_check.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+(1, 2, 3, 1, 2, 3) H <= [0.046782358524000000000000000000 +/- 8.49e-32]   crude cell sums before/after 0.05525822427967317 0.05525822427967317
+IDENTICAL caps, separate H bound strictly smaller (1, 2, 3, 1, 2, 3)
+PASS eight-block placement, rounds 1 cuts 0
+all_edges
+precision.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 1, 1, 4, 0, 1) pairs 6621568 min 617301942645 cap 177865922169258204 chords 4150 depth 13 millionths upper 41963
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 1, 2, 4, 0, 1) pairs 6621568 min 629858113942 cap 167621747387782034 chords 4150 depth 13 millionths upper 41351
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 1, 3, 4, 0, 1) pairs 6621568 min 649979537562 cap 163707131215070386 chords 4150 depth 13 millionths upper 40748
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 1, 2, 0, 4, 0, 1) pairs 5802112 min 707488001272 cap 107020806942372190 chords 3893 depth 13 millionths upper 40748
+case (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 2, 0, 4, 0, 1) pairs 5802112 min 594000098637 cap 115102779521980360 chords 3882 depth 13 millionths upper 42543
+PASS all five closed boxes in the eight-block case
+unordered pairs 31468928 min numerator 594000098637 denominator 20000000000000000 integer cap 177865922169258204 chords 20225 max depth 13
+PASS 220-bit rerun
+220-bit change (1, 2, 3, 1, 2, 3, 512, 3, 1, 0, 1, 3, 4, 0, 1) -228
+PASS all_edges records 5 pairs 31468928 primary, 220-bit and C++ minimum numerators (594000098637, 594000098637, 594051631419)
+PASS manifest 40
+RUN support_masks.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS last ground rise upper bound [0.983353932646816308612705 +/- 3.68e-25]
+PASS no further optical rise through s=.44, y upper bound [0.441959422715805518428561 +/- 5.13e-25]
+PASS coarse and refined optical mass thresholds
+PASS physical support in both orientations, X upper bound [0.9711027226924914598744675 +/- 7.55e-26]
+PASS physical distance in millionths if H<=55e-6 [59.677133649432635078133161733336892526932878469 +/- 4.75e-46]
+RUN identities.py
+PASS norm derivative
+PASS kernel derivative
+PASS common integrating factor
+PASS clock displacement
+PASS projected Riccati equation
+PASS log Y equation
+PASS area primitive
+PASS linear test primitive
+PASS lambda derivative
+PASS anchor normalization
+PASS common height identity
+PASS monotone normalized trace
+PASS exact unused fraction at a simultaneous descent
+PASS two shared squares with disjoint blocks
+RUN classification.py
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS 256 presence patterns, 22 with exactly four changes, 11 in each order
+assignments [((1, 2, 1, 2), 2), ((1, 2, 1, 3), 3), ((1, 3, 1, 3), 1), ((1, 3, 2, 3), 3), ((2, 3, 1, 2), 3), ((2, 3, 2, 3), 2), ((2, 4, 1, 2), 1), ((2, 4, 1, 3), 3), ((3, 4, 1, 3), 1), ((3, 4, 2, 3), 3)]
+PASS 250 small-grid layouts and pair assignments
+PASS all 16 certificate layouts and the exact closed-rectangle cover
+RUN controls.py
+PASS nested data and third event seed
+PASS rejected a missing quarter of (2,3)
+PASS rejected a duplicate replacing (3,4)
+PASS rejected a missing positive-first quarter
+PASS rejected a missing shared group
+PASS rejected a negative adjusted coefficient bound
+PASS rejected zeroed adjustment and Gram factor
+RUN check.py 3
+RUN alt_pairs.py 3
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+case (1, 2, 1, 2, 256, 2, 0, 0, 1, 0, 1) pairs 1064906 min 90946910931428 cap 350205203306153514 chords 2142 depth 15 millionths upper 24815
+case (1, 3, 1, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1064906 min 691061789088 cap 179780971603350886 chords 2027 depth 15 millionths upper 39740
+case (1, 2, 1, 3, 256, 2, 0, 0, 1, 0, 1) pairs 1064906 min 88978302080456 cap 186234204649880054 chords 2131 depth 15 millionths upper 34694
+case (1, 3, 2, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1087641 min 642147473392 cap 93165921423826148 chords 1994 depth 14 millionths upper 31290
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 0, 4) pairs 3475072 min 556179318304 cap 196793208393850326 chords 3101 depth 13 millionths upper 29439
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 1, 4) pairs 3475072 min 521596040959 cap 122044150348239348 chords 3101 depth 13 millionths upper 29439
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 3, 4) pairs 3475072 min 513464069484 cap 118140523503552304 chords 3101 depth 13 millionths upper 29439
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 2, 4) pairs 3475072 min 574021976524 cap 121242733993660756 chords 3101 depth 13 millionths upper 29439
+case (2, 3, 2, 3, 512, 3, 1, 0, 4, 0, 1) pairs 3373631 min 539223852203 cap 88133541286218252 chords 3094 depth 13 millionths upper 22354
+case (2, 3, 2, 3, 512, 3, 1, 1, 4, 0, 1) pairs 3373631 min 702606746821 cap 90036372028925998 chords 3094 depth 13 millionths upper 22354
+case (2, 3, 2, 3, 512, 3, 1, 3, 4, 0, 1) pairs 3373631 min 608456815652 cap 85930035423172434 chords 3094 depth 13 millionths upper 22354
+case (2, 3, 2, 3, 512, 3, 1, 2, 4, 0, 1) pairs 3373631 min 546606213258 cap 85253748250486246 chords 3094 depth 13 millionths upper 22354
+case (2, 4, 1, 2, 256, 2, 0, 0, 1, 0, 1) pairs 1115136 min 19898393918615 cap 368438020558453326 chords 2145 depth 15 millionths upper 28228
+case (2, 4, 1, 3, 256, 2, 0, 0, 1, 0, 1) pairs 1115136 min 12997909419171 cap 189815693253481178 chords 2134 depth 15 millionths upper 38378
+case (3, 4, 2, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1115136 min 638497339411 cap 93780090209986578 chords 1997 depth 14 millionths upper 33407
+case (3, 4, 1, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1115136 min 545565305754 cap 174547122516726858 chords 2030 depth 15 millionths upper 42728
+PASS both orders, ten placements, sixteen records
+unordered pairs 36137715 min numerator 513464069484 denominator 20000000000000000 integer cap 368438020558453326 chords 41380 max depth 15
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS exact rational rectangle cover, both sign orders and ten placements
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 0, 4) pairs 3475072 min 556219431411 slope rows 18 minimum at 0 511 2 23
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 1, 4) pairs 3475072 min 521596040959 slope rows 18 minimum at 1 384 5 511
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 2, 4) pairs 3475072 min 574509648477 slope rows 18 minimum at 1 31 3 192
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 3, 4) pairs 3475072 min 513522292704 slope rows 27 minimum at 0 0 3 490
+case (2, 3, 2, 3, 512, 3, 1, 0, 4, 0, 1) pairs 3373631 min 539324772657 slope rows 27 minimum at 1 511 2 25
+case (2, 3, 2, 3, 512, 3, 1, 1, 4, 0, 1) pairs 3373631 min 702606746821 slope rows 27 minimum at 1 0 5 480
+case (2, 3, 2, 3, 512, 3, 1, 2, 4, 0, 1) pairs 3373631 min 546675933580 slope rows 27 minimum at 1 0 2 25
+case (2, 3, 2, 3, 512, 3, 1, 3, 4, 0, 1) pairs 3373631 min 608620005202 slope rows 36 minimum at 2 123 3 388
+case (1, 2, 1, 2, 256, 2, 0, 0, 1, 0, 1) pairs 1064906 min 90947124713253 slope rows 0 minimum at 1 229 2 26
+case (1, 2, 1, 3, 256, 2, 0, 0, 1, 0, 1) pairs 1064906 min 88978378694811 slope rows 0 minimum at 4 64 4 161
+case (1, 3, 1, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1064906 min 691182881073 slope rows 27 minimum at 1 78 3 232
+case (1, 3, 2, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1087641 min 642202082729 slope rows 36 minimum at 2 237 3 18
+case (2, 4, 1, 2, 256, 2, 0, 0, 1, 0, 1) pairs 1115136 min 19898393918615 slope rows 0 minimum at 0 192 4 32
+case (2, 4, 1, 3, 256, 2, 0, 0, 1, 0, 1) pairs 1115136 min 12998159048769 slope rows 0 minimum at 0 240 1 15
+case (3, 4, 2, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1115136 min 638497339411 slope rows 36 minimum at 0 128 3 0
+case (3, 4, 1, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1115136 min 546126766430 slope rows 27 minimum at 4 63 5 127
+PASS 128-bit ordered products, 16 records, pairs 36137715 minimum numerator 513522292704 denominator 20000000000000000
+RUN precision.py
+RUN lin_check.py 3
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+(1, 2, 1, 3) H <= [0.034103012482000000000000000000 +/- 7.87e-32]   crude cell sums before/after 0.050847385012833604 0.04974759496068937
+(1, 3, 1, 3) H <= [0.038968576230000000000000000000 +/- 5.33e-32]   crude cell sums before/after 0.06210034313387484 0.05575123499399928
+(1, 2, 1, 2) H <= [0.024510119990000000000000000000 +/- 4.61e-32]   crude cell sums before/after 0.0395932611506021 0.03792774149281913
+(2, 3, 1, 2) H <= [0.029011165353000000000000000000 +/- 4.70e-32]   crude cell sums before/after 0.04633451784924195 0.044603548900896774
+(1, 3, 2, 3) H <= [0.032639750420000000000000000000 +/- 7.83e-32]   crude cell sums before/after 0.040339040098580733 0.03994850148557975
+(2, 3, 2, 3) H <= [0.022105327727000000000000000000 +/- 3.49e-32]   crude cell sums before/after 0.043903465682915546 0.03330328196993557
+(2, 4, 1, 2) H <= [0.027834864181000000000000000000 +/- 2.63e-32]   crude cell sums before/after 0.0412376466040196 0.04031702462905644
+(2, 4, 1, 3) H <= [0.037657320660000000000000000000 +/- 5.44e-32]   crude cell sums before/after 0.05254441728961863 0.05162430163757608
+(3, 4, 1, 3) H <= [0.041837550030000000000000000000 +/- 8.27e-32]   crude cell sums before/after 0.0636720714100062 0.05760347965396498
+(3, 4, 2, 3) H <= [0.034229873850000000000000000000 +/- 7.79e-32]   crude cell sums before/after 0.04202336287599875 0.04199879667190201
+PASS all ten placements, rounds 47 cuts 216
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+case (1, 2, 1, 3, 256, 2, 0, 0, 1, 0, 1) pairs 1064906 min 88978302080456 cap 186234204649880054 chords 2131 depth 15 millionths upper 34694
+case (1, 3, 1, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1064906 min 691061789088 cap 179780971603350886 chords 2027 depth 15 millionths upper 39740
+case (1, 2, 1, 2, 256, 2, 0, 0, 1, 0, 1) pairs 1064906 min 90946910931428 cap 350205203306153514 chords 2142 depth 15 millionths upper 24815
+case (1, 3, 2, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1087641 min 642147473392 cap 93165921423826148 chords 1994 depth 14 millionths upper 31290
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 1, 4) pairs 3475072 min 521596040959 cap 122044150348239348 chords 3101 depth 13 millionths upper 29439
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 0, 4) pairs 3475072 min 556179318304 cap 196793210230871694 chords 3101 depth 13 millionths upper 29439
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 3, 4) pairs 3475072 min 513464069484 cap 118140523503552304 chords 3101 depth 13 millionths upper 29439
+case (2, 3, 1, 2, 512, 3, 1, 0, 1, 2, 4) pairs 3475072 min 574021976524 cap 121242733993660756 chords 3101 depth 13 millionths upper 29439
+case (2, 3, 2, 3, 512, 3, 1, 0, 4, 0, 1) pairs 3373631 min 539223852203 cap 88133541286218252 chords 3094 depth 13 millionths upper 22354
+case (2, 3, 2, 3, 512, 3, 1, 1, 4, 0, 1) pairs 3373631 min 702606746821 cap 90036372028925998 chords 3094 depth 13 millionths upper 22354
+case (2, 3, 2, 3, 512, 3, 1, 3, 4, 0, 1) pairs 3373631 min 608456815652 cap 85930035423172434 chords 3094 depth 13 millionths upper 22354
+case (2, 3, 2, 3, 512, 3, 1, 2, 4, 0, 1) pairs 3373631 min 546606213258 cap 85253748250486246 chords 3094 depth 13 millionths upper 22354
+case (2, 4, 1, 2, 256, 2, 0, 0, 1, 0, 1) pairs 1115136 min 19898393918615 cap 368438020558453326 chords 2145 depth 15 millionths upper 28228
+case (2, 4, 1, 3, 256, 2, 0, 0, 1, 0, 1) pairs 1115136 min 12997909419171 cap 189815693253481178 chords 2134 depth 15 millionths upper 38378
+case (3, 4, 1, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1115136 min 545565305754 cap 174547122516726858 chords 2030 depth 15 millionths upper 42728
+case (3, 4, 2, 3, 256, 3, 1, 0, 1, 0, 1) pairs 1115136 min 638497339252 cap 93780090209986578 chords 1997 depth 14 millionths upper 33407
+PASS both orders, ten placements, sixteen records
+unordered pairs 36137715 min numerator 513464069484 denominator 20000000000000000 integer cap 368438020558453326 chords 41380 max depth 15
+PASS 220-bit rerun
+PASS fresh results from three calculations, all 16 records and 36137715 pairs
+PASS manifest tmpk7e4f87b 38
+PASS nested data and third event seed
+PASS rejected a missing quarter of (2,3)
+PASS rejected a duplicate replacing (3,4)
+PASS rejected a negative adjusted coefficient bound
+PASS rejected zeroed adjustment and Gram factor
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS last rise in ground angle [0.983353932646816308612705 +/- 3.68e-25]
+PASS second rise beyond [0.440038638229490755412963 +/- 5.00e-25]
+last physical support from isolated first mass only [0.97091860098405674487711 +/- 9.88e-24]
+E_R bound [1.298948341005498597905949 +/- 9.32e-25]
+PASS physical local exclusion through H=55e-6
+PASS norm derivative
+PASS kernel derivative
+PASS common integrating factor
+PASS clock displacement
+PASS projected Riccati equation
+PASS log Y equation
+PASS area primitive
+PASS linear test primitive
+PASS lambda derivative
+PASS anchor normalization
+PASS common height identity
+PASS monotone normalized trace
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+(1, 2, 1) H <= [0.019111099508000000000000000000 +/- 3.13e-32]   crude cell sums before/after 0.047549466791902965 0.03681143107862682
+(1, 3, 1) H <= [0.024701605461000000000000000000 +/- 2.93e-32]   crude cell sums before/after 0.05867420294112237 0.04670081154581358
+(1, 3, 2) H <= [0.016601731521000000000000000000 +/- 4.25e-32]   crude cell sums before/after 0.03716942537033114 0.030420732835007885
+(1, 4, 2) H <= [0.020178923314000000000000000000 +/- 2.99e-32]   crude cell sums before/after 0.032003560926889156 0.030082642541688544
+(1, 4, 1) H <= [0.021676853093000000000000000000 +/- 3.08e-32]   crude cell sums before/after 0.05440171593793837 0.03958931019007809
+(1, 4, 3) H <= [0.0090895121720000000000000000000 +/- 2.15e-32]   crude cell sums before/after 0.044593282079027095 0.016092143723677146
+(2, 3, 2) H <= [0.0091597934090000000000000000000 +/- 1.57e-32]   crude cell sums before/after 0.04041945157530741 0.016354091685025027
+(2, 4, 2) H <= [0.011768849443000000000000000000 +/- 1.54e-32]   crude cell sums before/after 0.035672441841401635 0.019840147774714552
+(2, 4, 3) H <= [0.017261215883000000000000000000 +/- 4.30e-32]   crude cell sums before/after 0.04676997099278956 0.030020199927672218
+(3, 4, 3) H <= [0.021815882719000000000000000000 +/- 3.20e-32]   crude cell sums before/after 0.05805322841147961 0.03572178180359245
+PASS all ten placements, rounds 48 cuts 1105
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+case (1, 3, 1, 0, 1, 256, 3, 1) pairs 1097546 min 677006787823 cap 146173420494422086 chords 1992 depth 15 millionths upper 25012
+case (1, 2, 1, 0, 1, 256, 2, 0) pairs 1097546 min 4881606835781 cap 263433819550130200 chords 1885 depth 15 millionths upper 19297
+case (1, 3, 2, 0, 1, 256, 3, 1) pairs 1120281 min 704434770514 cap 116034537921725820 chords 1959 depth 14 millionths upper 16743
+case (1, 4, 2, 0, 1, 256, 2, 0) pairs 1120281 min 176135250203924 cap 108663357625026356 chords 1855 depth 14 millionths upper 20386
+case (1, 4, 1, 0, 1, 256, 2, 0) pairs 1097546 min 195680968164702 cap 125794746558934900 chords 1887 depth 15 millionths upper 21916
+case (1, 4, 3, 0, 1, 256, 2, 0) pairs 1120281 min 960572240737697 cap 877752692771172150 chords 1844 depth 14 millionths upper 9133
+case (2, 3, 2, 0, 4, 512, 3, 1) pairs 3451637 min 679255351195 cap 57088278800592502 chords 3062 depth 13 millionths upper 9204
+case (2, 3, 2, 1, 4, 512, 3, 1) pairs 3451637 min 675595432369 cap 58285670472581522 chords 3062 depth 13 millionths upper 9204
+case (2, 3, 2, 3, 4, 512, 3, 1) pairs 3454268 min 646346214405 cap 58590924313449326 chords 3063 depth 13 millionths upper 9204
+case (2, 3, 2, 2, 4, 512, 3, 1) pairs 3454268 min 723526990039 cap 58532738433871776 chords 3063 depth 13 millionths upper 9204
+case (2, 4, 2, 0, 1, 256, 2, 0) pairs 1118763 min 8648846937931 cap 149777582314516660 chords 1897 depth 15 millionths upper 11841
+case (2, 4, 3, 0, 1, 256, 2, 0) pairs 1118763 min 11403998225428 cap 265239957051355652 chords 1886 depth 15 millionths upper 17414
+case (3, 4, 3, 0, 1, 512, 3, 1) pairs 4458119 min 635406020737 cap 97886422260711204 chords 3345 depth 13 millionths upper 22058
+PASS all six pairs, ten placements, thirteen records
+unordered pairs 27160936 min numerator 635406020737 denominator 20000000000000000 integer cap 877752692771172150 chords 30800 max depth 15
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+case (1, 2, 1, 0, 1, 256, 2, 0) pairs 1097546 min 4883262138841 slope rows 0 minimum at 3 15 4 223
+case (3, 4, 3, 0, 1, 512, 3, 1) pairs 4458119 min 635406020737 slope rows 27 minimum at 2 480 5 0
+case (2, 3, 2, 0, 4, 512, 3, 1) pairs 3451637 min 679419854197 slope rows 18 minimum at 0 322 1 0
+case (2, 3, 2, 1, 4, 512, 3, 1) pairs 3451637 min 675742444910 slope rows 18 minimum at 0 64 1 0
+case (1, 3, 1, 0, 1, 256, 3, 1) pairs 1097546 min 677006787823 slope rows 18 minimum at 2 192 5 178
+case (2, 3, 2, 2, 4, 512, 3, 1) pairs 3454268 min 723863668203 slope rows 18 minimum at 1 0 1 200
+case (1, 3, 2, 0, 1, 256, 3, 1) pairs 1120281 min 704434770514 slope rows 27 minimum at 1 255 4 2
+case (2, 3, 2, 3, 4, 512, 3, 1) pairs 3454268 min 646450827666 slope rows 27 minimum at 0 255 1 301
+case (1, 4, 2, 0, 1, 256, 2, 0) pairs 1120281 min 176135250203924 slope rows 0 minimum at 1 18 2 127
+case (1, 4, 1, 0, 1, 256, 2, 0) pairs 1097546 min 195681221880470 slope rows 0 minimum at 2 18 2 255
+case (1, 4, 3, 0, 1, 256, 2, 0) pairs 1120281 min 960572240737697 slope rows 0 minimum at 1 18 3 127
+case (2, 4, 3, 0, 1, 256, 2, 0) pairs 1118763 min 11404511306356 slope rows 0 minimum at 3 0 3 109
+case (2, 4, 2, 0, 1, 256, 2, 0) pairs 1118763 min 8649768247575 slope rows 0 minimum at 1 0 1 226
+PASS 128-bit ordered products, all 13 records, pairs 27160936 minimum numerator 635406020737 denominator 20000000000000000
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+case (1, 3, 1, 0, 1, 256, 3, 1) pairs 1097546 min 677006787823 cap 146173420494422086 chords 1992 depth 15 millionths upper 25012
+case (1, 3, 2, 0, 1, 256, 3, 1) pairs 1120281 min 704434770514 cap 116034537921725820 chords 1959 depth 14 millionths upper 16743
+case (1, 2, 1, 0, 1, 256, 2, 0) pairs 1097546 min 4881606835781 cap 263433819550130200 chords 1885 depth 15 millionths upper 19297
+case (1, 4, 2, 0, 1, 256, 2, 0) pairs 1120281 min 176135250203924 cap 108663357625026356 chords 1855 depth 14 millionths upper 20386
+case (1, 4, 1, 0, 1, 256, 2, 0) pairs 1097546 min 195680968164479 cap 125794746558934900 chords 1887 depth 15 millionths upper 21916
+case (1, 4, 3, 0, 1, 256, 2, 0) pairs 1120281 min 960572240737697 cap 877752692771172150 chords 1844 depth 14 millionths upper 9133
+case (2, 3, 2, 0, 4, 512, 3, 1) pairs 3451637 min 679255351195 cap 57088278800592502 chords 3062 depth 13 millionths upper 9204
+case (2, 3, 2, 1, 4, 512, 3, 1) pairs 3451637 min 675595432369 cap 58285670472581522 chords 3062 depth 13 millionths upper 9204
+case (2, 3, 2, 2, 4, 512, 3, 1) pairs 3454268 min 723526990039 cap 58532738433871776 chords 3063 depth 13 millionths upper 9204
+case (2, 3, 2, 3, 4, 512, 3, 1) pairs 3454268 min 646346214405 cap 58590924313449326 chords 3063 depth 13 millionths upper 9204
+case (2, 4, 2, 0, 1, 256, 2, 0) pairs 1118763 min 8648846937931 cap 149777582314516660 chords 1897 depth 15 millionths upper 11841
+case (2, 4, 3, 0, 1, 256, 2, 0) pairs 1118763 min 11403998225428 cap 265239957051355652 chords 1886 depth 15 millionths upper 17414
+case (3, 4, 3, 0, 1, 512, 3, 1) pairs 4458119 min 635406020737 cap 97886422260711204 chords 3345 depth 13 millionths upper 22058
+PASS all six pairs, ten placements, thirteen records
+unordered pairs 27160936 min numerator 635406020737 denominator 20000000000000000 integer cap 877752692771172150 chords 30800 max depth 15
+PASS 220-bit rerun
+PASS manifest z2 32
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+2 0 0 H <= 142472492 / 10^12
+2 0 1 H <= 110536218 / 10^12
+2 0 2 H <= 97438747 / 10^12
+2 0 3 H <= 72218469 / 10^12
+2 1 0 H <= 157610308 / 10^12
+2 1 1 H <= 122339932 / 10^12
+2 1 2 H <= 88065976 / 10^12
+2 2 1 H <= 197405891 / 10^12
+2 2 0 H <= 153353979 / 10^12
+2 1 3 H <= 75229587 / 10^12
+2 2 2 H <= 121329840 / 10^12
+2 2 3 H <= 103429557 / 10^12
+2 3 0 H <= 162662576 / 10^12
+2 3 1 H <= 155050690 / 10^12
+2 3 2 H <= 151370999 / 10^12
+2 3 3 H <= 119950727 / 10^12
+3 1 0 H <= 20171476 / 10^12
+3 1 1 H <= 20171710 / 10^12
+3 0 0 H <= 22513470 / 10^12
+3 0 1 H <= 9977046 / 10^12
+3 0 1 H <= 20178239 / 10^12
+3 2 0 H <= 20171396 / 10^12
+3 2 1 H <= 20174776 / 10^12
+3 1 2 H <= 20171479 / 10^12
+3 1 3 H <= 9973676 / 10^12
+3 3 0 H <= 28859952 / 10^12
+3 1 3 H <= 20170949 / 10^12
+3 3 1 H <= 20174886 / 10^12
+3 2 2 H <= 20170811 / 10^12
+3 3 2 H <= 20171175 / 10^12
+3 2 3 H <= 20170940 / 10^12
+3 3 3 H <= 20171577 / 10^12
+PASS 2 max 197405891
+PASS 3 max 28859952
+Passed to square_check.py [(3, 0, 2), (3, 0, 3)]
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+[512, 300, 2, 0, 4, 0, 4, 1] 3582 1.5333485415235917e-06
+[512, 300, 2, 0, 4, 1, 4, 1] 3582 1.577617748640927e-06
+[512, 300, 2, 0, 4, 2, 4, 1] 3582 1.8848078566760344e-06
+[512, 300, 2, 0, 4, 3, 4, 1] 3582 2.206567899610103e-06
+[512, 300, 2, 1, 4, 0, 4, 1] 3582 1.5333485415235917e-06
+[512, 300, 2, 1, 4, 1, 4, 1] 3582 1.577617748640927e-06
+[512, 300, 2, 1, 4, 2, 4, 1] 3582 1.8848078566760344e-06
+[512, 300, 2, 1, 4, 3, 4, 1] 3582 2.208702989493563e-06
+[512, 300, 2, 2, 4, 0, 4, 1] 3582 8.782012368027707e-07
+[512, 300, 2, 2, 4, 1, 4, 1] 3582 1.0626297918785269e-06
+[512, 300, 2, 2, 4, 2, 4, 1] 3582 1.4498811347036477e-06
+[512, 300, 2, 2, 4, 3, 4, 1] 3582 1.8277666422583177e-06
+[512, 300, 2, 3, 4, 0, 4, 1] 3582 5.988521794579276e-07
+[512, 300, 2, 3, 4, 1, 4, 1] 3582 7.72961583595294e-07
+[512, 300, 2, 3, 4, 2, 4, 1] 3582 1.0714179252927724e-06
+[512, 300, 2, 3, 4, 3, 4, 1] 3582 1.6623069903015235e-06
+PASS all 16 rectangles with j=2 57312 strict inequalities
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+l 2 A <= [0.040449819252281592476441912133 +/- 2.03e-31]
+chord subintervals 1988 depth 13
+blocks 0 0 pairs 131328 minimum numerator 46086259683890
+blocks 0 1 pairs 57408 minimum numerator 20170990093070
+blocks 0 2 pairs 262144 minimum numerator 63993841779524
+blocks 0 3 pairs 131072 minimum numerator 57160352687586
+blocks 0 4 pairs 196608 minimum numerator 39869796373726
+blocks 1 1 pairs 8256 minimum numerator 63731438955126
+blocks 1 2 pairs 65536 minimum numerator 64942943356934
+blocks 1 3 pairs 32768 minimum numerator 60457215256616
+blocks 1 4 pairs 49152 minimum numerator 60402508171227
+blocks 2 2 pairs 131328 minimum numerator 61030253752720
+blocks 2 3 pairs 131072 minimum numerator 64844545627935
+blocks 2 4 pairs 196608 minimum numerator 52303714000952
+blocks 3 3 pairs 32896 minimum numerator 54463375184084
+blocks 3 4 pairs 90176 minimum numerator 45864500654058
+blocks 4 4 pairs 73920 minimum numerator 60356128187488
+l 2 count 1590272 mu >= 20170990093070 / 20000000000000000
+l 3 A <= [0.039504409965714834187732015524 +/- 3.78e-31]
+chord subintervals 1989 depth 13
+blocks 0 0 pairs 131328 minimum numerator 56281023143994
+blocks 0 1 pairs 57408 minimum numerator 65287711836915
+blocks 0 2 pairs 262144 minimum numerator 65573302052523
+blocks 0 3 pairs 65536 minimum numerator 67498772757073
+blocks 0 4 pairs 262144 minimum numerator 62908129554746
+blocks 1 1 pairs 8256 minimum numerator 74031324877793
+blocks 1 2 pairs 65536 minimum numerator 66153737072095
+blocks 1 3 pairs 16384 minimum numerator 67217946613828
+blocks 1 4 pairs 65536 minimum numerator 66673529745113
+blocks 2 2 pairs 131328 minimum numerator 61693185662866
+blocks 2 3 pairs 65536 minimum numerator 67304291049334
+blocks 2 4 pairs 262144 minimum numerator 42939070009157
+blocks 3 3 pairs 8256 minimum numerator 77551935454220
+blocks 3 4 pairs 57408 minimum numerator 63874522606692
+blocks 4 4 pairs 131328 minimum numerator 55605144088172
+l 3 count 1590272 mu >= 42939070009157 / 20000000000000000
+PASS mu > 1/1000 for both rectangles, total pairs 3180544
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS embedded inputs
+2 0 0 H <= 142472492 / 10^12
+2 0 1 H <= 110536218 / 10^12
+2 0 2 H <= 97438747 / 10^12
+2 0 3 H <= 72218469 / 10^12
+2 1 0 H <= 157610308 / 10^12
+2 1 1 H <= 122339932 / 10^12
+2 1 2 H <= 88065976 / 10^12
+2 1 3 H <= 75229587 / 10^12
+2 2 0 H <= 153353979 / 10^12
+2 2 1 H <= 197405891 / 10^12
+2 2 2 H <= 121329840 / 10^12
+2 2 3 H <= 103429557 / 10^12
+2 3 0 H <= 162662576 / 10^12
+2 3 1 H <= 155050690 / 10^12
+2 3 2 H <= 151370999 / 10^12
+2 3 3 H <= 119950727 / 10^12
+3 0 0 H <= 22513470 / 10^12
+3 0 1 H <= 20178239 / 10^12
+3 0 1 H <= 9977046 / 10^12
+3 1 0 H <= 20171476 / 10^12
+3 1 1 H <= 20171710 / 10^12
+3 1 2 H <= 20171479 / 10^12
+3 1 3 H <= 20170949 / 10^12
+3 1 3 H <= 9973676 / 10^12
+3 2 0 H <= 20171396 / 10^12
+3 2 1 H <= 20174776 / 10^12
+3 2 2 H <= 20170811 / 10^12
+3 2 3 H <= 20170940 / 10^12
+3 3 0 H <= 28859952 / 10^12
+3 3 1 H <= 20174886 / 10^12
+3 3 2 H <= 20171175 / 10^12
+3 3 3 H <= 20171577 / 10^12
+PASS 4440 independently summed coefficients, all 32 area records covering 30 pairs replayed
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+l 2 A <= [0.040449819252281592476441912133 +/- 2.03e-31]
+PASS full integer crosscheck 2 pairs 1590272 minimum numerator 20171314082822 / 20000000000000000
+l 3 A <= [0.039504409965714834187732015524 +/- 3.78e-31]
+PASS full integer crosscheck 3 pairs 1590272 minimum numerator 42940276412055 / 20000000000000000
+PASS norm derivative
+PASS kernel derivative
+PASS common integrating factor
+PASS clock displacement
+PASS projected Riccati equation
+PASS log Y equation
+PASS area primitive
+PASS linear test primitive
+PASS rejected a missing cut pair
+PASS rejected an inadmissible negative adjustment
+PASS rejected zero adjustment and Gram rows
+PASS manifest z3 20
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+1 0 1 H <= 32487726 / 10^12
+1 0 0 H <= 32479898 / 10^12
+1 1 0 H <= 35735094 / 10^12
+1 1 1 H <= 32483134 / 10^12
+1 0 2 H <= 179303233 / 10^12
+1 2 0 H <= 42780616 / 10^12
+1 0 3 H <= 32476588 / 10^12
+1 2 1 H <= 66693115 / 10^12
+1 1 2 H <= 32479030 / 10^12
+1 1 3 H <= 32477676 / 10^12
+1 2 2 H <= 32478428 / 10^12
+1 3 0 H <= 33439964 / 10^12
+1 3 1 H <= 60042713 / 10^12
+2 0 0 H <= 158897675 / 10^12
+1 3 2 H <= 36953680 / 10^12
+1 2 3 H <= 32476078 / 10^12
+1 3 3 H <= 36769835 / 10^12
+2 0 3 H <= 41738596 / 10^12
+2 1 0 H <= 190790827 / 10^12
+2 0 2 H <= 164592409 / 10^12
+2 0 1 H <= 32493701 / 10^12
+2 1 3 H <= 87201382 / 10^12
+2 1 2 H <= 229209314 / 10^12
+2 1 1 H <= 276310669 / 10^12
+2 2 0 H <= 305157431 / 10^12
+2 2 3 H <= 104046986 / 10^12
+2 2 2 H <= 274226560 / 10^12
+2 3 0 H <= 249620812 / 10^12
+2 3 3 H <= 253949662 / 10^12
+2 2 1 H <= 32490578 / 10^12
+2 3 1 H <= 73610585 / 10^12
+2 3 2 H <= 32488986 / 10^12
+maximum 305157431 rounds 64 cuts 787
+PASS all 32 rectangles
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+[256, 350, 1, 0, 2, 0, 2] 2046 5.314622044124734e-06
+[256, 350, 1, 0, 2, 1, 2] 2046 7.853712658097791e-06
+[256, 350, 1, 1, 2, 0, 2] 2046 3.417375056095447e-06
+[256, 350, 1, 1, 2, 1, 2] 2046 6.286816118691728e-06
+[256, 350, 2, 0, 2, 0, 2] 2046 1.0941749543126395e-06
+[256, 350, 2, 0, 2, 1, 2] 2046 4.857830957327718e-06
+[256, 350, 2, 1, 2, 0, 2] 2046 2.1014392549743188e-07
+[256, 350, 2, 1, 2, 1, 2] 2046 3.077510741513082e-06
+PASS 8 rectangles 16368 strict inequalities
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS embedded inputs
+1 0 0 H <= 32479898 / 10^12
+1 0 1 H <= 32487726 / 10^12
+1 0 2 H <= 179303233 / 10^12
+1 0 3 H <= 32476588 / 10^12
+1 1 0 H <= 35735094 / 10^12
+1 1 1 H <= 32483134 / 10^12
+1 1 2 H <= 32479030 / 10^12
+1 1 3 H <= 32477676 / 10^12
+1 2 0 H <= 42780616 / 10^12
+1 2 1 H <= 66693115 / 10^12
+1 2 2 H <= 32478428 / 10^12
+1 2 3 H <= 32476078 / 10^12
+1 3 0 H <= 33439964 / 10^12
+1 3 1 H <= 60042713 / 10^12
+1 3 2 H <= 36953680 / 10^12
+1 3 3 H <= 36769835 / 10^12
+2 0 0 H <= 158897675 / 10^12
+2 0 1 H <= 32493701 / 10^12
+2 0 2 H <= 164592409 / 10^12
+2 0 3 H <= 41738596 / 10^12
+2 1 0 H <= 190790827 / 10^12
+2 1 1 H <= 276310669 / 10^12
+2 1 2 H <= 229209314 / 10^12
+2 1 3 H <= 87201382 / 10^12
+2 2 0 H <= 305157431 / 10^12
+2 2 1 H <= 32490578 / 10^12
+2 2 2 H <= 274226560 / 10^12
+2 2 3 H <= 104046986 / 10^12
+2 3 0 H <= 249620812 / 10^12
+2 3 1 H <= 73610585 / 10^12
+2 3 2 H <= 32488986 / 10^12
+2 3 3 H <= 253949662 / 10^12
+PASS 1460 independently summed coefficients, all 32 area bounds replayed
+PASS manifest crossing104 26
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS seed and rectangle coverage
+closed 2 1 0 2 128 0 1 rounds 2 strict 912 minimum (display) 2.4418902e-06
+closed 2 1 1 2 128 0 1 rounds 2 strict 912 minimum (display) 1.1557434e-05
+closed 3 1 0 2 128 0 2 rounds 3 strict 912 minimum (display) 4.7470802e-06
+closed 3 1 0 2 128 1 2 rounds 3 strict 912 minimum (display) 6.2564989e-06
+closed 3 1 2 4 128 0 2 rounds 2 strict 848 minimum (display) 2.4158388e-06
+closed 3 1 2 4 128 1 2 rounds 2 strict 848 minimum (display) 2.5436565e-06
+closed 3 1 3 4 128 0 2 rounds 4 strict 848 minimum (display) 1.4568507e-06
+closed 3 1 3 4 128 2 4 rounds 2 strict 848 minimum (display) 8.0269882e-06
+closed 3 1 3 4 128 3 4 rounds 2 strict 848 minimum (display) 1.3409765e-05
+closed 3 2 0 4 128 1 2 rounds 3 strict 848 minimum (display) 2.1518192e-06
+closed 3 2 0 4 256 0 4 rounds 2 strict 1698 minimum (display) 4.1139639e-06
+closed 3 2 0 4 256 1 4 rounds 2 strict 1698 minimum (display) 5.9002515e-06
+closed 3 2 1 2 256 0 2 rounds 2 strict 1826 minimum (display) 1.6862399e-06
+closed 3 2 1 2 256 1 2 rounds 2 strict 1826 minimum (display) 6.9176393e-06
+closed 3 2 1 4 256 0 4 rounds 2 strict 1698 minimum (display) 2.9634543e-06
+closed 3 2 1 4 256 1 2 rounds 2 strict 1698 minimum (display) 7.5554242e-06
+closed 3 2 1 4 256 1 4 rounds 2 strict 1698 minimum (display) 6.0848206e-06
+closed 4 1 0 2 128 0 1 rounds 1 strict 912 minimum (display) 0.00047199064
+closed 4 1 1 2 128 0 1 rounds 1 strict 912 minimum (display) 9.8057503e-05
+PASS rectangles 19 rounds 41 cuts 1100 strict 22702
+Earlier certificate ground
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS 1 leaves 462 max_depth 19
+PASS 2 leaves 8823 max_depth 25
+PASS 3 leaves 3397 max_depth 23
+PASS 4 leaves 6210 max_depth 25
+Earlier certificate reverse
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+slab 1 0 8 312
+slab 1 1 8 489
+slab 1 2 8 617
+slab 1 3 8 740
+slab 1 2 4 794
+slab 1 3 4 844
+slab 2 0 1 958
+slab 3 0 4 1061
+slab 3 2 8 1140
+slab 3 3 8 1265
+slab 3 8 16 1401
+slab 3 18 32 1662
+slab 3 19 32 1968
+slab 3 20 32 2280
+slab 3 21 32 2578
+slab 3 22 32 2870
+slab 3 23 32 3228
+slab 3 12 16 3753
+slab 3 26 32 3983
+slab 3 27 32 4196
+slab 3 14 16 4584
+slab 3 15 16 5010
+PASS 22 anchor slabs, 5010 spatial leaves, max depth 13
+Earlier certificate .
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS 1 1 0 8 1 256 0 2110
+PASS 1 1 2 16 1 256 0 2078
+PASS 1 1 6 32 1 256 0 2062
+PASS 1 1 7 32 1 256 0 2062
+PASS 1 1 8 32 1 256 0 2062
+PASS 1 1 9 32 1 256 0 2062
+PASS 1 1 10 32 1 256 0 2062
+PASS 1 1 11 32 1 256 0 2062
+PASS 1 1 3 8 1 256 0 2110
+PASS 1 1 2 4 1 256 0 2174
+PASS 1 1 3 4 1 256 0 2174
+PASS 1 2 0 2 1 256 0 2302
+PASS 1 2 1 2 1 256 0 2302
+PASS 1 3 0 2 1 256 0 2302
+PASS 1 3 1 2 1 256 0 2302
+PASS 2 2 0 2 1 256 0 2302
+PASS 2 2 2 4 1 256 0 2174
+PASS 2 2 3 4 1 256 0 2174
+PASS 2 3 0 2 1 256 0 2302
+PASS 2 3 1 2 1 256 0 2302
+PASS 3 3 0 2 1 256 0 2302
+PASS 3 3 1 2 1 256 0 2302
+PASS 2 1 0 2 0 256 500 2302
+PASS 2 1 1 2 0 256 500 2302
+PASS 3 1 0 2 0 256 250 2302
+PASS 3 1 1 2 0 256 250 2302
+PASS 3 2 0 2 0 512 250 4606
+PASS 3 2 1 2 0 512 250 4606
+PASS 4 1 0 2 0 256 1000 2302
+PASS 4 1 1 2 0 256 1000 2302
+PASS 4 2 0 2 0 256 0 2302
+PASS 4 2 1 2 0 256 0 2302
+PASS 4 3 0 4 0 256 0 2174
+PASS 4 3 1 4 0 256 0 2174
+PASS 4 3 1 2 0 256 0 2302
+PASS 35 slabs and 82362 strict tests
+PASS sign certificates. Structural hypotheses supplied by the upstream proofs.
+R3 and score [1.43112121752517450 +/- 3.32e-18] [0.512280650612177258 +/- 1.92e-19]
+ground angles ['0', '[0.42067776712115 +/- 3.73e-15]', '[0.67186274594640 +/- 3.98e-15]', '[0.74285761022078 +/- 4.08e-15]', '[0.94205991044151 +/- 3.74e-15]', '[1.5707963267949 +/- 3.39e-15]']
+PASS four rational differential identities
+PASS removed and duplicated rectangle rejected
+PASS second cap calculation 1100 actions 1987554 Bernstein columns evaluated individually, zero separators rejected
+PASS manifest and shared inputs
+PASS gap verify_gap
+PASS gap consequences
+PASS transfer verify
+PASS upper run
+PASS dmin run
+PASS dmax run
+PASS cap run
+PASS ranks run
+PASS 570958 nodes, 283951 exterior, 1592 local, depth 120
+PASS four cover
+
+Event 1 ranks [5, 7, 9, 11, 23, 25]
+center error [2.25533e-49 +/- 2.69e-55] derivative norm [2.75515e-18 +/- 8.34e-25]
+R = [1.13131756456072700 +/- 3.86e-19]
+score = [0.504169544095371295 +/- 4.60e-19]
+six-rank event derivative = [-0.115799675293 +/- 5.35e-13]
+reduced branch missing-score derivative = [0.35453093 +/- 4.12e-9]
+positive support 5 pivot columns (0, 1, 2, 3)
+minus Hessian leading minor [0.7626710326643621 +/- 4.62e-17]
+minus Hessian leading minor [0.4557678013456859 +/- 4.91e-17]
+minus Hessian leading minor [0.000646876402491 +/- 4.41e-16]
+
+Event 2 ranks [5, 7, 11, 13, 23, 25]
+center error [2.45710e-49 +/- 4.67e-55] derivative norm [2.16016e-18 +/- 4.74e-24]
+R = [1.26612167393576579 +/- 3.93e-18]
+score = [0.508026335417444672 +/- 1.81e-19]
+six-rank event derivative = [0.0492384672781 +/- 3.78e-14]
+reduced branch missing-score derivative = [-0.2703214 +/- 5.19e-8]
+positive support 5 pivot columns (0, 1, 2, 3)
+minus Hessian leading minor [0.438486404044377 +/- 7.07e-16]
+minus Hessian leading minor [0.19273112726166 +/- 5.46e-15]
+minus Hessian leading minor [0.00042213938238 +/- 5.63e-15]
+
+Event 3 ranks [5, 7, 11, 13, 23, 25]
+center error [4.22382e-49 +/- 2.53e-56] derivative norm [4.39639e-17 +/- 2.36e-23]
+R = [1.43112121752517450 +/- 3.32e-18]
+score = [0.512280650612177258 +/- 1.92e-19]
+six-rank event derivative = [0.674715 +/- 8.38e-7]
+positive support 6 pivot columns (0, 1, 2, 3, 4)
+minus Hessian leading minor [0.1750634331712343 +/- 8.57e-17]
+minus Hessian leading minor [0.0001783226462647 +/- 6.75e-17]
+K [86.5786257426788503 +/- 4.24e-17]
+K_x [142.170633487787617 +/- 1.72e-16]
+rho left [1.31367885350759610 +/- 3.89e-19]
+rho arc [1.21498811054009780 +/- 4.10e-18]
+rho right [1.20390256484635887 +/- 1.26e-18]
+rho_x [-3.99026036446928655 +/- 2.71e-18]
+width derivative [0.0622264 +/- 5.10e-8]
+cubic log gain coefficient [3.45329e-7 +/- 8.98e-13]
+PASS: local algebra and derivatives. Also run contacts.py. No global claim.
+
+PASS local events
+PASS local contacts
+PASS local reverse
+PASS certificate events
+PASS certificate fixed
+PASS certificate relocate
+PASS certificate central
+PASS four constants
+PASS four tube
+PASS four witness
+PASS beyond run
+PASS support isolate
+PASS support terminal
+PASS support length
+PASS . bridge
+PASS . constants
+PASS . separation_check
+PASS phase verify
+PASS phase gap
+PASS phase nonlinear
+PASS phase obstruction
+PASS active verify
+PASS active endpoints
+PASS active slope
+PASS windows run
+PASS complete replay — unrestricted equality remains open.
+PASS internal replay with prior certificates
+PASS internal replay including parents
+PASS fresh internal replay including prior proofs

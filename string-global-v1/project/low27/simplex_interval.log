@@ -1,0 +1,6 @@
+PASS nominal kernel and perturbation to all competitors [0.69500 +/- 3e-10] 11823 [0.7720844972 +/- 2.08e-11]
+PASS nominal kernel and perturbation to all competitors [1.5230 +/- 3e-9] 3255 [1.688163751 +/- 3.17e-11]
+PASS exterior growth, cells 25 kernel error [0.04181277688 +/- 2.21e-12]
+PASS first and second W bounds [0.44782098 +/- 1.27e-9] [0.62289180 +/- 3.82e-9] [0.40788052 +/- 4.17e-9] [0.60098165 +/- 3.84e-9]
+W contraction [0.8410863055 +/- 1.42e-11]
+PASS uniform global comparison for 0 < R-1 <= .001
