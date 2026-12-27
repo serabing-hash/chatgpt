@@ -1,0 +1,78 @@
+PASS manifest and shared inputs
+PASS gap verify_gap
+PASS gap consequences
+PASS transfer verify
+PASS upper run
+PASS dmin run
+PASS dmax run
+PASS cap run
+PASS 570958 nodes, 283951 exterior, 1592 local, depth 120
+PASS four cover
+PASS ranks run
+
+Event 1 ranks [5, 7, 9, 11, 23, 25]
+center error [2.25533e-49 +/- 2.69e-55] derivative norm [2.75515e-18 +/- 8.34e-25]
+R = [1.13131756456072700 +/- 3.86e-19]
+score = [0.504169544095371295 +/- 4.60e-19]
+six-rank event derivative = [-0.115799675293 +/- 5.35e-13]
+reduced branch missing-score derivative = [0.35453093 +/- 4.12e-9]
+positive support 5 pivot columns (0, 1, 2, 3)
+minus Hessian leading minor [0.7626710326643621 +/- 4.62e-17]
+minus Hessian leading minor [0.4557678013456859 +/- 4.91e-17]
+minus Hessian leading minor [0.000646876402491 +/- 4.41e-16]
+
+Event 2 ranks [5, 7, 11, 13, 23, 25]
+center error [2.45710e-49 +/- 4.67e-55] derivative norm [2.16016e-18 +/- 4.74e-24]
+R = [1.26612167393576579 +/- 3.93e-18]
+score = [0.508026335417444672 +/- 1.81e-19]
+six-rank event derivative = [0.0492384672781 +/- 3.78e-14]
+reduced branch missing-score derivative = [-0.2703214 +/- 5.19e-8]
+positive support 5 pivot columns (0, 1, 2, 3)
+minus Hessian leading minor [0.438486404044377 +/- 7.07e-16]
+minus Hessian leading minor [0.19273112726166 +/- 5.46e-15]
+minus Hessian leading minor [0.00042213938238 +/- 5.63e-15]
+
+Event 3 ranks [5, 7, 11, 13, 23, 25]
+center error [4.22382e-49 +/- 2.53e-56] derivative norm [4.39639e-17 +/- 2.36e-23]
+R = [1.43112121752517450 +/- 3.32e-18]
+score = [0.512280650612177258 +/- 1.92e-19]
+six-rank event derivative = [0.674715 +/- 8.38e-7]
+positive support 6 pivot columns (0, 1, 2, 3, 4)
+minus Hessian leading minor [0.1750634331712343 +/- 8.57e-17]
+minus Hessian leading minor [0.0001783226462647 +/- 6.75e-17]
+K [86.5786257426788503 +/- 4.24e-17]
+K_x [142.170633487787617 +/- 1.72e-16]
+rho left [1.31367885350759610 +/- 3.89e-19]
+rho arc [1.21498811054009780 +/- 4.10e-18]
+rho right [1.20390256484635887 +/- 1.26e-18]
+rho_x [-3.99026036446928655 +/- 2.71e-18]
+width derivative [0.0622264 +/- 5.10e-8]
+cubic log gain coefficient [3.45329e-7 +/- 8.98e-13]
+PASS: local algebra and derivatives. Also run contacts.py. No global claim.
+
+PASS local events
+PASS local contacts
+PASS local reverse
+PASS certificate events
+PASS certificate fixed
+PASS certificate relocate
+PASS certificate central
+PASS four constants
+PASS four tube
+PASS four witness
+PASS beyond run
+PASS phase verify
+PASS phase gap
+PASS support isolate
+PASS phase nonlinear
+PASS phase obstruction
+PASS . bridge
+PASS . constants
+PASS . separation_check
+PASS support terminal
+PASS support length
+PASS windows run
+PASS active verify
+PASS active endpoints
+PASS active slope
+PASS complete replay — unrestricted equality remains open.
