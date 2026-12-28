@@ -1,0 +1,259 @@
+'Rate.Variation.subint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Path.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Path.cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.primitiveCt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Path.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Weight.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.massInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.massDer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Motion.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Path.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.contactCt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.gapLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.singleMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.onOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.intChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.pathChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.joinPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.gluePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.nodalSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.minmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.fromNodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.actualMinMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.actualRayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.moveInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.affinePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.openChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.affineMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.massNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.moveFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.joinTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Matched.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.layerTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.bothWays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.transportLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.compareMatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.spl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.spr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.spliceCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.spliceMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.seamDer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.resetFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.fly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.nodeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.stepRayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Stair.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Stair.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.widthPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.buildStair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Chunk.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.chunkOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Plate.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Plate.chunks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Stair.chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Stair.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.stairMinMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.pairTile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.orderValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.zeroShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.findEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.upperLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.bothHalves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.liftWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.liftPlate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.raiseTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.upperMinMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.minmaxComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.remark63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.chartBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.Change.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.glueInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.rayUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.integerShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.extraRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.signedAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.signedOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.signedEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.layerBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.literalSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.plateAE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.stairAE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.levelsAE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.literalBracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.reflectedValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.full63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.even63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.odd63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.first63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.minSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.minSupActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.unboundedTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.evenLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Rate.Variation.Path (f g : ℝ → ℝ) (a b : ℝ) : Prop
+number of parameters: 4
+fields:
+  Rate.Variation.Path.ct : ContinuousOn f (Set.Icc a b)
+  Rate.Variation.Path.int : IntervalIntegrable g MeasureTheory.volume a b
+  Rate.Variation.Path.sq : IntervalIntegrable (fun z => g z ^ 2) MeasureTheory.volume a b
+  Rate.Variation.Path.diff : ∀ (x y : ℝ), a ≤ x → x ≤ y → y ≤ b → ∫ (z : ℝ) in x..y, g z = f y - f x
+constructor:
+  Rate.Variation.Path.mk {f g : ℝ → ℝ} {a b : ℝ} (ct : ContinuousOn f (Set.Icc a b))
+    (int : IntervalIntegrable g MeasureTheory.volume a b)
+    (sq : IntervalIntegrable (fun z => g z ^ 2) MeasureTheory.volume a b)
+    (diff : ∀ (x y : ℝ), a ≤ x → x ≤ y → y ≤ b → ∫ (z : ℝ) in x..y, g z = f y - f x) : Rate.Variation.Path f g a b
+def Rate.Variation.levels : (ℝ → ℝ) → ℝ → ℝ → ℕ → Set ℝ :=
+fun ρ a b j =>
+  {R |
+    ∃ A B,
+      A a = 0 ∧
+        A b = 0 ∧
+          ∀ (z : Rate.Variation.Coef j),
+            z ≠ 0 →
+              Rate.Variation.Path (Rate.Variation.val A z) (Rate.Variation.val B z) a b ∧
+                0 < Rate.Variation.mass ρ (Rate.Variation.val A z) a b ∧
+                  Rate.Variation.en (Rate.Variation.val B z) a b / Rate.Variation.mass ρ (Rate.Variation.val A z) a b ≤
+                    R}
+def Rate.Variation.peaks : (ℝ → ℝ) → ℝ → ℝ → ℕ → Set ℝ :=
+fun ρ a b j =>
+  {M |
+    ∃ A B,
+      A a = 0 ∧
+        A b = 0 ∧
+          (∀ (z : Rate.Variation.Coef j),
+              z ≠ 0 →
+                Rate.Variation.Path (Rate.Variation.val A z) (Rate.Variation.val B z) a b ∧
+                  0 < Rate.Variation.mass ρ (Rate.Variation.val A z) a b) ∧
+            IsLUB (Rate.Variation.ratios ρ a b A B) M}
+structure Rate.Variation.Motion (ρ u v : ℝ → ℝ) (K a b : ℝ) : Prop
+number of parameters: 6
+fields:
+  Rate.Variation.Motion.wt : Rate.Variation.Weight ρ a b
+  Rate.Variation.Motion.du : ∀ x ∈ Set.Icc a b, HasDerivAt u (v x) x
+  Rate.Variation.Motion.cv : ContinuousOn v (Set.Icc a b)
+  Rate.Variation.Motion.dv : ∀ x ∈ Set.Ioo a b, HasDerivWithinAt v (-K * ρ x * u x) (Set.Ioi x) x
+  Rate.Variation.Motion.simple : ∀ x ∈ Set.Icc a b, u x = 0 → v x ≠ 0
+constructor:
+  Rate.Variation.Motion.mk {ρ u v : ℝ → ℝ} {K a b : ℝ} (wt : Rate.Variation.Weight ρ a b)
+    (du : ∀ x ∈ Set.Icc a b, HasDerivAt u (v x) x) (cv : ContinuousOn v (Set.Icc a b))
+    (dv : ∀ x ∈ Set.Ioo a b, HasDerivWithinAt v (-K * ρ x * u x) (Set.Ioi x) x)
+    (simple : ∀ x ∈ Set.Icc a b, u x = 0 → v x ≠ 0) : Rate.Variation.Motion ρ u v K a b
+def Rate.Variation.Closed : Bool → ℕ → ℝ → ℝ → ℝ → (ℕ → ℝ) → Prop :=
+fun b a q d e T =>
+  let n := Rate.count b a;
+  let D := Rate.lastLen b d;
+  let c := Rate.width q D n 1;
+  let η := Rate.tilt q e n 1;
+  let f := Rate.exactWell q D e n;
+  Rate.Variation.Result b a q d e T ∧
+    Rate.Variation.Coordinates 0 (2 * c) 0 (2 * c) ∧
+      ∃ ρ σ,
+        Rate.Variation.Stair ρ q D 0 c n 1 0 0 ∧
+          Rate.Variation.Stair σ q D e c n 1 0 0 ∧
+            (∀ x ∈ Set.Icc 0 (2 * c),
+                Rate.Variation.symmetricStep σ c x ≤ f x ∧
+                  f x ≤ Rate.Variation.symmetricStep ρ c x + η ∧
+                    Rate.Variation.symmetricStep ρ c x + η ≤ (1 + e / 2) * Rate.Variation.symmetricStep ρ c x) ∧
+              ∀ (j : ℕ),
+                0 < j →
+                  let S := Rate.freq b a q d j;
+                  let y := Rate.earlyRoot q D e n j;
+                  ∃ U,
+                    0 < U ∧
+                      IsLeast (Rate.Variation.levels (Rate.Variation.symmetricStep ρ c) 0 (2 * c) j) (S ^ 2) ∧
+                        IsLeast (Rate.Variation.levels (Rate.Variation.symmetricStep σ c) 0 (2 * c) j) (y ^ 2) ∧
+                          IsLeast
+                              (Rate.Variation.levels (Rate.Variation.lifted (Rate.Variation.symmetricStep ρ c) η) 0
+                                (2 * c) j)
+                              (U ^ 2) ∧
+                            IsLeast (Rate.Variation.levels f 0 (2 * c) j) (T j ^ 2) ∧
+                              IsLeast (Rate.Variation.levels (Rate.specific b a q d e) 0 1 j) (T j ^ 2) ∧
+                                U ≤ T j ∧
+                                  T j ≤ y ∧
+                                    y ≤ S / (1 - e / 2) ∧
+                                      S ≤ √(1 + e / 2) * U ∧ (1 - e / 2) * T j ≤ S ∧ S ≤ √(1 + e / 2) * T j
+inductive Rate.Variation.Matched : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop
+number of parameters: 4
+constructors:
+Rate.Variation.Matched.tile : ∀ {ρ σ : ℝ → ℝ} {α β a b c d w : ℝ},
+  a < b →
+    c < d →
+      α * (b - a) ≤ d - c →
+        d - c ≤ β * (b - a) →
+          (∀ t ∈ Set.Ioo a b, ρ t = w) → (∀ t ∈ Set.Ioo c d, σ t = w) → Rate.Variation.Matched ρ σ α β a b c d
+Rate.Variation.Matched.join : ∀ {ρ σ : ℝ → ℝ} {α β a b c d x y : ℝ},
+  Rate.Variation.Matched ρ σ α β a x c y →
+    Rate.Variation.Matched ρ σ α β x b y d → Rate.Variation.Matched ρ σ α β a b c d
+def Rate.Variation.Transfer : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun ρ σ a b c d L =>
+  ∀ (j : ℕ) (A B : Rate.Variation.Frame j),
+    ∃ C D,
+      C c = A a ∧
+        C d = A b ∧
+          ∀ (z : Rate.Variation.Coef j),
+            Rate.Variation.Path (Rate.Variation.val A z) (Rate.Variation.val B z) a b →
+              Rate.Variation.Path (Rate.Variation.val C z) (Rate.Variation.val D z) c d ∧
+                Rate.Variation.en (Rate.Variation.val D z) c d ≤ L * Rate.Variation.en (Rate.Variation.val B z) a b ∧
+                  Rate.Variation.mass ρ (Rate.Variation.val A z) a b ≤
+                    L * Rate.Variation.mass σ (Rate.Variation.val C z) c d
+structure Rate.Variation.Change (P Q : ℝ → ℝ) (a b c d : ℝ) : Prop
+number of parameters: 6
+fields:
+  Rate.Variation.Change.first : P c = a
+  Rate.Variation.Change.last : P d = b
+  Rate.Variation.Change.mono : StrictMonoOn P (Set.Icc c d)
+  Rate.Variation.Change.ct : ContinuousOn P (Set.Icc c d)
+  Rate.Variation.Change.pull : ∀ (f g : ℝ → ℝ),
+      Rate.Variation.Path f g a b → Rate.Variation.Path (fun t => f (P t)) (fun t => Q t * g (P t)) c d
+constructor:
+  Rate.Variation.Change.mk {P Q : ℝ → ℝ} {a b c d : ℝ} (first : P c = a) (last : P d = b)
+    (mono : StrictMonoOn P (Set.Icc c d)) (ct : ContinuousOn P (Set.Icc c d))
+    (pull :
+      ∀ (f g : ℝ → ℝ),
+        Rate.Variation.Path f g a b → Rate.Variation.Path (fun t => f (P t)) (fun t => Q t * g (P t)) c d) :
+    Rate.Variation.Change P Q a b c d
+def Rate.Variation.InverseOnCells : (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun P Q R S c d => ∀ z ∈ Set.Ioc c d, R (P z) = z ∧ Q z * S (P z) = 1
+Rate.Variation.actualRayleigh {ρ : ℝ → ℝ} {c : ℝ} {T : ℕ → ℝ} (ac : Rate.Actual ρ c T) (j : ℕ) (pj : 0 < j) :
+  IsGLB (Rate.Variation.levels ρ 0 (2 * c) j) (T j ^ 2) ∧ sInf (Rate.Variation.levels ρ 0 (2 * c) j) = T j ^ 2
+Rate.Variation.minSupActual {ρ : ℝ → ℝ} {c : ℝ} {T : ℕ → ℝ} (ac : Rate.Actual ρ c T) (j : ℕ) (pj : 0 < j) :
+  sInf (Rate.Variation.peaks ρ 0 (2 * c) j) = T j ^ 2
+Rate.Variation.stepRayleigh {ρ : ℝ → ℝ} {c t w : ℝ} {j : ℕ} (arr : Rate.Variation.Arrive ρ c t c w ↑j) (pc : 0 < c)
+  (pw : 0 < w) (pt : 0 < t) (pj : 0 < j) (wt : Rate.Variation.Weight ρ 0 (2 * c)) :
+  IsLeast (Rate.Variation.levels ρ 0 (2 * c) j) (t ^ 2)
+Rate.Variation.affinePath {f g : ℝ → ℝ} {c d s h : ℝ} (_p : c < d) (ps : 0 < s)
+  (w : Rate.Variation.Path f g (s * c + h) (s * d + h)) :
+  Rate.Variation.Path (fun t => f (s * t + h)) (fun t => s * g (s * t + h)) c d ∧
+    Rate.Variation.en (fun t => s * g (s * t + h)) c d = s * Rate.Variation.en g (s * c + h) (s * d + h)
+Rate.Variation.affineMass {ρ f : ℝ → ℝ} {c d s h : ℝ} {σ : ℝ → ℝ} (p : c < d) (ps : 0 < s)
+  (matchW : ∀ t ∈ Set.Ioo c d, σ t = ρ (s * t + h)) :
+  Rate.Variation.mass σ (fun t => f (s * t + h)) c d = s⁻¹ * Rate.Variation.mass ρ f (s * c + h) (s * d + h)
+Rate.Variation.roundTrip {a b c d : ℝ} {P Q R S : ℝ → ℝ} (h : Rate.Variation.Change P Q a b c d)
+  (k : Rate.Variation.Change R S c d a b) (i : Rate.Variation.InverseOnCells R S P Q a b) (f g : ℝ → ℝ) :
+  Set.EqOn (fun x => f (P (R x))) f (Set.Icc a b) ∧ Set.EqOn (fun x => S x * (Q (R x) * g (P (R x)))) g (Set.Ioc a b)
+Rate.Variation.full63 {d q : ℝ} (b : Bool) (a : ℕ) {e : ℝ} (pq : 0 < q) (sq : q ≤ 1) (pd : 0 < d)
+  (qd : q ≤ Rate.lastLen b d) (pe : 0 < e) (se : e ≤ 1) : ∃ T, Rate.Variation.Closed b a q d e T
+Rate.Variation.first63 {ε : ℝ} (p : 0 < ε) :
+  let δ := min (ε / 30) (1 / 128);
+  ∃ T, Rate.Variation.Closed false 0 (δ ^ 2 / 8) δ δ T ∧ Rate.deviation false 0 T < ε
+Rate.Variation.even63 (a : ℕ) {s : ℝ} (p : 0 < s) (h : s ^ 2 ≤ 1 / 128) :
+  ∃ T,
+    Rate.Variation.Closed true a (s ^ 6) (s ^ 2) (s ^ 2 / (4 * (↑a + 1)) / 8) T ∧
+      s ^ 2 / (8 * (↑a + 1)) ≤ Rate.deviation true a T ∧
+        Rate.deviation true a T ≤ 15 * s ^ 2 ∧
+          ∀ (N : ℕ), ∃ j, N < j ∧ s ^ 2 / (8 * (↑a + 1)) ≤ |T j / (T (Rate.rank true a) * Rate.U true a j) - 1|
+Rate.Variation.odd63 (a : ℕ) (ha : 1 ≤ a) {s : ℝ} (p : 0 < s) (h : s ^ 2 ≤ 1 / 128) :
+  ∃ T,
+    Rate.Variation.Closed false a (s ^ 6) (3 * s ^ 3) (s ^ 3 / 4 / 8) T ∧
+      s ^ 3 / 8 ≤ Rate.deviation false a T ∧
+        Rate.deviation false a T ≤ 45 * s ^ 3 ∧ s ^ 3 / 8 ≤ |T 1 / (T (Rate.rank false a) * Rate.U false a 1) - 1|
+Rate.Variation.evenLimit {d q : ℝ} (pq : 0 < q) (pd : 0 < d) (a : ℕ) :
+  Filter.Tendsto (fun j => Rate.freq true a q d j / Rate.U true a j) Filter.atTop (nhds ((↑a + 1) / (↑a + 1 + d)))

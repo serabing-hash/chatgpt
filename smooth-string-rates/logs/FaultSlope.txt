@@ -1,0 +1,16 @@
+FaultSlope.lean:69:29: error: application type mismatch
+  layerTransfer p q ((le_inv_mul_iff₀ pa).mpr lo)
+argument
+  (le_inv_mul_iff₀ pa).mpr lo
+has type
+  b✝ - a✝ ≤ α⁻¹ * (d✝ - c✝) : Prop
+but is expected to have type
+  b✝ - a✝ ≤ α * (d✝ - c✝) : Prop
+FaultSlope.lean:97:62: error: application type mismatch
+  transportLevels (Matched.ordered m).left (inv_pos.mpr pa) (bothWays m pa w v).left
+argument
+  (bothWays m pa w v).left
+has type
+  Transfer ρ σ a b c d α : Prop
+but is expected to have type
+  Transfer ρ σ a b c d α⁻¹ : Prop

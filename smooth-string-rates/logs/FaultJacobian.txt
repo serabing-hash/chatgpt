@@ -1,0 +1,19 @@
+FaultJacobian.lean:29:2: error: unsolved goals
+case refine_3
+f g : ℝ → ℝ
+c d s h : ℝ
+_p : c < d
+ps : 0 < s
+w : Path f g (s * c + h) (s * d + h)
+i : IntervalIntegrable (fun t => g (s * t + h)) volume c d
+k : IntervalIntegrable (fun t => g (s * t + h) ^ 2) volume c d
+e : (fun t => (s * g (s * t + h)) ^ 2) = fun t => s ^ 2 * g (s * t + h) ^ 2
+⊢ s * ∫ (x : ℝ) in s * c + h..s * d + h, g x ^ 2 = s⁻¹ * ∫ (z : ℝ) in s * c + h..s * d + h, g z ^ 2
+FaultJacobian.lean:70:53: error: application type mismatch
+  mul_le_mul_of_nonneg_right bd
+argument
+  bd
+has type
+  s ≤ L : Prop
+but is expected to have type
+  s⁻¹ ≤ L : Prop

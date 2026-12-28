@@ -1,0 +1,2 @@
+'Rate.threeRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.threeLimit' depends on axioms: [propext, Classical.choice, Quot.sound]

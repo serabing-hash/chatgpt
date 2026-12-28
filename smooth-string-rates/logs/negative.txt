@@ -1,0 +1,14 @@
+WrongConstant REJECTED  tactic 'apply' failed, failed to unify
+  Tendsto ?m.16685 (𝓝[>] 0) (𝓝 (4 / π))
+with
+  Tendsto (fun s => first
+WrongLift REJECTED  type mismatch, term
+  l
+after simplification has type
+  chain q ((1 - e / 2) * T j) a + (1 - e / 2) * T j ≤ ↑
+WrongEven REJECTED  application type mismatch
+  combine (pow_pos p 6) (pow_le_one₀ (LT.lt.le p) u) (pow_pos p 2) ?m.5276 ?m.5277 
+WrongOdd REJECTED  application type mismatch
+  combine (pow_pos p 6) (pow_le_one₀ (LT.lt.le p) u) ?m.7607 ?m.7608 ?m.7609 z
+argu
+MUTATIONS PASS

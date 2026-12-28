@@ -1,0 +1,5 @@
+'Rate.familyLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.slopeBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.affineEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.layerMinMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.massMinMax' depends on axioms: [propext, Classical.choice, Quot.sound]

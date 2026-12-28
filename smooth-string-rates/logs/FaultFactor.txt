@@ -1,0 +1,84 @@
+FaultFactor.lean:59:58: error: application type mismatch
+  LE.le.trans b (mul_le_mul_of_nonneg_left upper (le_of_lt i'))
+argument
+  mul_le_mul_of_nonneg_left upper (le_of_lt i')
+has type
+  ρ (2 * c - 0) * U ≤ ρ (2 * c - 0) * T j : Prop
+but is expected to have type
+  √(1 + e / 2) * U ≤ √(1 - e / 2) * T j : Prop
+FaultFactor.lean:115:2: error: tactic 'apply' failed, failed to unify
+  let y := earlyRoot q (lastLen b d) e n j;
+  ∃ U,
+    0 < U ∧
+      IsLeast (levels ρ 0 (2 * C) j) (freq b a q d j ^ 2) ∧
+        IsLeast (levels σ 0 (2 * C) j) (y ^ 2) ∧
+          IsLeast (levels (lifted ρ η) 0 (2 * C) j) (U ^ 2) ∧
+            IsLeast (levels (exactWell q (lastLen b d) e n) 0 (2 * C) j) (T j ^ 2) ∧
+              U ≤ T j ∧
+                T j ≤ y ∧
+                  y ≤ freq b a q d j / (1 - e / 2) ∧
+                    freq b a q d j ≤ √(1 + e / 2) * U ∧
+                      (1 - e / 2) * T j ≤ freq b a q d j ∧ freq b a q d j ≤ √(1 - e / 2) * T j
+with
+  let S := freq b a q d j;
+  let y := earlyRoot q (lastLen b d) e (count b a) j;
+  ∃ U,
+    0 < U ∧
+      IsLeast (levels ρ 0 (2 * width q (lastLen b d) (count b a) 1) j) (S ^ 2) ∧
+        IsLeast (levels σ 0 (2 * width q (lastLen b d) (count b a) 1) j) (y ^ 2) ∧
+          IsLeast (levels (lifted ρ (tilt q e (count b a) 1)) 0 (2 * width q (lastLen b d) (count b a) 1) j) (U ^ 2) ∧
+            IsLeast (levels (exactWell q (lastLen b d) e (count b a)) 0 (2 * width q (lastLen b d) (count b a) 1) j)
+                (T j ^ 2) ∧
+              U ≤ T j ∧
+                T j ≤ y ∧ y ≤ S / (1 - e / 2) ∧ S ≤ √(1 + e / 2) * U ∧ (1 - e / 2) * T j ≤ S ∧ S ≤ √(1 + e / 2) * T j
+case intro.intro.intro.intro.intro.intro.intro.intro.intro.intro.intro.intro.intro
+d q e : ℝ
+b : Bool
+a : ℕ
+pq : 0 < q
+sq : q ≤ 1
+pd : 0 < d
+qd : q ≤ lastLen b d
+pe : 0 < e
+se : e ≤ 1
+D : ℝ := lastLen b d
+n : ℕ := count b a
+C : ℝ := width q D n 1
+η : ℝ := tilt q e n 1
+f : ℝ → ℝ := exactWell q D e n
+pD : 0 < lastLen b d
+ph : 0 < η
+pan : Panels q (lastLen b d) e (tilt q e n 1) n (exactWell q (lastLen b d) e n) 1 (width q (lastLen b d) n 1)
+hw : Well (exactWell q (lastLen b d) e n) (width q (lastLen b d) n 1)
+right✝ : Tiles q (lastLen b d) e n (exactWell q (lastLen b d) e n) 1 (width q (lastLen b d) n 1)
+F : ℝ → ℝ → ℝ
+T : ℕ → ℝ
+h : Shots (exactWell q (lastLen b d) e n) (width q (lastLen b d) n 1) F T
+ac : Actual (exactWell q (lastLen b d) e n) (width q (lastLen b d) n 1) T
+un : Actual (specific b a q d e) (1 / 2) T
+ρ : ℝ → ℝ
+i : Stair ρ q (lastLen b d) 0 C n 1 0 0
+i' : 0 < ρ (2 * C - 0)
+σ : ℝ → ℝ
+k : Stair σ q (lastLen b d) e C n 1 0 0
+k' : 0 < σ (2 * C - 0)
+align : Matched ρ σ (1 - e / 2) (1 + e / 2) 0 (2 * C) 0 (2 * C)
+fw : Transfer ρ σ 0 (2 * C) 0 (2 * C) (1 - e / 2)⁻¹
+bw : Transfer σ ρ 0 (2 * C) 0 (2 * C) (1 + e / 2)
+br : ∀ x ∈ Ioo 0 (2 * C), σ x ≤ f x ∧ f x ≤ ρ x + η ∧ ρ x + η ≤ (1 + e / 2) * ρ x
+j : ℕ
+pj : 0 < j
+eq : phase b a q d (freq b a q d j) = ↑j
+ps : 0 < freq b a q d j
+⊢ let S := freq b a q d j;
+  let y := earlyRoot q (lastLen b d) e (count b a) j;
+  ∃ U,
+    0 < U ∧
+      IsLeast (levels ρ 0 (2 * width q (lastLen b d) (count b a) 1) j) (S ^ 2) ∧
+        IsLeast (levels σ 0 (2 * width q (lastLen b d) (count b a) 1) j) (y ^ 2) ∧
+          IsLeast (levels (lifted ρ (tilt q e (count b a) 1)) 0 (2 * width q (lastLen b d) (count b a) 1) j) (U ^ 2) ∧
+            IsLeast (levels (exactWell q (lastLen b d) e (count b a)) 0 (2 * width q (lastLen b d) (count b a) 1) j)
+                (T j ^ 2) ∧
+              U ≤ T j ∧
+                T j ≤ y ∧ y ≤ S / (1 - e / 2) ∧ S ≤ √(1 + e / 2) * U ∧ (1 - e / 2) * T j ≤ S ∧ S ≤ √(1 + e / 2) * T j
+'Rate.Variation.remark63' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

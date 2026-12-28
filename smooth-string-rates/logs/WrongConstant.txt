@@ -1,0 +1,13 @@
+WrongConstant.lean:79:2: error: tactic 'apply' failed, failed to unify
+  Tendsto ?m.16685 (𝓝[>] 0) (𝓝 (4 / π))
+with
+  Tendsto (fun s => firstDeficit s / s ^ 3) (𝓝[>] 0) (𝓝 (3 / π))
+h : Tendsto (fun s => s ^ 3) (𝓝[>] 0) (𝓝 0)
+p : ∀ᶠ (s : ℝ) in 𝓝[>] 0, 0 < s
+dn : Tendsto (fun s => s ^ 3) (𝓝[>] 0) (𝓝[≠] 0)
+lim : Tendsto (fun s => arctan (s ^ 3) / s ^ 3) (𝓝[>] 0) (𝓝 1)
+ar : Tendsto (fun s => arctan (s ^ 3)) (𝓝[>] 0) (𝓝 0)
+u : Tendsto ((fun k => 4 / π * (arctan (k ^ 3) / k ^ 3)) / fun k => 1 + 2 / π * arctan (k ^ 3)) (𝓝[>] 0) (𝓝 (4 / π))
+⊢ Tendsto (fun s => firstDeficit s / s ^ 3) (𝓝[>] 0) (𝓝 (3 / π))
+'Rate.threeRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.threeLimit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

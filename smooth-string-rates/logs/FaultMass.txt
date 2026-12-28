@@ -1,0 +1,28 @@
+FaultMass.lean:44:19: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  s⁻¹ • ∫ (x : ℝ) in s * ?m.2277 + ?d..s * ?m.2278 + ?d, ρ x * f x ^ 2
+ρ f : ℝ → ℝ
+c d s h : ℝ
+σ : ℝ → ℝ
+p : c < d
+ps : 0 < s
+matchW : ∀ t ∈ Ioo c d, σ t = ρ (s * t + h)
+⊢ ∫ (z : ℝ) in c..d, σ z * (fun t => f (s * t + h)) z ^ 2 = s • ∫ (z : ℝ) in s * c + h..s * d + h, ρ z * f z ^ 2
+FaultMass.lean:73:40: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ?a * ?b⁻¹
+case intro
+ρ : ℝ → ℝ
+c d L s h : ℝ
+σ : ℝ → ℝ
+p : c < d
+ps : 0 < s
+matchW : ∀ t ∈ Ioo c d, σ t = ρ (s * t + h)
+bd : s ≤ L
+w : Weight ρ (s * c + h) (s * d + h)
+j : ℕ
+A B : Frame j
+z : Coef j
+hz : Path (val A z) (val B z) (s * c + h) (s * d + h)
+ct : Path (fun t => val A z (s * t + h)) (fun t => s * val B z (s * t + h)) c d
+eq : en (fun t => s * val B z (s * t + h)) c d = s * en (val B z) (s * c + h) (s * d + h)
+ab : s * c + h ≤ s * d + h
+⊢ mass ρ (val A z) (s * c + h) (s * d + h) ≤ L * s * mass ρ (val A z) (s * c + h) (s * d + h)

@@ -1,0 +1,71 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release) | python-flint 0.9.0
+Compiled Kernel104
+Compiled Jump
+Compiled Index Phase
+Compiled ListCheck Window
+Compiled Flow
+Compiled Uniform
+Compiled Sharp
+Compiled Physical
+Compiled Odd
+Compiled Polar
+Compiled Shoot4 Smooth4
+Compiled Local4 Make4 Rebuild Roots4
+Compiled Sturm4
+Compiled Ranks4
+Compiled Link4
+Compiled Lower4 Unit4
+Compiled Result4
+Compiled Families4
+Compiled Explicit Squared
+Compiled Contrast
+Compiled Bracket Forms Power Three
+Compiled Tight
+Compiled Cross
+Compiled Shifted
+Compiled Steps
+Compiled Together
+Compiled Identities
+Compiled Energy
+Compiled Picone
+Compiled Nodal
+Compiled Glue
+Compiled Rayleigh
+Compiled MinMax
+Compiled Affine
+Compiled Match
+Compiled Seam
+Compiled Flight
+Compiled ReflectStep
+Compiled Stair
+Compiled Chunks
+Compiled Aligned
+Compiled Envelope
+Compiled Raised
+Compiled Variational
+Compiled Charts
+Compiled Details
+Compiled Literal
+Compiled Complete
+Compiled Limits
+1. Clean compilation PASS
+Audit4 verified 28
+CheckAll verified 31
+Audit60 verified 100
+60 modules, 684 declarations, safe present 627, skipped 57
+60 modules, 684 declarations, safe present 627, skipped 57
+remark63 verified dependencies 319
+full63 verified dependencies 343
+first63 verified dependencies 383
+even63 verified dependencies 393
+odd63 verified dependencies 392
+2. Axioms, replay and dependencies PASS
+negative PASS
+mutate PASS
+enclosures PASS
+rank_trace PASS
+angle_test PASS
+targets PASS
+independent PASS
+3. Negative controls and independent calculations PASS
+Release audit PASS

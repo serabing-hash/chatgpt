@@ -1,0 +1,8 @@
+Square sInf (levels ρ 0 (2*c) j) = (T j)^2 -> sInf (levels ρ 0 (2*c) j) = T j REJECTED FaultSquare.lean:78:32: error: application type mismatch
+Nodes (n : Nodes c u j) -> (n : Nodes c u (j+1)) REJECTED FaultNodes.lean:41:6: error: type mismatch
+Jacobian s*en g (s*c+h) (s*d+h) -> s⁻¹*en g (s*c+h) (s*d+h) REJECTED FaultJacobian.lean:29:2: error: unsolved goals
+Mass s⁻¹*mass ρ f (s*c+h) (s*d+h) -> s*mass ρ f (s*c+h) (s*d+h) REJECTED FaultMass.lean:44:19: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expre
+Slope Transfer ρ σ a b c d α⁻¹ -> Transfer ρ σ a b c d α REJECTED FaultSlope.lean:69:29: error: application type mismatch
+Endpoint IsLeast (levels ρ 0 (2*c) j) (t^2) -> IsLeast (levels ρ 0 (2*c) (j+1)) (t^2) REJECTED FaultEndpoint.lean:90:2: error: tactic 'apply' failed, failed to unify
+Factor S ≤ √(1+e/2)*T j := by -> S ≤ √(1-e/2)*T j := by REJECTED FaultFactor.lean:59:58: error: application type mismatch
+7/7 negative controls rejected

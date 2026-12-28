@@ -1,0 +1,85 @@
+WrongOdd.lean:53:35: error: application type mismatch
+  combine (pow_pos p 6) (pow_le_one₀ (LT.lt.le p) u) ?m.7607 ?m.7608 ?m.7609 z
+argument
+  z
+has type
+  ContrastRate false a (specific false a (s ^ 6) (3 * s ^ 3) (s ^ 3 / 4 / 8)) (1 / 8) 90 (1 / (4 * ↑a)) : Prop
+but is expected to have type
+  ContrastRate false a (specific false a (s ^ 6) (3 * s ^ 3) (s ^ 3 / 4 / 8)) (1 / 8) 90 (1 / (4 * (↑a + 1))) : Prop
+def Rate.Joint : Bool → ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun b a q d e C K α =>
+  let ρ := Rate.specific b a q d e;
+  (∀ x ∈ Icc 0 1, ρ (1 / 2) ≤ ρ x ∧ ρ x ≤ ρ 0) ∧
+    Rate.contrastRatio ρ = 1 / (q ^ Rate.count b a) ^ 2 + e / 2 ∧
+      (∃ T, Rate.Actual ρ (1 / 2) T) ∧
+        ∀ (T : ℕ → ℝ),
+          Rate.Actual ρ (1 / 2) T →
+            (C * Rate.contrastRatio ρ ^ (-α) ≤ Rate.deviation b a T ∧
+                Rate.deviation b a T ≤ K * Rate.contrastRatio ρ ^ (-α)) ∧
+              ∀ (j : ℕ),
+                0 < j →
+                  let y := Rate.earlyRoot q (Rate.lastLen b d) e (Rate.count b a) j;
+                  T j ≤ y ∧
+                    y ≤ Rate.freq b a q d j / (1 - e / 2) ∧
+                      (1 - e / 2) * T j ≤ Rate.freq b a q d j ∧ Rate.freq b a q d j ≤ √(1 + e / 2) * T j
+def Rate.firstDeficit : ℝ → ℝ :=
+fun s =>
+  let S := Rate.freq false 1 (s ^ 6) (s ^ 2);
+  1 - S 1 / (S (Rate.rank false 1) * Rate.U false 1 1)
+def Rate.Panels : ℝ → ℝ → ℝ → ℝ → ℕ → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun q d e η x x_1 x_2 x_3 =>
+  Nat.brecOn (motive := fun x => (ℝ → ℝ) → ℝ → ℝ → Prop) x
+    (fun x f x_4 x_5 x_6 =>
+      (match (motive := (x : ℕ) → (ℝ → ℝ) → ℝ → ℝ → Nat.below (motive := fun x => (ℝ → ℝ) → ℝ → ℝ → Prop) x → Prop) x,
+          x_4, x_5, x_6 with
+        | 0, ρ, w, c => fun x => c = d * Rate.H / w ∧ Rate.Bands ρ w w c e η
+        | n.succ, ρ, w, c => fun x =>
+          0 < c - Rate.H / w ∧
+            Rate.Bands ρ w (q * w) (Rate.H / w) e η ∧ x.1 (fun x => ρ (Rate.H / w + x)) (q * w) (c - Rate.H / w))
+        f)
+    x_1 x_2 x_3
+def Rate.Bands : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun ρ w v L e η =>
+  ∀ x ∈ Icc 0 L,
+    (if x ≤ (1 - e / 2) * L then w ^ 2 else v ^ 2) ≤ ρ x ∧ ρ x ≤ w ^ 2 + η ∧ w ^ 2 + η ≤ (1 + e / 2) * w ^ 2
+def Rate.ContrastRate : Bool → ℕ → (ℝ → ℝ) → ℝ → ℝ → ℝ → Prop :=
+fun b a ρ C K α =>
+  (∀ x ∈ Icc 0 1, ρ (1 / 2) ≤ ρ x ∧ ρ x ≤ ρ 0) ∧
+    ∃ T,
+      Rate.Actual ρ (1 / 2) T ∧
+        C * Rate.contrastRatio ρ ^ (-α) ≤ Rate.deviation b a T ∧ Rate.deviation b a T ≤ K * Rate.contrastRatio ρ ^ (-α)
+Rate.threeRoots {q d : ℝ} (pq : 0 < q) (pd : 0 < d) :
+  let S := Rate.freq false 1 q d;
+  let β := S 1 * Rate.H;
+  0 < β ∧ β < Rate.H ∧ β + arctan (q * tan β) = Rate.H ∧ S 1 = 1 - 2 / π * arctan √q ∧ S 3 = 2 - S 1
+Rate.threeLimit : Tendsto (fun s => Rate.firstDeficit s / s ^ 3) (𝓝[>] 0) (𝓝 (4 / π))
+Rate.tightFrequencies {q d e : ℝ} (pq : 0 < q) (sq : q ≤ 1) (pd : 0 < d) (pe : 0 < e) (se : e ≤ 1) (b : Bool) (a : ℕ) :
+  ∃ T,
+    Rate.Actual (Rate.exactWell q (Rate.lastLen b d) e (Rate.count b a))
+        (Rate.width q (Rate.lastLen b d) (Rate.count b a) 1) T ∧
+      Rate.Actual (Rate.specific b a q d e) (1 / 2) T ∧
+        ∀ (j : ℕ), 0 < j → (1 - e / 2) * T j ≤ Rate.freq b a q d j ∧ Rate.freq b a q d j ≤ √(1 + e / 2) * T j
+Rate.shiftedCheck {q d e : ℝ} (pq : 0 < q) (sq : q ≤ 1) (pd : 0 < d) (pe : 0 < e) (se : e ≤ 1) (b : Bool) (a : ℕ)
+  {V : ℕ → ℝ} (av : Rate.Actual (Rate.specific b a q d e) (1 / 2) V) (j : ℕ) (hj : 0 < j) :
+  let D := Rate.lastLen b d;
+  let n := Rate.count b a;
+  let y := Rate.earlyRoot q D e n j;
+  Rate.earlyPhase q D e n y = ↑j ∧
+    V j ≤ y ∧ y ≤ Rate.freq b a q d j / (1 - e / 2) ∧ Rate.freq b a q d j ≤ √(1 + e / 2) * V j
+Rate.layerMinMax {X I ι : Type} {C : I → Set X} {S T : ℝ} (F : Finset ι) (E M : X → ι → ℝ) (σ : ι → ℝ) {a : ℝ}
+  (p : 0 < a) (lo : ∀ i ∈ F, a ≤ σ i) (ne : ∀ (x : X), ∀ i ∈ F, 0 ≤ E x i) (nm : ∀ (x : X), ∀ i ∈ F, 0 ≤ M x i)
+  (pm : ∀ (x : X), 0 < ∑ i ∈ F, M x i)
+  (l : IsGLB (Rate.upperQuotients C fun x => (∑ i ∈ F, E x i) / ∑ i ∈ F, M x i) (S ^ 2))
+  (u : IsGLB (Rate.upperQuotients C fun x => (∑ i ∈ F, E x i / σ i) / ∑ i ∈ F, σ i * M x i) (T ^ 2)) (ps : 0 ≤ S) :
+  T ≤ S / a
+Rate.massMinMax {X I : Type} {C : I → Set X} {S T B : ℝ} (E M N : X → ℝ) (p : 0 < B) (ne : ∀ (x : X), 0 ≤ E x)
+  (pm : ∀ (x : X), 0 < M x) (pn : ∀ (x : X), 0 < N x) (ub : ∀ (x : X), N x ≤ B * M x)
+  (l : IsGLB (Rate.upperQuotients C fun x => E x / N x) (T ^ 2))
+  (u : IsGLB (Rate.upperQuotients C fun x => E x / M x) (S ^ 2)) (pt : 0 ≤ T) : S ≤ √B * T
+Rate.jointEven (a : ℕ) :
+  ∀ᶠ (s : ℝ) in 𝓝[>] 0,
+    Rate.Joint true a (s ^ 6) (s ^ 2) (s ^ 2 / (4 * (↑a + 1)) / 8) (1 / (8 * (↑a + 1))) 30 (1 / (6 * (↑a + 1)))
+Rate.jointOdd (a : ℕ) (ha : 1 ≤ a) :
+  ∀ᶠ (s : ℝ) in 𝓝[>] 0, Rate.Joint false a (s ^ 6) (3 * s ^ 3) (s ^ 3 / 4 / 8) (1 / 8) 90 (1 / (4 * (↑a + 1)))
+'Rate.jointEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.jointOdd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

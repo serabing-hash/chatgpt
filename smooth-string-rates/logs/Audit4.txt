@@ -1,0 +1,111 @@
+'Rate.hasRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.shootLT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.shootCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.shooting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.noDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.endZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.nodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.sturm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.makeWell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.passLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.traverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.unitModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.transportLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.smoothEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.smoothOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.evenFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.oddFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.firstMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Rate.DD : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun ρ c t => 0 < t ∧ ∃ u v, Rate.Sol ρ c t u v ∧ u 0 = 0 ∧ u (2 * c) = 0 ∧ ∃ x ∈ Set.Icc 0 (2 * c), u x ≠ 0
+def Rate.Sol : (ℝ → ℝ) → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun ρ c t u v => ∀ x ∈ Set.Icc 0 (2 * c), HasDerivAt u (v x) x ∧ HasDerivAt v (-t ^ 2 * ρ x * u x) x
+def Rate.Nodes : ℝ → (ℝ → ℝ) → ℕ → Prop :=
+fun c u j => ∃ z, Set.BijOn z (Set.Ioo 0 j) {x | x ∈ Set.Ioo 0 (2 * c) ∧ u x = 0}
+structure Rate.Actual (ρ : ℝ → ℝ) (c : ℝ) (T : ℕ → ℝ) : Prop
+number of parameters: 3
+fields:
+  Rate.Actual.well : Rate.Well ρ c
+  Rate.Actual.order : StrictMono T
+  Rate.Actual.zero : T 0 = 0
+  Rate.Actual.spectrum : ∀ (t : ℝ), Rate.DD ρ c t ↔ ∃ j, 0 < j ∧ t = T j
+  Rate.Actual.oscillation : ∀ (j : ℕ),
+      0 < j → ∃ u v, Rate.Sol ρ c (T j) u v ∧ u 0 = 0 ∧ v 0 = 1 ∧ u (2 * c) = 0 ∧ Rate.Nodes c u j
+constructor:
+  Rate.Actual.mk {ρ : ℝ → ℝ} {c : ℝ} {T : ℕ → ℝ} (well : Rate.Well ρ c) (order : StrictMono T) (zero : T 0 = 0)
+    (spectrum : ∀ (t : ℝ), Rate.DD ρ c t ↔ ∃ j, 0 < j ∧ t = T j)
+    (oscillation :
+      ∀ (j : ℕ), 0 < j → ∃ u v, Rate.Sol ρ c (T j) u v ∧ u 0 = 0 ∧ v 0 = 1 ∧ u (2 * c) = 0 ∧ Rate.Nodes c u j) :
+    Rate.Actual ρ c T
+structure Rate.Well (ρ : ℝ → ℝ) (c : ℝ) : Prop
+number of parameters: 2
+fields:
+  Rate.Well.center : 0 < c
+  Rate.Well.smooth : ContDiff ℝ (↑⊤) ρ
+  Rate.Well.pos : ∀ (x : ℝ), 0 < ρ x
+  Rate.Well.symm : ∀ (x : ℝ), ρ (2 * c - x) = ρ x
+  Rate.Well.left : StrictAntiOn ρ (Set.Icc 0 c)
+  Rate.Well.right : StrictMonoOn ρ (Set.Icc c (2 * c))
+constructor:
+  Rate.Well.mk {ρ : ℝ → ℝ} {c : ℝ} (center : 0 < c) (smooth : ContDiff ℝ (↑⊤) ρ) (pos : ∀ (x : ℝ), 0 < ρ x)
+    (symm : ∀ (x : ℝ), ρ (2 * c - x) = ρ x) (left : StrictAntiOn ρ (Set.Icc 0 c))
+    (right : StrictMonoOn ρ (Set.Icc c (2 * c))) : Rate.Well ρ c
+def Rate.U : Bool → ℕ → ℕ → ℝ :=
+fun b a j =>
+  if j ≤ 2 * (a + 1) * Rate.cell a j + Rate.rank b a then 2 * ↑(Rate.cell a j) + 1 else 2 * ↑(Rate.cell a j) + 2
+def Rate.rank : Bool → ℕ → ℕ :=
+fun b a => if b = true then 2 * (a + 1) else 2 * a + 1
+def Rate.errors : Bool → ℕ → (ℕ → ℝ) → Set ℝ :=
+fun b a T => {x | ∃ j, 0 < j ∧ x = |T j / (T (Rate.rank b a) * Rate.U b a j) - 1|}
+def Rate.deviation : Bool → ℕ → (ℕ → ℝ) → ℝ :=
+fun b a T => sSup (Rate.errors b a T)
+Rate.evenFamily (a : ℕ) :
+  ∃ ρ T,
+    ∀ (s : Rate.smallS),
+      Rate.Actual (ρ s) (1 / 2) (T s) ∧
+        ↑s ^ 2 / (8 * (↑a + 1)) ≤ Rate.deviation true a (T s) ∧ Rate.deviation true a (T s) ≤ 15 * ↑s ^ 2
+Rate.oddFamily (a : ℕ) (ha : 1 ≤ a) :
+  ∃ ρ T,
+    ∀ (s : Rate.smallS),
+      Rate.Actual (ρ s) (1 / 2) (T s) ∧
+        ↑s ^ 3 / 8 ≤ Rate.deviation false a (T s) ∧ Rate.deviation false a (T s) ≤ 45 * ↑s ^ 3
+Rate.firstMode {ε : ℝ} (p : 0 < ε) : ∃ ρ T, Rate.Actual ρ (1 / 2) T ∧ Rate.deviation false 0 T < ε
+'Rate.checkList' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate.checkList (b : Bool) (a j : ℕ) (hj : 0 < j) :
+  let p := 2 * (a + 1);
+  let n := Rate.cell a j + 1;
+  (∀ (i : ℕ), j ≤ p * i ↔ n ≤ i) ∧ Rate.U b a j = 2 * ↑n - 1 + if b = false ∧ p ∣ j then 1 else 0
+'Rate.explicitEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate.explicitEven {s : ℝ} (a : ℕ) (p : 0 < s) (hs : s ^ 2 ≤ 1 / 128) :
+  ∃ ρ T,
+    ρ = Rate.specific true a (s ^ 6) (s ^ 2) (s ^ 2 / (4 * (↑a + 1)) / 8) ∧
+      Rate.Actual ρ (1 / 2) T ∧
+        Rate.Near T (Rate.freq true a (s ^ 6) (s ^ 2)) (s ^ 2 / (4 * (↑a + 1)) / 8) ∧
+          s ^ 2 / (8 * (↑a + 1)) ≤ Rate.deviation true a T ∧
+            Rate.deviation true a T ≤ 15 * s ^ 2 ∧
+              ∀ (N : ℕ), ∃ j, N < j ∧ s ^ 2 / (8 * (↑a + 1)) ≤ |T j / (T (Rate.rank true a) * Rate.U true a j) - 1|
+'Rate.explicitOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate.explicitOdd {s : ℝ} (a : ℕ) (ha : 1 ≤ a) (p : 0 < s) (hs : s ^ 2 ≤ 1 / 128) :
+  ∃ ρ T,
+    ρ = Rate.specific false a (s ^ 6) (3 * s ^ 3) (s ^ 3 / 4 / 8) ∧
+      Rate.Actual ρ (1 / 2) T ∧
+        Rate.Near T (Rate.freq false a (s ^ 6) (s ^ 2)) (s ^ 3 / 4 / 8) ∧
+          s ^ 3 / 8 ≤ Rate.deviation false a T ∧
+            Rate.deviation false a T ≤ 45 * s ^ 3 ∧ s ^ 3 / 8 ≤ |T 1 / (T (Rate.rank false a) * Rate.U false a 1) - 1|
+'Rate.explicitFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate.explicitFirst {ε : ℝ} (p : 0 < ε) :
+  let δ := min (ε / 30) (1 / 128);
+  ∃ ρ T, ρ = Rate.specific false 0 (δ ^ 2 / 8) δ δ ∧ Rate.Actual ρ (1 / 2) T ∧ Rate.deviation false 0 T < ε
+'Rate.contrastCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate.contrastCheck {q d e : ℝ} (pq : 0 < q) (sq : q ≤ 1) (pd : 0 < d) (pe : 0 < e) (se : e ≤ 1) (b : Bool) (a : ℕ) :
+  let ρ := Rate.specific b a q d e;
+  (∀ x ∈ Set.Icc 0 1, ρ (1 / 2) ≤ ρ x ∧ ρ x ≤ ρ 0) ∧ ρ 0 / ρ (1 / 2) = 1 / (q ^ Rate.count b a) ^ 2 + e / 2
+'Rate.squaredCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate.squaredCheck {ρ : ℝ → ℝ} {T : ℕ → ℝ} {b : Bool} {a : ℕ} {B : ℝ} (ac : Rate.Actual ρ (1 / 2) T)
+  (up : Rate.UniformError b a T B) :
+  Rate.deviation b a T ≤ sSup (Rate.squaredErrors b a T) ∧
+    sSup (Rate.squaredErrors b a T) ≤ (2 + Rate.deviation b a T) * Rate.deviation b a T

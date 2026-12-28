@@ -1,0 +1,20 @@
+WrongLift.lean:75:14: error: type mismatch, term
+  l
+after simplification has type
+  chain q ((1 - e / 2) * T j) a + (1 - e / 2) * T j ≤ ↑j ∧
+    ↑j ≤ chain q (√(1 + e / 2) * T j) a + √(1 + e / 2) * T j : Prop
+but is expected to have type
+  chain q ((1 - e / 2) * T j) a + (1 - e / 2) * T j ≤ ↑j ∧
+    ↑j ≤ chain q (√(1 - e / 2) * T j) a + √(1 - e / 2) * T j : Prop
+WrongLift.lean:75:14: error: type mismatch, term
+  l
+after simplification has type
+  chain q ((1 - e / 2) * T j) (a + 1) + d * ((1 - e / 2) * T j) ≤ ↑j ∧
+    ↑j ≤ chain q (√(1 + e / 2) * T j) (a + 1) + d * (√(1 + e / 2) * T j) : Prop
+but is expected to have type
+  chain q ((1 - e / 2) * T j) (a + 1) + d * ((1 - e / 2) * T j) ≤ ↑j ∧
+    ↑j ≤ chain q (√(1 - e / 2) * T j) (a + 1) + d * (√(1 - e / 2) * T j) : Prop
+WrongLift.lean:50:87: error: unsolved goals
+unknown goal
+WrongLift.lean:50:87: error: unknown metavariable '?_uniq.25644'
+'Rate.tightFrequencies' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

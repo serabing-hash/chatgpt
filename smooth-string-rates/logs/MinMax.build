@@ -1,0 +1,1 @@
+'Rate.Variation.actualRayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]

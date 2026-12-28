@@ -1,0 +1,21 @@
+FaultNodes.lean:41:6: error: type mismatch
+  BijOn.image_eq hz
+has type
+  z '' Ioo 0 (j + 1) = {x | x ∈ Ioo 0 (2 * c) ∧ u x = 0} : Prop
+but is expected to have type
+  z '' Ioo 0 j = {x | x ∈ Ioo 0 (2 * c) ∧ u x = 0} : Prop
+FaultNodes.lean:45:69: error: type mismatch
+  hz.right.left
+has type
+  InjOn z (Ioo 0 (j + 1)) : Prop
+but is expected to have type
+  InjOn z (Ioo 0 j) : Prop
+FaultNodes.lean:62:64: error: application type mismatch
+  fromNodes ?m.1770 h.center z en t
+argument
+  t
+has type
+  Nodes c (wave ρ (F (V j)) c (V j)) j : Prop
+but is expected to have type
+  Nodes c (wave ρ (F (V j)) c (V j)) (?m.1769 + 1) : Prop
+'Rate.Variation.actualRayleigh' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

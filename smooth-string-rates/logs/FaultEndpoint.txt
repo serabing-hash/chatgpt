@@ -1,0 +1,40 @@
+FaultEndpoint.lean:90:2: error: tactic 'apply' failed, failed to unify
+  IsLeast (levels ?m.20376 0 (2 * c) j) ?m.20383
+with
+  IsLeast (levels ρ 0 (2 * c) (j + 1)) (t ^ 2)
+case intro.intro.intro.intro.intro.intro.intro.intro
+ρ : ℝ → ℝ
+c t w : ℝ
+j : ℕ
+pc : 0 < c
+pw : 0 < w
+pt : 0 < t
+pj : 0 < j
+wt : Weight ρ 0 (2 * c)
+u v F : ℝ → ℝ
+A : ℝ
+h : Track ρ c t c u v F
+left✝ : 0 < A
+e : F c = ↑j * H
+l : v c = A * cos (F c)
+r : t * w * u c = A * sin (F c)
+S : ℝ := (-1) ^ j
+sn : S ≠ 0
+U : ℝ → ℝ := fun x => -S * u (2 * c - x)
+V : ℝ → ℝ := fun x => S * v (2 * c - x)
+G : ℝ → ℝ := fun x => ↑j * π - F (2 * c - x)
+rc : c ≤ 2 * c
+back : ∀ x ∈ Icc c (2 * c), 2 * c - x ∈ Icc 0 c
+z : ↑j * π - F c = F c
+uc : u c = U c
+vc : v c = V c
+fc : F c = G c
+du : ∀ x ∈ Icc c (2 * c), HasDerivAt U (V x) x
+cv : ContinuousOn V (Icc c (2 * c))
+ct : ContinuousOn (splice c F G) (Icc 0 (2 * c))
+sm : StrictMonoOn (splice c F G) (Icc 0 (2 * c))
+st : splice c F G 0 = 0
+ed : splice c F G (2 * c) = ↑j * π
+zz : ∀ x ∈ Icc 0 (2 * c), splice c u U x = 0 ↔ sin (splice c F G x) = 0
+p2 : 0 ≤ 2 * c
+⊢ IsLeast (levels ρ 0 (2 * c) (j + 1)) (t ^ 2)

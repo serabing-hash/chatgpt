@@ -1,0 +1,9 @@
+FaultSquare.lean:78:32: error: application type mismatch
+  ⟨IsLeast.isGLB (actualMinMax ac j pj), IsLeast.csInf_eq (actualMinMax ac j pj)⟩
+argument
+  IsLeast.csInf_eq (actualMinMax ac j pj)
+has type
+  sInf (levels ρ 0 (2 * c) j) = T j ^ 2 : Prop
+but is expected to have type
+  sInf (levels ρ 0 (2 * c) j) = T j : Prop
+'Rate.Variation.actualRayleigh' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

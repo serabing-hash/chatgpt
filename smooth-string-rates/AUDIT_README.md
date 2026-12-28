@@ -1,26 +1,33 @@
-# Reproduction and review
+# Verification guide for v1.1.0
 
-## Check the statements first
+Read the [paper](https://doi.org/10.5281/zenodo.25705434) with the [source map](README.md). This release contains the Lean development and its verification material. The paper and its TeX source are deposited separately. All positive ranks are covered for each chosen member of the family. The rates describe that construction. Optimality across all densities, historical priority and the correctness of numerical programs are outside the proof.
 
-Inspect the printed definitions in logs/lean.txt and read Families4.lean with Result4.lean. Confirm the following points independently.
+## 1. Statement and build
 
-1. The physical Dirichlet condition is existential in a nonzero solution. The angle is not part of its definition. T(0) = 0 is an index convention.
-2. The quantifier over observation ranks is inside the choice of the density. The set entering the supremum contains rank 1 and is bounded above. U is given in blocks of length 2(a+1).
-3. The family results take only the rank parameters and, for odd m, a ≥ 1. The parameter subtype supplies 0 < s and s² ≤ 1/128. There is no hypothesis postulating closeness to the limiting list.
-4. The claims concern the constructed family, including all positive ranks. They make no assertion about the best possible exponent at fixed contrast or the priority of the result.
+Follow README.md. The program verify.py runs in a fresh directory. It selects 60 mathematical modules and compiles them in dependency order with warnings treated as errors. The other five Lean files are audit drivers. Recheck.lean is the retained historical checker. Replay60.lean is used for this release. No compiled project files are distributed.
 
-## Rebuild and replay
+Inspect Rate.DD, Actual, specific, deviation, Result and the explicit family statements. The order of quantifiers matters. One density works for every observation rank. Rank zero is an indexing convention. In the contrast conclusion check the right-hand filter at zero and the restriction a ≥ 1 in the odd case. In Remark 5.3 the constant 4/π concerns the unsmoothed step model.
 
-Run the commands in README.md. The recorded run used the preconfigured mathlib path. The shell script builds 28 mathematical modules and Audit4.lean with warnings as errors. Compare the output against logs/lean.txt. The 28 audited results depend on propext, Classical.choice and Quot.sound. Recheck.lean imports the external dependencies in a fresh environment and submits the project declarations to Lean.Environment.replay. This uses the Lean kernel again. The 34 excluded names in the recorded run are compiler-generated runtime auxiliaries. Recheck.lean also rejects project axioms and verifies that the designated conclusions were absent from the base environment. A zero in place of 15 in the even upper bound should cause type checking to fail with the original proof.
+## 2. Kernel and proof dependencies
 
-Confirm the line "Safe declarations present after replay: 301". The replay checks that each of the 301 safe declarations was absent from the clean base and present afterwards. There are 335 declarations in all. The run may interleave module messages differently. Six of the 28 audited statements also print their axiom sets in the individual source files. Count unique names, or restrict the count to the Audit4 portion of the log.
+Audit4, CheckAll and Audit60 list 28, 31 and 100 named results, respectively. Each axiom list must be a subset of propext, Classical.choice and Quot.sound. Replay60 collects the mathematical declarations, imports their external dependencies in a fresh environment, rejects added axioms and replays the safe declarations. The two replays use the same Lean implementation. Inspect [the dependency report](logs/kernel.txt) and compare the two runs by name sets. Of 684 declarations, 627 are safe. The other 57 are runtime auxiliaries. The traversal rejects unsafe or partial dependencies and sorryAx for each of 142 selected roots. The set of roots is distinct from the axiom list.
 
-## Check by whole-string propagation
+For the direct comparison read Bracket, Tight, Cross, Shifted and Steps. For the variational proof inspect these links in Rate.Variation.
 
-The numerical verifier uses two bounding piecewise constant strings and the state (u′,tu), with no half-string jump recursion. The nominal layers before unit normalization have lengths (π/2) times the stored lengths. At each transition the lower density takes the new level early. The upper density takes the old level throughout and adds the quadratic tilt budget everywhere. Pointwise comparison bounds the eigenfrequencies by the min–max principle. The code records 30 parameter combinations, 525 bracket pairs and 30 normalized lower-bound checks. It also tests failure on deleting the short layer for m = 2. Finite examples have no role in the Lean premises.
+- Energy, Picone, Nodal and Glue use the integral primitive and a square-integrable velocity. On each nodal interval the trial function vanishes at the two ends. Cauchy–Schwarz controls the quotient at a simple zero.
+- Rayleigh and MinMax give the dimension argument and a minimizing space built by independent multiples of the mode on its nodal intervals. Limits identifies the infimum of individual suprema. The quotient is energy over weighted mass. The spectral value is the square of the frequency.
+- Seam, Flight, ReflectStep, Stair, Chunks and Raised construct the comparison modes. Check the node count, continuity of the state and one-sided differential equations across jumps.
+- Affine, Match, Aligned and Charts use inverse coordinate slopes. For forward slope σ, the energy scales by 1/σ and the mass by σ. The two maps invert each other on closed cells for values and on half-open cells for velocities.
+- Envelope, Variational, Literal and Complete transfer the forms and identify the reflected representatives. The dependency checks for full63 require the nodal, variational and affine proofs and exclude the direct angle inequality and the abstract comparison lemmas of Forms. Read first63, even63 and odd63 for the parameter choices.
 
-For p = 16 and k = 1,000,000,007, the bracket loop includes p(k+1) while the even ratio test uses pk. Their maxima differ by 16. A mismatch now stops the computation. The example in Remark 5.3, the min–max check in Remark 6.3 and the asymptotic restatement in Corollary 8.1 are analytic arguments in the article. The code proves the exact contrast used there.
+## 3. Attempts to falsify the implementation
 
-## Independent review prompt
+The four tests in negative.py and seven in mutate.py modify copies in the fresh directory. Each changed source must fail with an elaboration error. Inspect the Wrong and Fault reports. These expected failures test sensitivity of the supplied proofs. They are not counterexamples to the paper.
 
-Starting with the DD definition and the density construction, try to find a missing mode, a jump with reversed scaling, a rank that is outside both the local and tail estimates, or an incorrect sign when passing the lower bound through normalization. Rebuild without project binaries. Check hashes, inspect the axiom list, then compare the independent enclosure output. Record a failing case verbatim. Use PASS only for a complete reproduction, HOLD for missing dependencies or an unresolved mismatch, and FAIL for a verified counterexample, failed proof or changed artifact under the same manifest.
+The numerical checks use python-flint 0.9.0. See logs/arb.txt for 525 brackets and 30 witnesses, logs/rank_trace.txt for the two largest indices, logs/angle_test.txt for the midpoint computation and logs/targets.txt for the sharper checks. The file independent.py tests 320 piecewise linear paths in rational arithmetic and compares 2,880 interval counts from tridiagonal inertia and full transfer at 1,536 bits. Algorithms share Arb. Finite tests cannot establish an infinite-rank conclusion.
+
+## Decision and independent review
+
+PASS requires matching hashes, a successful build, the specified axiom and replay results, all expected rejections, successful numerical checks and agreement with the paper. HOLD applies to absent prerequisites, missing evidence or an unresolved correspondence. FAIL applies to a reproducible contradiction, an unexpected axiom, or an incorrect bound. Stop on any unexpected error. A missing compiler is not a mathematical contradiction.
+
+A second reviewer can begin with the paper alone. Write down the quantifiers, the exceptional ranks, the two contrast powers and the direction of each coordinate change before reading the source. Compare them with the printed statements, inspect the proof dependencies, then rebuild without the recorded project outputs. Record any extra hypothesis, unattained bound or change of index. The recorded checks are internal reproducibility tests and do not certify external peer review.

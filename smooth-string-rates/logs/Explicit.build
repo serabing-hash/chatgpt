@@ -1,0 +1,21 @@
+Rate.explicitEven {s : ℝ} (a : ℕ) (p : 0 < s) (hs : s ^ 2 ≤ 1 / 128) :
+  ∃ ρ T,
+    ρ = Rate.specific true a (s ^ 6) (s ^ 2) (s ^ 2 / (4 * (↑a + 1)) / 8) ∧
+      Rate.Actual ρ (1 / 2) T ∧
+        Rate.Near T (Rate.freq true a (s ^ 6) (s ^ 2)) (s ^ 2 / (4 * (↑a + 1)) / 8) ∧
+          s ^ 2 / (8 * (↑a + 1)) ≤ Rate.deviation true a T ∧
+            Rate.deviation true a T ≤ 15 * s ^ 2 ∧
+              ∀ (N : ℕ), ∃ j, N < j ∧ s ^ 2 / (8 * (↑a + 1)) ≤ |T j / (T (Rate.rank true a) * Rate.U true a j) - 1|
+Rate.explicitOdd {s : ℝ} (a : ℕ) (ha : 1 ≤ a) (p : 0 < s) (hs : s ^ 2 ≤ 1 / 128) :
+  ∃ ρ T,
+    ρ = Rate.specific false a (s ^ 6) (3 * s ^ 3) (s ^ 3 / 4 / 8) ∧
+      Rate.Actual ρ (1 / 2) T ∧
+        Rate.Near T (Rate.freq false a (s ^ 6) (s ^ 2)) (s ^ 3 / 4 / 8) ∧
+          s ^ 3 / 8 ≤ Rate.deviation false a T ∧
+            Rate.deviation false a T ≤ 45 * s ^ 3 ∧ s ^ 3 / 8 ≤ |T 1 / (T (Rate.rank false a) * Rate.U false a 1) - 1|
+Rate.explicitFirst {ε : ℝ} (p : 0 < ε) :
+  let δ := min (ε / 30) (1 / 128);
+  ∃ ρ T, ρ = Rate.specific false 0 (δ ^ 2 / 8) δ δ ∧ Rate.Actual ρ (1 / 2) T ∧ Rate.deviation false 0 T < ε
+'Rate.explicitEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.explicitOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.explicitFirst' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Rate.Variation.full63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.first63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.even63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rate.Variation.odd63' depends on axioms: [propext, Classical.choice, Quot.sound]
