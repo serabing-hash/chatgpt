@@ -1,0 +1,33 @@
+python-flint 0.9.0 precision 1024
+PASS s=1/16 m 2 pairs 14 gap rank 2000000014 N_hi(ref) 0 N_lo(gap) 2006220204 counts 30
+PASS s=1/16 m 3 pairs 21 gap rank 1 N_hi(ref) 1 N_lo(gap) 1 counts 44
+PASS s=1/16 m 4 pairs 14 gap rank 4000000028 N_hi(ref) 2 N_lo(gap) 4006222915 counts 30
+PASS s=1/16 m 5 pairs 21 gap rank 1 N_hi(ref) 2 N_lo(gap) 2 counts 44
+PASS s=1/16 m 6 pairs 14 gap rank 6000000042 N_hi(ref) 2 N_lo(gap) 6006223826 counts 30
+PASS s=1/16 m 7 pairs 21 gap rank 1 N_hi(ref) 3 N_lo(gap) 3 counts 44
+PASS s=1/16 m 8 pairs 14 gap rank 8000000056 N_hi(ref) 4 N_lo(gap) 8006224285 counts 30
+PASS s=1/16 m 9 pairs 21 gap rank 1 N_hi(ref) 4 N_lo(gap) 4 counts 44
+PASS s=1/16 m 15 pairs 21 gap rank 1 N_hi(ref) 7 N_lo(gap) 7 counts 44
+PASS s=1/16 m 16 pairs 14 gap rank 16000000112 N_hi(ref) 8 N_lo(gap) 16006225016 counts 30
+PASS s=1/32 m 2 pairs 14 gap rank 2000000014 N_hi(ref) 0 N_lo(gap) 2001556071 counts 30
+PASS s=1/32 m 3 pairs 21 gap rank 1 N_hi(ref) 1 N_lo(gap) 1 counts 44
+PASS s=1/32 m 4 pairs 14 gap rank 4000000028 N_hi(ref) 0 N_lo(gap) 4001556254 counts 30
+PASS s=1/32 m 5 pairs 21 gap rank 1 N_hi(ref) 2 N_lo(gap) 2 counts 44
+PASS s=1/32 m 6 pairs 14 gap rank 6000000042 N_hi(ref) 2 N_lo(gap) 6001556321 counts 30
+PASS s=1/32 m 7 pairs 21 gap rank 1 N_hi(ref) 3 N_lo(gap) 3 counts 44
+PASS s=1/32 m 8 pairs 14 gap rank 8000000056 N_hi(ref) 2 N_lo(gap) 8001556363 counts 30
+PASS s=1/32 m 9 pairs 21 gap rank 1 N_hi(ref) 4 N_lo(gap) 4 counts 44
+PASS s=1/32 m 15 pairs 21 gap rank 1 N_hi(ref) 7 N_lo(gap) 7 counts 44
+PASS s=1/32 m 16 pairs 14 gap rank 16000000112 N_hi(ref) 6 N_lo(gap) 16001556456 counts 30
+PASS s=1/64 m 2 pairs 14 gap rank 2000000014 N_hi(ref) 0 N_lo(gap) 2000389090 counts 30
+PASS s=1/64 m 3 pairs 21 gap rank 1 N_hi(ref) 1 N_lo(gap) 1 counts 44
+PASS s=1/64 m 4 pairs 14 gap rank 4000000028 N_hi(ref) 0 N_lo(gap) 4000389114 counts 30
+PASS s=1/64 m 5 pairs 21 gap rank 1 N_hi(ref) 2 N_lo(gap) 2 counts 44
+PASS s=1/64 m 6 pairs 14 gap rank 6000000042 N_hi(ref) 0 N_lo(gap) 6000389129 counts 30
+PASS s=1/64 m 7 pairs 21 gap rank 1 N_hi(ref) 3 N_lo(gap) 3 counts 44
+PASS s=1/64 m 8 pairs 14 gap rank 8000000056 N_hi(ref) 2 N_lo(gap) 8000389147 counts 30
+PASS s=1/64 m 9 pairs 21 gap rank 1 N_hi(ref) 4 N_lo(gap) 4 counts 44
+PASS s=1/64 m 15 pairs 21 gap rank 1 N_hi(ref) 7 N_lo(gap) 7 counts 44
+PASS s=1/64 m 16 pairs 14 gap rank 16000000112 N_hi(ref) 6 N_lo(gap) 16000389206 counts 30
+positive cases 30 bracket pairs 525 ratio gaps 30 matrix counts 1110
+Negative control PASS: omitting the short layer breaks the even bound
