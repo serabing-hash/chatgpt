@@ -23,7 +23,15 @@ def main (args : List String) : IO Unit := do
       throw <| IO.userError s!"unexpected import {imp.module}"
   let base ← importModules foundation {} 0
   let env ← Environment.replay data base
-  for n in [`Rate.evenFamily, `Rate.oddFamily, `Rate.firstMode, `Rate.smoothEven, `Rate.smoothOdd, `Rate.sturm, `Rate.makeWell] do
+  for n in [`Rate.evenFamily, `Rate.oddFamily, `Rate.firstMode, `Rate.smoothEven, `Rate.smoothOdd, `Rate.sturm, `Rate.makeWell,
+      `Rate.checkList, `Rate.explicitEven, `Rate.explicitOdd, `Rate.explicitFirst,
+      `Rate.contrastCheck, `Rate.squaredCheck] do
     if base.contains n || !(env.contains n) then throw <| IO.userError s!"failed: {n}"
     IO.println s!"Kernel accepted {n}"
+  let mut checked := 0
+  for (n,ci) in data.toList do
+    unless ci.isUnsafe || ci.isPartial do
+      if base.contains n || !(env.contains n) then throw <| IO.userError s!"missing or shadowed {n}"
+      checked := checked + 1
+  IO.println s!"Safe declarations present after replay: {checked}"
   IO.println "Kernel replay PASS"

@@ -30,4 +30,5 @@ PASS s=1/64 m 9 pairs 21 gap rank 1 N_hi(ref) 4 N_lo(gap) 4 counts 44
 PASS s=1/64 m 15 pairs 21 gap rank 1 N_hi(ref) 7 N_lo(gap) 7 counts 44
 PASS s=1/64 m 16 pairs 14 gap rank 16000000112 N_hi(ref) 6 N_lo(gap) 16000389206 counts 30
 positive cases 30 bracket pairs 525 ratio gaps 30 matrix counts 1110
+max bracket 16000000128 max witness 16000000112
 Negative control PASS: omitting the short layer breaks the even bound

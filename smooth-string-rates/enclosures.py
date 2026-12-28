@@ -55,6 +55,7 @@ def main():
     print("python-flint",flint.__version__,"precision",ctx.prec)
     tiny=arb(1)/2**140
     cases=brackets=low=0
+    largest_bracket=largest_witness=0
     for den in (16,32,64):
         s=arb(1)/den
         for m in [2,3,4,5,6,7,8,9,15,16]:
@@ -74,15 +75,19 @@ def main():
                 n2=count(lo,(1+7*d)*u-tiny)
                 need(n1<j<=n2,('bracket',m,den,j,n1,n2))
                 brackets+=1
+                largest_bracket=max(largest_bracket,j)
             # t_m > 1-2e, t_j < (1-L/2)(1-2e)U. Proves a true ratio gap.
             j=1 if m%2 else p*(10**9+7)
             nm=count(hi,1-2*e+tiny)
             nj=count(lo,(1-L/2)*(1-2*e)*pattern(m,j)-tiny)
             need(nm<m and nj>=j,('gap',m,den,j,nm,nj))
             low+=1
+            largest_witness=max(largest_witness,j)
             print("PASS", "s=1/"+str(den),"m",m,"pairs",len(ranks),"gap rank",j,
                   "N_hi(ref)",nm,"N_lo(gap)",nj,"counts",calls-start)
     print("positive cases",cases,"bracket pairs",brackets,"ratio gaps",low,"matrix counts",calls)
+    print("max bracket",largest_bracket,"max witness",largest_witness)
+    need((largest_bracket,largest_witness)==(16000000128,16000000112),"rank audit")
     # When m=2 and the short layer is removed, the density is almost constant.
     # Under a supposed 15*s^2 estimate the normalized ratio at j=3 must exceed 0.94.
     s=arb(1)/16

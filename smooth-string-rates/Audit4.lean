@@ -1,4 +1,8 @@
 import Families4
+import ListCheck
+import Explicit
+import Contrast
+import Squared
 #print axioms Rate.hasRay
 #print axioms Rate.shootLT
 #print axioms Rate.shootCont
@@ -33,3 +37,15 @@ import Families4
 #check Rate.evenFamily
 #check Rate.oddFamily
 #check Rate.firstMode
+#print axioms Rate.checkList
+#check Rate.checkList
+#print axioms Rate.explicitEven
+#check Rate.explicitEven
+#print axioms Rate.explicitOdd
+#check Rate.explicitOdd
+#print axioms Rate.explicitFirst
+#check Rate.explicitFirst
+#print axioms Rate.contrastCheck
+#check Rate.contrastCheck
+#print axioms Rate.squaredCheck
+#check Rate.squaredCheck
